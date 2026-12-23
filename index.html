@@ -1,22 +1,21 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="8xR0Ge0Lkqd--XOFpiIqOVz4IxEiRq2zozO1-kSOAwo" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a100a" />
   <title>CARPMUG — Carpenter Mughal | Solid Wood Furniture &amp; Custom Carpentry</title>
 
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="8xR0Ge0Lkqd--XOFpiIqOVz4IxEiRq2zozO1-kSOAwo" />
+
   <!-- WhatsApp & Facebook Share Link Preview Tags -->
-  <meta name="description" content="CARPMUG (Carpenter Mughal) — 100% Pure Solid Sheesham, Walnut & Teak Furniture, Custom Doors, Modular Kitchens & Home Woodwork across Pakistan." />
+  <meta name="description" content="CARPMUG (Carpenter Mughal) — 100% Pure Solid Sheesham, Walnut &amp; Teak Furniture, Custom Doors, Modular Kitchens & Home Woodwork across Pakistan." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CARPMUG — Carpenter Mughal Master Woodworks" />
   <meta property="og:description" content="Order Solid Sheesham Beds, Carved Doors, Dining Tables & Book Custom Carpentry Services across Pakistan." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1000&q=80" />
 
-  <!-- Browser Tab Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2314'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6c478' font-family='sans-serif' font-size='28' font-weight='900'%3ECM%3C/text%3E%3C/svg%3E" />
 
   <style>
@@ -39,7 +38,6 @@
     body { background: var(--bg); color: var(--text); overflow-x: hidden; }
     button, input, select, textarea { font-family: inherit; }
 
-    /* SPLASH SCREEN */
     #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at top, #3b2314 0%, #1a100a 70%, #0d0704 100%);
@@ -63,7 +61,6 @@
     @keyframes loadBar { to { width: 100%; } }
     .btn-enter { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 13px 30px; border-radius: 30px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4); }
 
-    /* TOP BAR & NAVBAR */
     .top-strip { background: var(--wood-dark); color: #e2d5c8; font-size: 12px; padding: 7px 20px; }
     .top-strip-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .top-links { display: flex; gap: 16px; align-items: center; }
@@ -95,7 +92,6 @@
     .page-sec.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
 
-    /* HERO SLIDER */
     .hero-wrap { position: relative; border-radius: 22px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 14px 32px rgba(26, 16, 10, 0.14); background: var(--wood-dark); }
     .slide { display: none; padding: 40px 44px; color: #fff; align-items: center; justify-content: space-between; gap: 30px; min-height: 285px; }
     .slide.active { display: flex; animation: fadeIn 0.4s ease; }
@@ -111,14 +107,12 @@
     .slider-arrow.prev { left: 14px; }
     .slider-arrow.next { right: 14px; }
 
-    /* TRUST STRIP */
     .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
     .trust-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
     .trust-ico { font-size: 24px; background: #fbf4ec; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .trust-item h4 { font-size: 13px; font-weight: 800; color: var(--wood-dark); }
     .trust-item p { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* SECTION HEADERS & FILTERS */
     .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px; }
     .flash-title { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .flash-title h2 { font-size: 22px; font-weight: 900; color: var(--wood-dark); }
@@ -131,7 +125,6 @@
     .pill { background: #fff; border: 1.5px solid var(--border); color: var(--muted); padding: 9px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s; }
     .pill.active, .pill:hover { background: var(--wood-dark); color: #f6c478; border-color: var(--wood-dark); }
 
-    /* PRODUCT GRID */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
     .card { background: #fff; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: 0.22s; display: flex; flex-direction: column; position: relative; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(26, 16, 10, 0.1); border-color: #d6c5b3; }
@@ -157,7 +150,6 @@
     .quick-add { background: #fbf4ec; color: var(--wood-rich); border: 1px solid #e6cdb3; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .quick-add:hover { background: var(--wood-dark); color: #f6c478; }
 
-    /* PRODUCT DETAIL PAGE */
     #productDetailView { display: none; }
     #productDetailView.active { display: block; animation: fadeIn 0.25s ease; }
     .pdp-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
@@ -235,7 +227,6 @@
     .rev-form { display: flex; gap: 10px; flex-wrap: wrap; background: #faf7f3; padding: 16px; border-radius: 14px; margin-top: 16px; }
     .rev-form input, .rev-form select { padding: 10px 12px; border: 1px solid #d6c5b3; border-radius: 10px; font-size: 13px; outline: none; }
 
-    /* BOOKING, PROJECTS & ESTIMATOR */
     .hero-banner-mini { background: linear-gradient(125deg, #1a100a 0%, #4b2d18 65%, #c87d32 100%); color: #fff; border-radius: 20px; padding: 30px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-bottom: 28px; }
     .proj-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(26,16,10,0.06); display: flex; flex-direction: column; }
@@ -256,7 +247,6 @@
     .calc-result { background: linear-gradient(135deg, #2b1a0e, #4a2c16); color: #fff; padding: 18px; border-radius: 14px; margin: 14px 0; }
     .calc-result b { font-size: 24px; color: #fde68a; display: block; margin: 4px 0; }
 
-    /* PROFESSIONAL FOOTER */
     .site-footer { background: var(--wood-dark); color: #d6c7b8; margin-top: 40px; padding: 48px 20px 95px; border-top: 4px solid var(--primary); }
     .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 28px; }
     .footer-col h4 { color: #f6c478; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
@@ -269,7 +259,6 @@
     .soc-pill:hover { background: var(--primary); border-color: var(--primary); }
     .footer-bottom { max-width: 1280px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #9c8c7e; }
 
-    /* FLOATING WHATSAPP ICON */
     .wa-float {
       position: fixed; right: 22px; bottom: 24px; z-index: 350; display: flex; align-items: center; gap: 10px;
       background: #25d366; color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 900; font-size: 14px;
@@ -282,7 +271,6 @@
       100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
 
-    /* CART DRAWER & MODALS */
     .drawer-ov { display: none; position: fixed; inset: 0; background: rgba(26,16,10,0.65); z-index: 400; }
     .drawer-ov.open { display: block; }
     .cart-drawer { position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: #fff; z-index: 450; box-shadow: -10px 0 30px rgba(0,0,0,0.2); transition: right 0.3s ease; display: flex; flex-direction: column; }
@@ -305,6 +293,7 @@
     .field input:focus, .field textarea:focus { border-color: var(--primary); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .btn-primary { width: 100%; background: var(--wood-dark); color: #f6c478; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 
     .atabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
     .tbtn { background: #f3ede6; border: none; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; white-space: nowrap; }
@@ -312,6 +301,7 @@
     .arec { background: #faf7f3; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .preview-strip img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .cloud-badge { display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; margin-bottom:10px; }
 
     .bottom-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 190; background: #fff; border-top: 1px solid var(--border); justify-content: space-around; padding: 10px 0; box-shadow: 0 -4px 14px rgba(0,0,0,0.08); }
     .btab { background: none; border: none; font-size: 11px; font-weight: 800; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
@@ -344,7 +334,7 @@
 </head>
 <body>
 
-  <!-- 1. SPLASH WELCOME SCREEN -->
+  <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-crest">
       <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -407,7 +397,7 @@
 
   <main class="container">
 
-    <!-- ==================== 1. WOOD SHOWROOM PAGE ==================== -->
+    <!-- 1. WOOD SHOWROOM PAGE -->
     <section id="viewShop" class="page-sec active">
       <div class="hero-wrap">
         <button type="button" class="slider-arrow prev" onclick="chgS(-1)">&#10094;</button>
@@ -446,7 +436,7 @@
       <div class="grid" id="pGrid"></div>
     </section>
 
-    <!-- ==================== 2. FULL PRODUCT DETAIL PAGE ==================== -->
+    <!-- 2. FULL PRODUCT DETAIL PAGE -->
     <div id="productDetailView">
       <div class="pdp-topbar">
         <button type="button" class="back-btn" onclick="goHome()">&larr; Back to Wood Showroom</button>
@@ -459,7 +449,7 @@
       <div class="grid" id="relatedGrid"></div>
     </div>
 
-    <!-- ==================== 3. BOOKING, ESTIMATOR & MEGA PROJECTS SECTION ==================== -->
+    <!-- 3. BOOKING, ESTIMATOR & MEGA PROJECTS SECTION -->
     <section id="viewBooking" class="page-sec">
       <div class="hero-banner-mini">
         <div>
@@ -475,11 +465,10 @@
       </div>
       <div class="proj-grid" id="projGrid"></div>
 
-      <!-- Instant Rate Estimator + Booking Form -->
       <div class="split-2">
         <div class="panel-box">
           <h2 style="margin-bottom:6px;">🛠️ Book Carpenter Mughal for Custom Work</h2>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Apne ghar ya office ke size ke mutabiq woodwork book karein. Hamari team site visit aur measurement bhi karti hai.</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Apne ghar ya office ke size ke mutabiq woodwork book karein.</p>
           <form onsubmit="submitBooking(event)">
             <div class="field">
               <label for="bkSrv">Select Woodwork Service *</label>
@@ -494,7 +483,7 @@
             </div>
             <div class="grid-2">
               <div class="field"><label for="bkN">Your Name *</label><input id="bkN" required placeholder="e.g. Tariq Mahmood" /></div>
-              <div class="field"><label for="bkP">WhatsApp / Phone *</label><input id="bkP" required pattern="[0-9+\-\s]{10,16}" title="Enter valid phone number (10-15 digits)" placeholder="0300-1234567" /></div>
+              <div class="field"><label for="bkP">WhatsApp / Phone *</label><input id="bkP" required pattern="[0-9+\-\s]{10,16}" title="Enter valid phone number (10-15 digits)" placeholder="0322-2516470" /></div>
             </div>
             <div class="grid-2">
               <div class="field"><label for="bkC">City &amp; Area *</label><input id="bkC" required placeholder="Lahore / DHA / Gulberg" /></div>
@@ -513,7 +502,6 @@
           </form>
         </div>
 
-        <!-- Instant Wood Rate Calculator -->
         <div class="panel-box" style="background:linear-gradient(180deg, #faf7f3, #ffffff);">
           <h2 style="margin-bottom:6px;">📐 Woodwork Estimate Calculator</h2>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Door, Almirah ya Kitchen ka size (Feet mein) daal kar andazan kharch dekhein:</p>
@@ -546,13 +534,13 @@
       </div>
     </section>
 
-    <!-- ==================== 4. COMPLAINT & WARRANTY SECTION ==================== -->
+    <!-- 4. COMPLAINT & WARRANTY SECTION -->
     <section id="viewComplaint" class="page-sec">
       <div class="hero-banner-mini" style="background:linear-gradient(125deg, #2b130a 0%, #6b2113 100%);">
         <div>
           <span class="slide-tag">100% CUSTOMER PROTECTION</span>
           <h1 style="font-size:28px;font-weight:900;margin-bottom:6px;">🎧 CARPMUG Complaint &amp; Warranty Center</h1>
-          <p style="color:#f5ded7;font-size:14px;">Agar kisi wood item, polish, fitting ya delivery mein koi masla aaya hai to yahan complaint darj karein. Carpenter Mughal team 24 ghante mein hal karegi.</p>
+          <p style="color:#f5ded7;font-size:14px;">Agar kisi wood item, polish, fitting ya delivery mein koi masla aaya hai to yahan complaint darj karein.</p>
         </div>
         <button type="button" class="btn-hero" style="background:#25d366;" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG Support! Mujhe apne order ya furniture ke baray mein madad chahiye.')">💬 WhatsApp Support</button>
       </div>
@@ -579,14 +567,14 @@
                 </select>
               </div>
             </div>
-            <div class="field"><label for="cmD">Complete Issue Details *</label><textarea id="cmD" rows="4" required placeholder="Masla detail se likhein taake hamara carpenter foran thik kar sake..."></textarea></div>
+            <div class="field"><label for="cmD">Complete Issue Details *</label><textarea id="cmD" rows="4" required placeholder="Masla detail se likhein..."></textarea></div>
             <button type="submit" class="btn-primary">Submit Complaint Ticket</button>
           </form>
         </div>
 
         <div class="panel-box">
           <h2 style="margin-bottom:6px;">🔍 Private Ticket &amp; Order Status</h2>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Customer privacy ke liye apna exact Ticket ID (<code>CMP-XXXXXX</code>) ya Order ID (<code>CM-XXXXX</code>) daal kar check karein:</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Apna exact Ticket ID (<code>CMP-XXXXXX</code>) ya Order ID (<code>CM-XXXXX</code>) daal kar check karein:</p>
           <div style="display:flex;gap:8px;margin-bottom:14px;">
             <input id="cmpSearchIn" placeholder="Enter CMP-XXXXXX or CM-XXXXX" style="flex:1;padding:11px;border:1.5px solid #d6c5b3;border-radius:10px;outline:none;" />
             <button type="button" onclick="checkAnyTicket()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Check</button>
@@ -604,7 +592,7 @@
 
   </main>
 
-  <!-- PROFESSIONAL PUBLISHED FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
@@ -637,8 +625,8 @@
 
       <div class="footer-col">
         <h4>Workshop &amp; Contact</h4>
-        <p>📍 Main Furniture Market / Workshop, karachi &amp; Chiniot, Pakistan<br>🕒 Mon &ndash; Sat: 9:00 AM &ndash; 12:00 PM<br>📞 WhatsApp: +92 3222516470</p>
-        <a class="soc-pill" style="display:inline-block;margin-top:4px;" href="https://maps.google.com/?q=karachi+Pakistan" target="_blank" rel="noopener noreferrer">📍 Open Workshop on Google Maps</a>
+        <p>📍 Main Furniture Market / Workshop, Lahore &amp; Chiniot, Pakistan<br>🕒 Mon &ndash; Sat: 9:00 AM &ndash; 9:00 PM<br>📞 WhatsApp: +92 322 2516470</p>
+        <a class="soc-pill" style="display:inline-block;margin-top:4px;" href="https://maps.google.com/?q=Lahore+Pakistan" target="_blank" rel="noopener noreferrer">📍 Open Workshop on Google Maps</a>
       </div>
     </div>
 
@@ -650,7 +638,7 @@
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP CHAT ICON -->
+  <!-- FLOATING WHATSAPP -->
   <button type="button" class="wa-float" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG (Carpenter Mughal)! Mujhe woodwork / furniture ke baray mein maloomat chahiye.')" title="Chat on WhatsApp">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
       <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z"/>
@@ -658,7 +646,7 @@
     <span>Chat on WhatsApp</span>
   </button>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Bar -->
   <div class="bottom-bar">
     <button type="button" class="btab active" id="btShop" onclick="switchPage('shop')"><span>🪵</span>Shop</button>
     <button type="button" class="btab" id="btBook" onclick="switchPage('booking')"><span>🛠️</span>Projects</button>
@@ -699,7 +687,7 @@
       <form onsubmit="submitOrder(event)">
         <div class="field"><label for="orN">Full Name *</label><input id="orN" required placeholder="e.g. Bilal Mughal" /></div>
         <div class="grid-2">
-          <div class="field"><label for="orP">Phone / WhatsApp *</label><input id="orP" required pattern="[0-9+\-\s]{10,16}" title="Enter valid phone number" placeholder="0300-1234567" /></div>
+          <div class="field"><label for="orP">Phone / WhatsApp *</label><input id="orP" required pattern="[0-9+\-\s]{10,16}" title="Enter valid phone number" placeholder="0322-2516470" /></div>
           <div class="field"><label for="orC">City *</label><input id="orC" required placeholder="Lahore / Karachi" /></div>
         </div>
         <div class="field"><label for="orA">Complete Delivery Address *</label><textarea id="orA" rows="2" required placeholder="House #, Street, Area, Landmark"></textarea></div>
@@ -716,7 +704,7 @@
     </div>
   </div>
 
-  <!-- Admin PIN Security Modal -->
+  <!-- Admin PIN Modal -->
   <div class="modal" id="pinM">
     <div class="modal-card narrow">
       <button type="button" class="close-btn" onclick="closeM('pinM')">✕</button>
@@ -763,7 +751,7 @@
     </div>
   </div>
 
-  <!-- Protected Admin Center Modal -->
+  <!-- Admin Center Modal -->
   <div class="modal" id="setM">
     <div class="modal-card">
       <button type="button" class="close-btn" onclick="closeM('setM')">✕</button>
@@ -771,7 +759,7 @@
         <h2>⚙️ CARPMUG Carpenter Mughal Admin</h2>
         <button type="button" onclick="logoutAdmin()" style="background:#fee2e2;color:#dc2626;border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">🔒 Lock / Logout</button>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add wood items (6 photos), upload your completed mega projects, banners &amp; manage orders/complaints.</p>
+      <div id="cloudStatusBadge"></div>
 
       <div class="atabs">
         <button type="button" class="tbtn active" onclick="swTab('tabProd', this)">+ Add Wood Item (6 Photos)</button>
@@ -812,7 +800,7 @@
             <input id="npImgs" type="file" accept="image/*" multiple required onchange="previewFiles(this, 'npPreview')" />
             <div id="npPreview" class="preview-strip"></div>
           </div>
-          <button type="submit" class="btn-primary">🚀 Publish Wood Item</button>
+          <button type="submit" id="btnPubProd" class="btn-primary">🚀 Publish Wood Item Live</button>
         </form>
       </div>
 
@@ -832,7 +820,7 @@
             <input id="pjImgs" type="file" accept="image/*" multiple required onchange="previewFiles(this, 'pjPreview')" />
             <div id="pjPreview" class="preview-strip"></div>
           </div>
-          <button type="submit" class="btn-primary">🏆 Add Project to Booking Portfolio</button>
+          <button type="submit" id="btnPubProj" class="btn-primary">🏆 Add Project Live to Portfolio</button>
         </form>
       </div>
 
@@ -846,7 +834,7 @@
           </div>
           <div class="field"><label for="naDesc">Subtitle</label><input id="naDesc" required placeholder="Direct from Carpenter Mughal Workshop — Save up to 30%!" /></div>
           <div class="field"><label for="naImg">Banner Image</label><input id="naImg" type="file" accept="image/*" /></div>
-          <button type="submit" class="btn-primary">Publish Banner</button>
+          <button type="submit" id="btnPubAd" class="btn-primary">Publish Banner Live</button>
         </form>
       </div>
 
@@ -858,13 +846,16 @@
 
 <script>
   // ==========================================================
-  // PUBLISH SETTINGS (Yahan apni details set karein)
+  // 100% READY SETTINGS (WhatsApp, Google, ImgBB & Firebase)
   // ==========================================================
-  const waNum = "923222516470";        // <-- Apna WhatsApp number (92 ke sath, baghair + ke)
-  const ADMIN_PIN = "1664";            // <-- Apna khufiya Admin PIN badal lein
-  const FORMSPREE_URL = "carpmugwoodworkcontecter@gmail.com";            // <-- Optional: Formspree.io URL daalein taake har Order/Booking Email par aaye
+  const waNum = "923222516470";
+  const ADMIN_PIN = "7860";
+  const FORMSPREE_URL = "";
+  const IMGBB_API_KEY = "e62ff9924400d2d6d6de3ec586f755ba";
+  const FIREBASE_DB_URL = "https://carpmug-20604-default-rtdb.firebaseio.com";
 
-  // XSS Security Escaping Helper
+  const dbBase = FIREBASE_DB_URL.replace(/\/+$/, "");
+
   function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -874,8 +865,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Silent Cloud Webhook Sender (Formspree)
-  function sendToCloud(payload) {
+  function sendToCloudForm(payload) {
     if (!FORMSPREE_URL) return;
     try {
       fetch(FORMSPREE_URL, {
@@ -911,7 +901,7 @@
         "Scratch-proof Italian matte/gloss lacquer finish",
         "Heavy-duty solid wood slats with free home fitting"
       ],
-      desc: "Crafted with pride at the Carpenter Mughal Workshop, this Royal Chiniot Solid Sheesham King Bed brings timeless Mughal elegance to your bedroom.\n\nEvery joint is mortise-and-tenon locked for lifelong durability. Seasoned timber ensures zero cracking or termite issues even in humid weather.",
+      desc: "Crafted with pride at the Carpenter Mughal Workshop, this Royal Chiniot Solid Sheesham King Bed brings timeless Mughal elegance to your bedroom.\n\nEvery joint is mortise-and-tenon locked for lifelong durability.",
       imgs: [
         "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80",
@@ -920,8 +910,7 @@
         "https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=800&q=80"
       ],
       reviews: [
-        { user: "Chaudhary Salman (⭐⭐⭐⭐⭐)", text: "Pure Sheesham ki khushboo aur carving kamaal hai. Carpenter Mughal ne fitting bhi khud karwayi." },
-        { user: "Hina Tariq (⭐⭐⭐⭐⭐)", text: "Bridal set liya tha, polish bilkul glass finish hai!" }
+        { user: "Chaudhary Salman (⭐⭐⭐⭐⭐)", text: "Pure Sheesham ki khushboo aur carving kamaal hai." }
       ]
     },
     {
@@ -939,7 +928,7 @@
         "Water & heat-resistant PU protective top coating",
         "Ergonomic high-back chairs with high-density MoltyFoam"
       ],
-      desc: "Gather your family around pure craftsmanship. Thick chamfered solid wood planks, rock-solid leg framing, and comfortable upholstered solid wood chairs built to last generations.",
+      desc: "Gather your family around pure craftsmanship. Thick chamfered solid wood planks and rock-solid leg framing built to last generations.",
       imgs: [
         "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=800&q=80",
@@ -966,7 +955,7 @@
         "Weatherproof exterior polyurethane marine polish",
         "Hand-carved geometric Mughal arch & floral motifs"
       ],
-      desc: "Make a grand first impression with a custom-carved Burma Teak Main Entrance Door by Carpenter Mughal. Built specifically to withstand Pakistani summers and monsoon rain.",
+      desc: "Make a grand first impression with a custom-carved Burma Teak Main Entrance Door by Carpenter Mughal.",
       imgs: [
         "https://images.unsplash.com/photo-1558346547-4439467bd1d5?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
@@ -993,7 +982,7 @@
         "High-resilience Master MoltyFoam seating — never sags",
         "Turkish washable stain-resistant fabric choices"
       ],
-      desc: "Designed for Pakistani drawing rooms, our 7-Seater Solid Wood Frame Sofa blends modern comfort with rich exposed timber craftsmanship.",
+      desc: "Designed for Pakistani drawing rooms, blending modern comfort with rich exposed timber craftsmanship.",
       imgs: [
         "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
@@ -1001,9 +990,7 @@
         "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80"
       ],
-      reviews: [
-        { user: "Mrs. Kamran (⭐⭐⭐⭐⭐)", text: "Drawing room mein bohat classy lagta hai aur seating bohat comfortable hai." }
-      ]
+      reviews: []
     },
     {
       id: 205,
@@ -1017,10 +1004,10 @@
       warranty: "8 Years Hardware & Wood Warranty",
       highlights: [
         "Heavy-duty silent hydraulic soft-close sliding channels",
-        "Internal locker drawer, coat hanger rod & saree shelves",
+        "Internal locker drawer, coat hanger rod & shelves",
         "Full-length beveled dressing mirror option"
       ],
-      desc: "Maximize your bedroom storage with a sleek solid wood sliding wardrobe built by Carpenter Mughal. Smooth sliding tracks, spacious compartments, and anti-termite wood treatment.",
+      desc: "Maximize your bedroom storage with a sleek solid wood sliding wardrobe built by Carpenter Mughal.",
       imgs: [
         "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80",
@@ -1028,9 +1015,7 @@
         "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
       ],
-      reviews: [
-        { user: "Zainab Raza (⭐⭐⭐⭐⭐)", text: "Sliding doors bilkul smooth hain aur storage bohat zyada hai." }
-      ]
+      reviews: []
     },
     {
       id: 206,
@@ -1044,8 +1029,7 @@
       warranty: "7 Years Warranty",
       highlights: [
         "Built-in cable management grommet & lockable side drawers",
-        "Water-resistant anti-scratch matte desk surface",
-        "Ergonomic legroom for long office or gaming hours"
+        "Water-resistant anti-scratch matte desk surface"
       ],
       desc: "Upgrade your home office or executive cabin with a commanding solid wood desk crafted by Carpenter Mughal.",
       imgs: [
@@ -1055,9 +1039,7 @@
         "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1505330622279-bf7d7fc918f4?auto=format&fit=crop&w=800&q=80"
       ],
-      reviews: [
-        { user: "Saad Developer (⭐⭐⭐⭐⭐)", text: "Dual monitor setup ke liye solid desk hai, bilkul hilta nahi." }
-      ]
+      reviews: []
     }
   ];
 
@@ -1119,24 +1101,21 @@
   ];
 
   function loadStore(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
+    try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; }
+    catch (e) { return fallback; }
   }
   function saveStore(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); }
-    catch (e) { alert("Storage limit reached! Purane test items delete karein."); }
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
-  let prods = loadStore("cm_wood_p1", defaultProds);
-  let projects = loadStore("cm_wood_proj1", defaultProjects);
-  let ads = loadStore("cm_wood_a1", defaultAds);
-  let ords = loadStore("cm_wood_o1", []);
-  let bks = loadStore("cm_wood_b1", []);
-  let cmps = loadStore("cm_wood_c1", []);
-  let cart = loadStore("cm_wood_cart1", []);
-  let wish = loadStore("cm_wood_wish1", []);
+  let prods = loadStore("cm_wood_p2", defaultProds);
+  let projects = loadStore("cm_wood_proj2", defaultProjects);
+  let ads = loadStore("cm_wood_a2", defaultAds);
+  let ords = loadStore("cm_wood_o2", []);
+  let bks = loadStore("cm_wood_b2", []);
+  let cmps = loadStore("cm_wood_c2", []);
+  let cart = loadStore("cm_wood_cart2", []);
+  let wish = loadStore("cm_wood_wish2", []);
 
   let currentSlide = 0;
   let activeCat = "all";
@@ -1145,15 +1124,124 @@
   let detQty = 1;
   let promoPct = 0;
 
-  // SPLASH SCREEN
+  async function loadCatalogFromCloud() {
+    if (!dbBase) return;
+    try {
+      const res = await fetch(`${dbBase}/catalog.json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && (data.products || data.projects || data.ads)) {
+        if (Array.isArray(data.products) && data.products.length) prods = data.products;
+        if (Array.isArray(data.projects) && data.projects.length) projects = data.projects;
+        if (Array.isArray(data.ads) && data.ads.length) ads = data.ads;
+        saveStore("cm_wood_p2", prods);
+        saveStore("cm_wood_proj2", projects);
+        saveStore("cm_wood_a2", ads);
+        rndAds();
+        flt();
+        rndProjects();
+      } else {
+        await syncCatalogToCloud();
+      }
+    } catch (e) {}
+  }
+
+  async function syncCatalogToCloud() {
+    if (!dbBase) return;
+    try {
+      await fetch(`${dbBase}/catalog.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products: prods, projects, ads })
+      });
+    } catch (e) {}
+  }
+
+  async function pushRecordToCloud(folder, rec) {
+    if (!dbBase) return;
+    try {
+      const res = await fetch(`${dbBase}/${folder}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(rec)
+      });
+      if (res.ok) {
+        const out = await res.json();
+        if (out && out.name) rec.fbKey = out.name;
+      }
+    } catch (e) {}
+  }
+
+  async function fetchCloudList(folder, localArr) {
+    if (!dbBase) return localArr;
+    try {
+      const res = await fetch(`${dbBase}/${folder}.json`);
+      if (!res.ok) return localArr;
+      const data = await res.json();
+      if (!data) return [];
+      return Object.entries(data).map(([k, v]) => ({ ...v, fbKey: k })).reverse();
+    } catch (e) { return localArr; }
+  }
+
+  function compressToBlob(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const w = Math.min(850, img.width);
+          c.width = w;
+          c.height = Math.round(img.height * (w / img.width));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL("image/jpeg", 0.78);
+          c.toBlob(blob => resolve({ blob, dataUrl }), "image/jpeg", 0.8);
+        };
+        img.onerror = () => resolve({ blob: null, dataUrl: FALLBACK_IMG });
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadToImgBB(blob) {
+    const fd = new FormData();
+    fd.append("image", blob);
+    const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, {
+      method: "POST",
+      body: fd
+    });
+    const data = await res.json();
+    if (!data || !data.success || !data.data || !data.data.url) {
+      throw new Error("ImgBB upload failed");
+    }
+    return data.data.url;
+  }
+
+  async function processFilesToUrls(files) {
+    const urls = [];
+    for (const file of files) {
+      const { blob, dataUrl } = await compressToBlob(file);
+      if (IMGBB_API_KEY && blob) {
+        try {
+          const cloudUrl = await uploadToImgBB(blob);
+          urls.push(cloudUrl);
+        } catch (err) {
+          urls.push(dataUrl);
+        }
+      } else {
+        urls.push(dataUrl);
+      }
+    }
+    return urls;
+  }
+
   function enterApp() { document.getElementById("splashScreen").classList.add("hide"); }
   setTimeout(enterApp, 2400);
 
-  // ADMIN SECURITY GATE
   function requestAdmin() {
-    if (sessionStorage.getItem("cm_admin_unlocked") === "1") {
-      openAdmin();
-    } else {
+    if (sessionStorage.getItem("cm_admin_unlocked") === "1") openAdmin();
+    else {
       document.getElementById("pinIn").value = "";
       openM("pinM");
       setTimeout(() => document.getElementById("pinIn").focus(), 100);
@@ -1162,8 +1250,7 @@
 
   function verifyAdminPin(e) {
     e.preventDefault();
-    const entered = document.getElementById("pinIn").value.trim();
-    if (entered === ADMIN_PIN) {
+    if (document.getElementById("pinIn").value.trim() === ADMIN_PIN) {
       sessionStorage.setItem("cm_admin_unlocked", "1");
       closeM("pinM");
       openAdmin();
@@ -1179,7 +1266,6 @@
     alert("🔒 Admin Center Locked!");
   }
 
-  // NAVIGATION
   function switchPage(page) {
     document.getElementById("productDetailView").classList.remove("active");
     document.querySelectorAll(".page-sec").forEach(s => s.classList.remove("active"));
@@ -1207,7 +1293,6 @@
     window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, "_blank");
   }
 
-  // HERO ADS
   function rndAds() {
     const el = document.getElementById("adSlides");
     if (!ads.length) ads = defaultAds;
@@ -1237,7 +1322,6 @@
   }
   setInterval(() => chgS(1), 5500);
 
-  // CATEGORIES & PRODUCTS
   function rndCats() {
     const cats = ["all", ...new Set(prods.map(p => p.category))];
     document.getElementById("catF").innerHTML = cats.map(c =>
@@ -1248,12 +1332,7 @@
     ).join("");
   }
 
-  function setCat(c) {
-    activeCat = c;
-    document.getElementById("catF").value = c;
-    rndCats();
-    flt();
-  }
+  function setCat(c) { activeCat = c; document.getElementById("catF").value = c; rndCats(); flt(); }
 
   function rndProds(list) {
     const g = document.getElementById("pGrid");
@@ -1320,7 +1399,6 @@
     rndProds(res);
   }
 
-  // FULL PRODUCT DETAIL PAGE
   function openDet(id) {
     const p = prods.find(x => x.id === id);
     if (!p) return;
@@ -1537,13 +1615,14 @@
     btn.classList.add("active");
   }
 
-  function addRev(e, id) {
+  async function addRev(e, id) {
     e.preventDefault();
     const p = prods.find(x => x.id === id);
     if (!p) return;
     if (!p.reviews) p.reviews = [];
     p.reviews.unshift({ user: `${document.getElementById("rU").value.trim()} (${document.getElementById("rStar").value})`, text: document.getElementById("rT").value.trim() });
-    saveStore("cm_wood_p1", prods);
+    saveStore("cm_wood_p2", prods);
+    await syncCatalogToCloud();
     openDet(id);
     setTimeout(() => { const b = document.querySelectorAll(".dtab-btn")[1]; if (b) b.click(); }, 50);
   }
@@ -1554,7 +1633,6 @@
     openWhatsAppCustom(`Assalam-o-Alaikum Carpenter Mughal (CARPMUG)!\nMujhe ye wood item order/discuss karna hai:\n*${p.name}*\nSize: ${selSz}\nPolish: ${selCl}\nQty: ${detQty}\nPrice: Rs. ${(p.price * detQty).toLocaleString()}`);
   }
 
-  // COMPLETED MEGA PROJECTS & RATE ESTIMATOR
   function rndProjects() {
     const grid = document.getElementById("projGrid");
     grid.innerHTML = projects.map(pj => {
@@ -1619,8 +1697,7 @@
     openWhatsAppCustom(`Assalam-o-Alaikum Carpenter Mughal!\nMaine aapki website par Wood Estimate check kiya hai:\nWork: ${typeTxt}\nSize: ${w}ft x ${h}ft (${area} Sq. Ft.)\nEstimated Cost: ${cost}\nBaraye meherbani final quote dein.`);
   }
 
-  // BOOKINGS & COMPLAINTS
-  function submitBooking(e) {
+  async function submitBooking(e) {
     e.preventDefault();
     const srv = document.getElementById("bkSrv").value;
     const nm = document.getElementById("bkN").value.trim();
@@ -1631,8 +1708,9 @@
 
     const rec = { type: "BOOKING", srv, name: nm, phone: ph, city: ct, wood: wd, det: dt, date: new Date().toLocaleDateString() };
     bks.unshift(rec);
-    saveStore("cm_wood_b1", bks);
-    sendToCloud(rec);
+    saveStore("cm_wood_b2", bks);
+    await pushRecordToCloud("bookings", rec);
+    sendToCloudForm(rec);
     e.target.reset();
 
     if (confirm("✅ Carpenter Mughal Booking Saved!\n\nKya aap ye booking details seedha WhatsApp par bhejna chahte hain?")) {
@@ -1640,7 +1718,7 @@
     }
   }
 
-  function submitComplaint(e) {
+  async function submitComplaint(e) {
     e.preventDefault();
     const tid = "CMP-" + Math.floor(100000 + Math.random() * 900000);
     const rec = {
@@ -1654,18 +1732,22 @@
       status: "Open — Carpenter Assigned"
     };
     cmps.unshift(rec);
-    saveStore("cm_wood_c1", cmps);
-    sendToCloud(rec);
+    saveStore("cm_wood_c2", cmps);
+    await pushRecordToCloud("complaints", rec);
+    sendToCloudForm(rec);
     alert(`🎧 Complaint Registered!\nYour Private Ticket ID: ${tid}\nIsay sambhal kar rakhein.`);
     e.target.reset();
   }
 
-  function checkAnyTicket() {
+  async function checkAnyTicket() {
     const q = document.getElementById("cmpSearchIn").value.trim().toUpperCase();
     const box = document.getElementById("cmpSearchRes");
     if (!q) return;
-    const cmp = cmps.find(x => x.id.toUpperCase() === q);
-    const ord = ords.find(x => x.id.toUpperCase() === q);
+    box.innerHTML = "<p style='color:var(--muted);'>Checking live database...</p>";
+    const liveCmps = await fetchCloudList("complaints", cmps);
+    const liveOrds = await fetchCloudList("orders", ords);
+    const cmp = liveCmps.find(x => (x.id || "").toUpperCase() === q);
+    const ord = liveOrds.find(x => (x.id || "").toUpperCase() === q);
     if (cmp) {
       box.innerHTML = `<div class="arec" style="border-color:#86efac;background:#f0fdf4;"><b>Ticket #${esc(cmp.id)}</b> (${esc(cmp.ctype)})<br>Status: <b style="color:var(--green);">${esc(cmp.status)}</b><br>Issue: ${esc(cmp.det)}</div>`;
     } else if (ord) {
@@ -1675,12 +1757,11 @@
     }
   }
 
-  // WISHLIST, CART & CHECKOUT
   function togWish(id, e) {
     if (e) e.stopPropagation();
     if (wish.includes(id)) wish = wish.filter(x => x !== id);
     else wish.push(id);
-    saveStore("cm_wood_wish1", wish);
+    saveStore("cm_wood_wish2", wish);
     updWishCount();
     flt();
   }
@@ -1706,7 +1787,7 @@
     const ex = cart.find(c => c.fn === fn);
     if (ex) ex.qty += qtyToAdd;
     else cart.push({ id: Math.floor(Date.now() * 1000 + Math.random() * 1000), pid: p.id, fn, price: p.price, qty: qtyToAdd, img: (p.imgs && p.imgs[0]) || FALLBACK_IMG });
-    saveStore("cm_wood_cart1", cart);
+    saveStore("cm_wood_cart2", cart);
     updC();
     if (!fromDet) togCart(true);
   }
@@ -1716,9 +1797,9 @@
     if (!item) return;
     item.qty += d;
     if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-    saveStore("cm_wood_cart1", cart); updC();
+    saveStore("cm_wood_cart2", cart); updC();
   }
-  function rmC(id) { cart = cart.filter(c => c.id !== id); saveStore("cm_wood_cart1", cart); updC(); }
+  function rmC(id) { cart = cart.filter(c => c.id !== id); saveStore("cm_wood_cart2", cart); updC(); }
 
   function applyPromo() {
     const code = document.getElementById("promoIn").value.trim().toUpperCase();
@@ -1762,7 +1843,7 @@
 
   function openChk() { if (!cart.length) return alert("Cart is empty!"); togCart(false); openM("chkM"); }
 
-  function submitOrder(e) {
+  async function submitOrder(e) {
     e.preventDefault();
     const oid = "CM-" + Math.floor(10000 + Math.random() * 90000);
     const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -1772,39 +1853,25 @@
 
     const rec = { type: "ORDER", id: oid, name: nm, phone: ph, city: ct, addr: ad, pay, items: sm, total: tot, status: "In Workshop Processing" };
     ords.unshift(rec);
-    saveStore("cm_wood_o1", ords);
-    sendToCloud(rec);
-    cart = []; promoPct = 0; saveStore("cm_wood_cart1", cart); updC(); closeM("chkM"); e.target.reset();
+    saveStore("cm_wood_o2", ords);
+    await pushRecordToCloud("orders", rec);
+    sendToCloudForm(rec);
+    cart = []; promoPct = 0; saveStore("cm_wood_cart2", cart); updC(); closeM("chkM"); e.target.reset();
 
     if (confirm(`✅ Order Confirmed!\nOrder ID: ${oid}\n\nClick OK to send order directly to Carpenter Mughal WhatsApp!`)) {
       openWhatsAppCustom(`New Woodwork Order #${oid}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nAddress: ${ad}\nPayment: ${pay}\nItems: ${sm}\nTotal: Rs. ${tot.toLocaleString()}`);
     }
   }
 
-  function trackOrder() {
+  async function trackOrder() {
     const q = document.getElementById("trIn").value.trim().toUpperCase();
-    const o = ords.find(x => x.id.toUpperCase() === q);
     const box = document.getElementById("trRes");
+    if (!q) return;
+    box.innerHTML = "<p style='color:var(--muted);'>Searching live orders...</p>";
+    const liveOrds = await fetchCloudList("orders", ords);
+    const o = liveOrds.find(x => (x.id || "").toUpperCase() === q);
     if (!o) { box.innerHTML = `<div class="arec" style="color:#dc2626;">❌ Order ID <b>${esc(q)}</b> not found.</div>`; return; }
     box.innerHTML = `<div class="arec" style="border-color:#86efac;background:#f0fdf4;"><b>Order #${esc(o.id)}</b> — <span style="color:var(--green);font-weight:800;">${esc(o.status)}</span><br>Name: ${esc(o.name)} (${esc(o.city)})<br>Items: ${esc(o.items)}<br><b>Total: Rs. ${Number(o.total).toLocaleString()}</b></div>`;
-  }
-
-  // ADMIN FUNCTIONS
-  function cmpImg(file, cb) {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        const w = Math.min(650, img.width);
-        c.width = w; c.height = img.height * (w / img.width);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL("image/jpeg", 0.72));
-      };
-      img.onerror = () => cb(FALLBACK_IMG);
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
   }
 
   function previewFiles(input, boxId) {
@@ -1817,97 +1884,155 @@
     });
   }
 
-  function addProd(e) {
+  async function addProd(e) {
     e.preventDefault();
     const fls = Array.from(document.getElementById("npImgs").files).slice(0, 6);
     if (!fls.length) return alert("Select at least 1 photo!");
-    const arr = []; let done = 0;
-    fls.forEach(f => cmpImg(f, url => {
-      arr.push(url); done++;
-      if (done === fls.length) {
-        const pr = Number(document.getElementById("npPrice").value);
-        const op = Number(document.getElementById("npOld").value);
-        const dc = op > 0 ? Math.round(((op - pr) / op) * 100) : 10;
-        const highRaw = document.getElementById("npHigh").value.trim();
-        prods.unshift({
-          id: Date.now(), name: document.getElementById("npName").value.trim(), brand: document.getElementById("npBrand").value.trim() || "Carpenter Mughal Workshop",
-          category: document.getElementById("npCat").value.trim(), stock: Number(document.getElementById("npStock").value) || 5, sold: 1,
-          price: pr, oldPrice: op > 0 ? op : pr, discount: "-" + (dc > 0 ? dc : 10) + "%",
-          sizes: document.getElementById("npSize").value.split(",").map(s => s.trim()).filter(Boolean),
-          colors: document.getElementById("npCol").value.split(",").map(c => c.trim()).filter(Boolean),
-          material: document.getElementById("npMat").value.trim(), warranty: document.getElementById("npWar").value.trim(),
-          highlights: highRaw ? highRaw.split("\n").map(x => x.trim()).filter(Boolean) : [],
-          desc: document.getElementById("npDesc").value.trim(), imgs: arr, reviews: []
-        });
-        saveStore("cm_wood_p1", prods); flt(); closeM("setM"); e.target.reset();
-        document.getElementById("npPreview").innerHTML = "";
-        alert(`🪵 Wood Item Published with ${arr.length} Photos!`);
-      }
-    }));
+
+    const btn = document.getElementById("btnPubProd");
+    btn.disabled = true;
+    btn.innerText = "⏳ Uploading Photos to Cloud...";
+
+    try {
+      const arr = await processFilesToUrls(fls);
+      const pr = Number(document.getElementById("npPrice").value);
+      const op = Number(document.getElementById("npOld").value);
+      const dc = op > 0 ? Math.round(((op - pr) / op) * 100) : 10;
+      const highRaw = document.getElementById("npHigh").value.trim();
+
+      prods.unshift({
+        id: Date.now(), name: document.getElementById("npName").value.trim(), brand: document.getElementById("npBrand").value.trim() || "Carpenter Mughal Workshop",
+        category: document.getElementById("npCat").value.trim(), stock: Number(document.getElementById("npStock").value) || 5, sold: 1,
+        price: pr, oldPrice: op > 0 ? op : pr, discount: "-" + (dc > 0 ? dc : 10) + "%",
+        sizes: document.getElementById("npSize").value.split(",").map(s => s.trim()).filter(Boolean),
+        colors: document.getElementById("npCol").value.split(",").map(c => c.trim()).filter(Boolean),
+        material: document.getElementById("npMat").value.trim(), warranty: document.getElementById("npWar").value.trim(),
+        highlights: highRaw ? highRaw.split("\n").map(x => x.trim()).filter(Boolean) : [],
+        desc: document.getElementById("npDesc").value.trim(), imgs: arr, reviews: []
+      });
+
+      saveStore("cm_wood_p2", prods);
+      await syncCatalogToCloud();
+      flt(); closeM("setM"); e.target.reset();
+      document.getElementById("npPreview").innerHTML = "";
+      alert(`🎉 Live Published! ${arr.length} Photos ab poori duniya mein har customer ko dikhengi!`);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "🚀 Publish Wood Item Live";
+    }
   }
 
-  function addProject(e) {
+  async function addProject(e) {
     e.preventDefault();
     const fls = Array.from(document.getElementById("pjImgs").files).slice(0, 6);
     if (!fls.length) return alert("Select at least 1 project photo!");
-    const arr = []; let done = 0;
-    fls.forEach(f => cmpImg(f, url => {
-      arr.push(url); done++;
-      if (done === fls.length) {
-        projects.unshift({
-          id: Date.now(),
-          tag: document.getElementById("pjTag").value.trim() || "MEGA PROJECT",
-          title: document.getElementById("pjTitle").value.trim(),
-          city: document.getElementById("pjCity").value.trim(),
-          wood: document.getElementById("pjWood").value.trim(),
-          desc: document.getElementById("pjDesc").value.trim(),
-          imgs: arr
-        });
-        saveStore("cm_wood_proj1", projects);
-        rndProjects(); closeM("setM"); e.target.reset();
-        document.getElementById("pjPreview").innerHTML = "";
-        alert(`🏆 Mega Project added to Booking Portfolio!`);
-      }
-    }));
+
+    const btn = document.getElementById("btnPubProj");
+    btn.disabled = true;
+    btn.innerText = "⏳ Uploading Project Photos...";
+
+    try {
+      const arr = await processFilesToUrls(fls);
+      projects.unshift({
+        id: Date.now(),
+        tag: document.getElementById("pjTag").value.trim() || "MEGA PROJECT",
+        title: document.getElementById("pjTitle").value.trim(),
+        city: document.getElementById("pjCity").value.trim(),
+        wood: document.getElementById("pjWood").value.trim(),
+        desc: document.getElementById("pjDesc").value.trim(),
+        imgs: arr
+      });
+      saveStore("cm_wood_proj2", projects);
+      await syncCatalogToCloud();
+      rndProjects(); closeM("setM"); e.target.reset();
+      document.getElementById("pjPreview").innerHTML = "";
+      alert("🏆 Mega Project Live Updated!");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "🏆 Add Project Live to Portfolio";
+    }
   }
 
-  function delProd(id) {
+  async function delProd(id) {
     if (!confirm("Delete this wood item?")) return;
     prods = prods.filter(p => p.id !== id);
-    saveStore("cm_wood_p1", prods); flt(); openAdmin();
+    saveStore("cm_wood_p2", prods);
+    await syncCatalogToCloud();
+    flt(); openAdmin();
   }
 
-  function delProj(id) {
+  async function delProj(id) {
     if (!confirm("Delete this project from portfolio?")) return;
     projects = projects.filter(p => p.id !== id);
-    saveStore("cm_wood_proj1", projects); rndProjects(); openAdmin();
+    saveStore("cm_wood_proj2", projects);
+    await syncCatalogToCloud();
+    rndProjects(); openAdmin();
   }
 
-  function addAd(e) {
+  async function addAd(e) {
     e.preventDefault();
     const f = document.getElementById("naImg").files[0];
-    const sv = url => {
-      ads.unshift({ tag: document.getElementById("naTag").value.trim(), title: document.getElementById("naTitle").value.trim(), desc: document.getElementById("naDesc").value.trim(), bg: "linear-gradient(125deg, #1a100a 0%, #4b2d18 60%, #c87d32 100%)", img: url });
-      saveStore("cm_wood_a1", ads); rndAds(); closeM("setM"); e.target.reset(); alert("Banner Published!");
-    };
-    if (f) cmpImg(f, sv); else sv("");
+    const btn = document.getElementById("btnPubAd");
+    btn.disabled = true;
+    btn.innerText = "⏳ Publishing Banner...";
+    try {
+      let imgUrl = "";
+      if (f) {
+        const res = await processFilesToUrls([f]);
+        imgUrl = res[0] || "";
+      }
+      ads.unshift({ tag: document.getElementById("naTag").value.trim(), title: document.getElementById("naTitle").value.trim(), desc: document.getElementById("naDesc").value.trim(), bg: "linear-gradient(125deg, #1a100a 0%, #4b2d18 60%, #c87d32 100%)", img: imgUrl });
+      saveStore("cm_wood_a2", ads);
+      await syncCatalogToCloud();
+      rndAds(); closeM("setM"); e.target.reset();
+      alert("🖼️ Banner Published Live!");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Publish Banner Live";
+    }
   }
 
-  function updOrdStatus(id, val) { const o = ords.find(x => x.id === id); if (o) { o.status = val; saveStore("cm_wood_o1", ords); } }
-  function updCmpStatus(id, val) { const c = cmps.find(x => x.id === id); if (c) { c.status = val; saveStore("cm_wood_c1", cmps); } }
+  async function updOrdStatus(fbKey, id, val) {
+    const o = ords.find(x => x.id === id);
+    if (o) { o.status = val; saveStore("cm_wood_o2", ords); }
+    if (dbBase && fbKey && fbKey !== "undefined") {
+      try { await fetch(`${dbBase}/orders/${fbKey}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: val }) }); } catch (e) {}
+    }
+  }
 
-  function openAdmin() {
+  async function updCmpStatus(fbKey, id, val) {
+    const c = cmps.find(x => x.id === id);
+    if (c) { c.status = val; saveStore("cm_wood_c2", cmps); }
+    if (dbBase && fbKey && fbKey !== "undefined") {
+      try { await fetch(`${dbBase}/complaints/${fbKey}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: val }) }); } catch (e) {}
+    }
+  }
+
+  async function openAdmin() {
+    const badgeEl = document.getElementById("cloudStatusBadge");
+    if (dbBase && IMGBB_API_KEY) {
+      badgeEl.innerHTML = `<span class="cloud-badge" style="background:#dcfce7;color:#15803d;">☁️ Cloud Sync ON — Sab Customers ko Live Dikhega!</span>`;
+    } else {
+      badgeEl.innerHTML = `<span class="cloud-badge" style="background:#fef3c7;color:#92400e;">⚠️ Cloud Sync Off</span>`;
+    }
+
     document.getElementById("prodAdminList").innerHTML =
       `<h4 style="margin-bottom:8px;">🪵 Wood Products</h4>` +
       prods.map(p => `<div class="arec" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${esc(p.name)}</b> (${esc(p.category)}) &mdash; Rs. ${Number(p.price).toLocaleString()}</div><button type="button" onclick="delProd(${p.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:6px 10px;border-radius:8px;font-weight:800;cursor:pointer;">Delete</button></div>`).join("") +
       `<h4 style="margin:14px 0 8px;">🏗️ Completed Projects</h4>` +
       projects.map(pj => `<div class="arec" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${esc(pj.title)}</b> (${esc(pj.city)})</div><button type="button" onclick="delProj(${pj.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:6px 10px;border-radius:8px;font-weight:800;cursor:pointer;">Delete</button></div>`).join("");
 
-    document.getElementById("ordList").innerHTML = !ords.length ? "No orders yet." : ords.map(o => `
+    openM("setM");
+
+    const liveOrds = await fetchCloudList("orders", ords);
+    const liveBks = await fetchCloudList("bookings", bks);
+    const liveCmps = await fetchCloudList("complaints", cmps);
+
+    document.getElementById("ordList").innerHTML = !liveOrds.length ? "No orders yet." : liveOrds.map(o => `
       <div class="arec">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <b>Order #${esc(o.id)} &mdash; ${esc(o.name)} (${esc(o.phone)})</b>
-          <select aria-label="Order status" onchange="updOrdStatus('${esc(o.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #d6c5b3;">
+          <select aria-label="Order status" onchange="updOrdStatus('${esc(o.fbKey)}', '${esc(o.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #d6c5b3;">
             <option ${o.status==="In Workshop Processing"?"selected":""}>In Workshop Processing</option>
             <option ${o.status==="Polishing & Finishing"?"selected":""}>Polishing &amp; Finishing</option>
             <option ${o.status==="Out for Delivery"?"selected":""}>Out for Delivery</option>
@@ -1918,15 +2043,15 @@
       </div>
     `).join("");
 
-    document.getElementById("bkList").innerHTML = !bks.length ? "No carpenter bookings yet." : bks.map(b => `
+    document.getElementById("bkList").innerHTML = !liveBks.length ? "No carpenter bookings yet." : liveBks.map(b => `
       <div class="arec"><b>${esc(b.srv)}</b> &mdash; ${esc(b.name)} (${esc(b.phone)})<br>City: ${esc(b.city)} | Wood: ${esc(b.wood)}<br>${esc(b.det)}</div>
     `).join("");
 
-    document.getElementById("cmpList").innerHTML = !cmps.length ? "No complaints yet." : cmps.map(c => `
+    document.getElementById("cmpList").innerHTML = !liveCmps.length ? "No complaints yet." : liveCmps.map(c => `
       <div class="arec">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <b>${esc(c.id)} &mdash; ${esc(c.name)} (Order: ${esc(c.ord)})</b>
-          <select aria-label="Complaint status" onchange="updCmpStatus('${esc(c.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #d6c5b3;">
+          <select aria-label="Complaint status" onchange="updCmpStatus('${esc(c.fbKey)}', '${esc(c.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #d6c5b3;">
             <option ${c.status==="Open — Carpenter Assigned"?"selected":""}>Open — Carpenter Assigned</option>
             <option ${c.status==="Carpenter Dispatched"?"selected":""}>Carpenter Dispatched</option>
             <option ${c.status==="Resolved"?"selected":""}>Resolved</option>
@@ -1935,8 +2060,6 @@
         ${esc(c.ctype || c.type)}: ${esc(c.det)}
       </div>
     `).join("");
-
-    openM("setM");
   }
 
   function swTab(id, b) {
@@ -1965,7 +2088,10 @@
   calcEstimate();
   updC();
   updWishCount();
+  loadCatalogFromCloud();
 </script>
 </body>
 </html>
 ```
+
+---
