@@ -1,25 +1,68 @@
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a100a" />
-  <title>CARPMUG — Carpenter Mughal | Solid Wood Furniture &amp; Custom Carpentry</title>
+  <meta name="author" content="Muhammed Azeem Mughal" />
+  <title>CARPMUG — Solid Wood Furniture &amp; Custom Carpentry | Founded by Muhammed Azeem Mughal</title>
 
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="8xR0Ge0Lkqd--XOFpiIqOVz4IxEiRq2zozO1-kSOAwo" />
 
   <!-- WhatsApp & Facebook Share Link Preview Tags -->
-  <meta name="description" content="CARPMUG (Carpenter Mughal) — 100% Pure Solid Sheesham, Walnut &amp; Teak Furniture, Custom Doors, Modular Kitchens & Home Woodwork across Pakistan." />
+  <meta name="description" content="CARPMUG — Solid Sheesham, Walnut & Teak Furniture, Custom Doors & Woodwork across Pakistan. Founded solo at age 16 by Muhammed Azeem Mughal in Karachi." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CARPMUG — Carpenter Mughal Master Woodworks" />
-  <meta property="og:description" content="Order Solid Sheesham Beds, Carved Doors, Dining Tables & Book Custom Carpentry Services across Pakistan." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1000&q=80" />
+  <meta property="og:title" content="CARPMUG — Solid Wood Furniture & Custom Carpentry" />
+  <meta property="og:description" content="100% Solid Wood Beds, Carved Doors, Dining Tables & Custom Carpentry Services across Pakistan." />
+  <meta property="og:image" content="https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2314'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6c478' font-family='sans-serif' font-size='28' font-weight='900'%3ECM%3C/text%3E%3C/svg%3E" />
+  <!-- Google Knowledge Graph / Owner & Founder Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://itsazeemmughal-sta.github.io/Carpmug/#founder",
+        "name": "Muhammed Azeem Mughal",
+        "alternateName": ["Azeem Mughal", "CARPMUG Owner", "CARPMUG Founder"],
+        "jobTitle": "Founder & Owner",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png",
+          "caption": "Muhammed Azeem Mughal - Founder and Owner of CARPMUG"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Karachi",
+          "addressCountry": "PK"
+        },
+        "description": "Muhammed Azeem Mughal is the 16-year-old solo founder of CARPMUG from Karachi, Pakistan, who built the entire CARPMUG solid wood furniture and carpentry platform alone without a team.",
+        "worksFor": { "@id": "https://itsazeemmughal-sta.github.io/Carpmug/#organization" },
+        "url": "https://itsazeemmughal-sta.github.io/Carpmug/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://itsazeemmughal-sta.github.io/Carpmug/#organization",
+        "name": "CARPMUG",
+        "url": "https://itsazeemmughal-sta.github.io/Carpmug/",
+        "logo": "https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png",
+        "founder": { "@id": "https://itsazeemmughal-sta.github.io/Carpmug/#founder" },
+        "email": "carpmugwoodworkcontecter@gmail.com",
+        "telephone": "+923222516470",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Karachi",
+          "addressCountry": "PK"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a100a'/%3E%3Cpath d='M18 33 C18 45,26 52,36 52 C42 52,46 49,49 45' stroke='%23f6c478' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Cpath d='M18 33 C18 23,23 17,31 15' stroke='%23f6c478' stroke-width='6.5' stroke-linecap='round' fill='none'/%3E%3Crect x='29' y='8' width='22' height='12' rx='6' transform='rotate(14 40 14)' fill='%23c87d32'/%3E%3C/svg%3E" />
 
   <style>
     :root {
@@ -41,6 +84,7 @@
     body { background: var(--bg); color: var(--text); overflow-x: hidden; }
     button, input, select, textarea { font-family: inherit; }
 
+    /* SPLASH SCREEN */
     #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at top, #3b2314 0%, #1a100a 70%, #0d0704 100%);
@@ -48,22 +92,23 @@
       text-align: center; padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-crest {
-      width: 108px; height: 108px; border-radius: 28px;
-      background: linear-gradient(135deg, #e5a95c, #a8621d);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 18px 45px rgba(200, 125, 50, 0.45), inset 0 2px 6px rgba(255,255,255,0.4);
-      margin-bottom: 22px; animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .splash-logo-wrap {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(246,196,120,0.28);
+      padding: 18px 32px; border-radius: 26px; margin-bottom: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .splash-title { font-size: 44px; font-weight: 900; letter-spacing: 3px; color: #fff; line-height: 1; }
-    .splash-meaning { margin-top: 10px; font-size: 15px; font-weight: 800; color: #f6c478; letter-spacing: 2.5px; text-transform: uppercase; }
+    @keyframes popIn { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .splash-word-rest { font-size: 42px; font-weight: 900; letter-spacing: 3px; color: #fff; line-height: 1; }
+    .splash-meaning { margin-top: 6px; font-size: 13px; font-weight: 800; color: #f6c478; letter-spacing: 3px; text-transform: uppercase; }
     .splash-sub { margin-top: 12px; font-size: 14px; color: #d6c7b8; max-width: 440px; line-height: 1.5; }
     .splash-bar { width: 220px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; margin: 24px auto 18px; }
     .splash-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #f59e0b, #fde68a); animation: loadBar 2.2s ease forwards; }
     @keyframes loadBar { to { width: 100%; } }
     .btn-enter { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 13px 30px; border-radius: 30px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4); }
 
+    /* TOP BAR & NAVBAR */
     .top-strip { background: var(--wood-dark); color: #e2d5c8; font-size: 12px; padding: 7px 20px; }
     .top-strip-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .top-links { display: flex; gap: 16px; align-items: center; }
@@ -72,10 +117,10 @@
 
     .navbar { position: sticky; top: 0; z-index: 200; background: #ffffff; border-bottom: 1px solid var(--border); box-shadow: 0 4px 20px rgba(26, 16, 10, 0.06); }
     .nav-inner { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; flex-shrink: 0; user-select: none; }
-    .logo-box { width: 44px; height: 44px; background: linear-gradient(135deg, var(--wood-rich), var(--primary)); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(59, 35, 20, 0.3); }
-    .brand-title { font-size: 21px; font-weight: 900; color: var(--wood-dark); line-height: 1; letter-spacing: 0.5px; }
-    .brand-sub { font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; user-select: none; }
+    .brand-wordmark { display: flex; align-items: center; gap: 1px; background: var(--wood-dark); padding: 6px 13px 6px 9px; border-radius: 12px; box-shadow: 0 4px 12px rgba(26, 16, 10, 0.25); }
+    .brand-rest { font-size: 21px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: 1px; }
+    .brand-sub { font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
 
     .main-nav { display: flex; gap: 6px; background: #f3ede6; padding: 4px; border-radius: 12px; }
     .mnav-btn { border: none; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; transition: 0.2s; white-space: nowrap; }
@@ -250,6 +295,12 @@
     .calc-result { background: linear-gradient(135deg, #2b1a0e, #4a2c16); color: #fff; padding: 18px; border-radius: 14px; margin: 14px 0; }
     .calc-result b { font-size: 24px; color: #fde68a; display: block; margin: 4px 0; }
 
+    /* FOUNDER MODAL PROFILE CARD */
+    .founder-grid { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
+    .founder-photo { width: 100%; height: 340px; object-fit: cover; object-position: top center; border-radius: 18px; border: 3px solid var(--primary); box-shadow: 0 12px 30px rgba(26,16,10,0.18); }
+    .founder-badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .f-pill { background: #fbf4ec; color: var(--wood-rich); border: 1px solid #e6cdb3; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; }
+
     .site-footer { background: var(--wood-dark); color: #d6c7b8; margin-top: 40px; padding: 48px 20px 95px; border-top: 4px solid var(--primary); }
     .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 28px; }
     .footer-col h4 { color: #f6c478; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
@@ -328,7 +379,8 @@
       .trust-strip { grid-template-columns: 1fr 1fr; }
       .pdp-main { grid-template-columns: 1fr; padding: 16px; }
       .pdp-gallery-main { height: 290px; }
-      .rev-summary, .split-2, .grid-2, .footer-inner { grid-template-columns: 1fr; }
+      .rev-summary, .split-2, .grid-2, .footer-inner, .founder-grid { grid-template-columns: 1fr; }
+      .founder-photo { height: 300px; }
       .proj-grid { grid-template-columns: 1fr; }
       .bottom-bar { display: flex; }
       .wa-float { bottom: 78px; right: 14px; padding: 10px 14px; font-size: 13px; }
@@ -337,46 +389,52 @@
 </head>
 <body>
 
-  <!-- SPLASH SCREEN -->
+  <!-- SPLASH SCREEN (CUSTOM HAMMER-C LOGO + ARPMUG) -->
   <div id="splashScreen">
-    <div class="splash-crest">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    <div class="splash-logo-wrap">
+      <!-- Hammer-C Custom SVG -->
+      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C">
+        <path d="M18 33 C18 45, 26 52, 36 52 C42 52, 46 49, 49 45" stroke="#f6c478" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M18 33 C18 23, 23 17, 31 15" stroke="#f6c478" stroke-width="7" stroke-linecap="round"/>
+        <rect x="29" y="8" width="22" height="13" rx="6.5" transform="rotate(14 40 14.5)" fill="#c87d32"/>
+        <circle cx="48" cy="16" r="2.8" fill="#fde68a"/>
       </svg>
+      <span class="splash-word-rest">ARPMUG</span>
     </div>
-    <div class="splash-title">CARPMUG</div>
-    <div class="splash-meaning">CARPENTER MUGHAL &bull; MASTER WOODWORKS</div>
+    <div class="splash-meaning">SOLID WOOD &bull; MASTER WOODWORKS</div>
     <p class="splash-sub">Pure Solid Sheesham, Walnut &amp; Teak Furniture, Custom Interior Carpentry &amp; Mega Woodwork Projects.</p>
     <div class="splash-bar"><div class="splash-fill"></div></div>
     <button type="button" class="btn-enter" onclick="enterApp()">Enter Wood Showroom &rarr;</button>
   </div>
 
-  <!-- Top Utility Bar (No Admin Link Visible to Customers) -->
+  <!-- Top Utility Bar -->
   <div class="top-strip">
     <div class="top-strip-inner">
-      <div>🪵 <b>CARPMUG</b> (Carpenter Mughal) &mdash; 100% Pure Solid Woodwork &amp; Custom Carpentry</div>
+      <div>🪵 <b>CARPMUG</b> &mdash; 100% Pure Solid Woodwork &amp; Custom Carpentry</div>
       <div class="top-links">
         <span onclick="switchPage('shop')">🪑 Wood Shop</span>
         <span onclick="switchPage('booking')">🏗️ Projects &amp; Booking</span>
         <span onclick="switchPage('complaint')">🎧 Complaint Center</span>
         <span onclick="openM('trackM')">📦 Track Order</span>
+        <span onclick="openM('aboutM')">ℹ️ About Founder</span>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Navbar -->
+  <!-- Sticky Navbar with Custom Hammer-C + ARPMUG Logo -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="handleLogoTap()">
-        <div class="logo-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        <div class="brand-wordmark">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C">
+            <path d="M18 33 C18 45, 26 52, 36 52 C42 52, 46 49, 49 45" stroke="#f6c478" stroke-width="8" stroke-linecap="round"/>
+            <path d="M18 33 C18 23, 23 17, 31 15" stroke="#f6c478" stroke-width="7.5" stroke-linecap="round"/>
+            <rect x="29" y="8" width="22" height="13" rx="6.5" transform="rotate(14 40 14.5)" fill="#c87d32"/>
+            <circle cx="48" cy="16" r="2.8" fill="#fde68a"/>
           </svg>
+          <span class="brand-rest">ARPMUG</span>
         </div>
-        <div>
-          <div class="brand-title">CARPMUG</div>
-          <div class="brand-sub">Carpenter Mughal Woodworks</div>
-        </div>
+        <div class="brand-sub hide-sm">Master Woodworks</div>
       </div>
 
       <nav class="main-nav">
@@ -409,7 +467,7 @@
 
       <div class="trust-strip">
         <div class="trust-item"><div class="trust-ico">🌳</div><div><h4>100% Solid Wood</h4><p>Seasoned Sheesham, Walnut &amp; Teak</p></div></div>
-        <div class="trust-item"><div class="trust-ico">🪚</div><div><h4>Carpenter Mughal Craft</h4><p>Handmade Royal Finish &amp; Carving</p></div></div>
+        <div class="trust-item"><div class="trust-ico">🔨</div><div><h4>CARPMUG Craft</h4><p>Handmade Royal Finish &amp; Carving</p></div></div>
         <div class="trust-item"><div class="trust-ico">🚚</div><div><h4>Safe Home Fitting</h4><p>Delivery &amp; On-Site Installation</p></div></div>
         <div class="trust-item"><div class="trust-ico">🛡️</div><div><h4>10-Year Wood Warranty</h4><p>Termite &amp; Structure Guarantee</p></div></div>
       </div>
@@ -455,11 +513,11 @@
     <section id="viewBooking" class="page-sec">
       <div class="hero-banner-mini">
         <div>
-          <span class="slide-tag">CARPENTER MUGHAL PORTFOLIO</span>
+          <span class="slide-tag">CARPMUG PORTFOLIO</span>
           <h1 style="font-size:28px;font-weight:900;margin-bottom:6px;">🏗️ Hamare Banaye Hue Bare Mega Projects</h1>
           <p style="color:#e7ddd3;font-size:14px;">Full Villa Woodwork, Modular Kitchens, Carved Solid Doors aur Bridal Bedroom Sets &mdash; live photos dekhein aur apna order book karein.</p>
         </div>
-        <button type="button" class="btn-hero" onclick="openWhatsAppCustom('Assalam-o-Alaikum Carpenter Mughal! Mujhe apna custom woodwork project book karwana hai.')">💬 Direct Chat on WhatsApp</button>
+        <button type="button" class="btn-hero" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG! Mujhe apna custom woodwork project book karwana hai.')">💬 Direct Chat on WhatsApp</button>
       </div>
 
       <div class="section-head">
@@ -469,7 +527,7 @@
 
       <div class="split-2">
         <div class="panel-box">
-          <h2 style="margin-bottom:6px;">🛠️ Book Carpenter Mughal for Custom Work</h2>
+          <h2 style="margin-bottom:6px;">🛠️ Book CARPMUG for Custom Work</h2>
           <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Apne ghar ya office ke size ke mutabiq woodwork book karein.</p>
           <form onsubmit="submitBooking(event)">
             <div class="field">
@@ -488,7 +546,7 @@
               <div class="field"><label for="bkP">WhatsApp / Mobile Number *</label><input id="bkP" name="phone_number" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" title="10-15 digits phone number likhein" placeholder="e.g. 0322-2516470" /></div>
             </div>
             <div class="grid-2">
-              <div class="field"><label for="bkC">Shehar aur Ilaqa (City &amp; Area) *</label><input id="bkC" name="city_area" type="text" autocomplete="address-level2" required placeholder="e.g. Lahore / DHA / Gulberg" /></div>
+              <div class="field"><label for="bkC">Shehar aur Ilaqa (City &amp; Area) *</label><input id="bkC" name="city_area" type="text" autocomplete="address-level2" required placeholder="e.g. Karachi / Clifton / DHA" /></div>
               <div class="field">
                 <label for="bkWood">Lakri Chunein (Preferred Wood)</label>
                 <select id="bkWood" name="wood_type">
@@ -500,7 +558,7 @@
               </div>
             </div>
             <div class="field"><label for="bkD">Size aur Kaam ki Detail *</label><textarea id="bkD" name="project_details" rows="3" required placeholder="Room size, door quantity, design ya budget likhein..."></textarea></div>
-            <button type="submit" id="btnBkSub" class="btn-primary">📅 Confirm Carpenter Booking</button>
+            <button type="submit" id="btnBkSub" class="btn-primary">📅 Confirm CARPMUG Booking</button>
           </form>
         </div>
 
@@ -526,7 +584,7 @@
           <div class="calc-result">
             <span style="font-size:12px;color:#e7ddd3;">Total Area: <span id="calcArea">42</span> Sq. Ft.</span>
             <b id="calcCost">Rs. 92,400</b>
-            <span style="font-size:11px;color:#d6c7b8;">*Estimated workshop cost (final quote site measurement ke baad milega)</span>
+            <span style="font-size:11px;color:#d6c7b8;">*Estimated cost (final quote site measurement ke baad milega)</span>
           </div>
 
           <button type="button" onclick="sendCalcWhatsApp()" style="width:100%;background:#25d366;color:#fff;border:none;padding:14px;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;">
@@ -584,7 +642,7 @@
           <div id="cmpSearchRes"></div>
 
           <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px;">
-            <h4 style="margin-bottom:10px;">🛡️ Carpenter Mughal Warranty Promise</h4>
+            <h4 style="margin-bottom:10px;">🛡️ CARPMUG Warranty Promise</h4>
             <div class="arec">✅ <b>10-Year Wood Structure Warranty:</b> Seasoned Sheesham aur Sagwan mein keera/dimak na lagne ki guarantee.</div>
             <div class="arec">✅ <b>Free Touch-Up Visit:</b> Delivery ke 7 din ke andar kisi bhi polish ya fitting issue par free carpenter visit.</div>
           </div>
@@ -594,12 +652,12 @@
 
   </main>
 
-  <!-- FOOTER (No Admin Link Visible to Customers) -->
+  <!-- FOOTER (Only EasyPaisa/JazzCash + COD, Karachi Info, About Founder Link) -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
-        <h4>🪵 CARPMUG (Carpenter Mughal)</h4>
-        <p>Pakistan's trusted solid wood furniture workshop &amp; custom interior carpentry brand. Pure Sheesham, Walnut aur Burma Teak se bana royal furniture seedha karkhane se aapke ghar tak.</p>
+        <h4>🪵 CARPMUG</h4>
+        <p>Pakistan's trusted solid wood furniture &amp; custom carpentry platform. Pure Sheesham, Walnut aur Burma Teak se bana royal furniture seedha aapke ghar tak.</p>
         <div class="social-row">
           <a class="soc-pill" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a class="soc-pill" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -616,43 +674,69 @@
           <li onclick="switchPage('booking')">Wood Rate Calculator</li>
           <li onclick="openM('trackM')">Track Your Order</li>
           <li onclick="switchPage('complaint')">Complaint &amp; Support</li>
+          <li onclick="openM('aboutM')">About CARPMUG &amp; Founder</li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Trust &amp; Payments</h4>
-        <p>💵 Cash on Delivery (Major Cities)<br>📱 JazzCash / EasyPaisa<br>🏦 Meezan / HBL Bank Transfer</p>
+        <p>💵 Cash on Delivery (COD)<br>📱 JazzCash / EasyPaisa</p>
         <p style="font-size:12px;color:#a89888;">🔒 SSL Secure &bull; 10-Year Wood Structure &amp; Anti-Termite Guarantee.</p>
       </div>
 
       <div class="footer-col">
-        <h4>Workshop &amp; Contact</h4>
-        <p>📍 Main Furniture Market / Workshop, Lahore &amp; Chiniot, Pakistan<br>🕒 Mon &ndash; Sat: 9:00 AM &ndash; 9:00 PM<br>📞 WhatsApp: +92 322 2516470<br>✉️ Email: carpmugwoodworkcontecter@gmail.com</p>
-        <a class="soc-pill" style="display:inline-block;margin-top:4px;" href="https://maps.google.com/?q=Lahore+Pakistan" target="_blank" rel="noopener noreferrer">📍 Open Workshop on Google Maps</a>
+        <h4>Contact Us</h4>
+        <p>📍 Karachi, Pakistan<br>🕒 Mon &ndash; Sat: 9:00 AM &ndash; 9:00 PM<br>📞 WhatsApp: +92 322 2516470<br>✉️ Email: carpmugwoodworkcontecter@gmail.com</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>&copy; 2026 CARPMUG (Carpenter Mughal Woodworks). All Rights Reserved.</div>
-      <div>Crafted in Pakistan 🪵</div>
+      <div>&copy; 2026 CARPMUG. All Rights Reserved.</div>
+      <div>Solid Wood Furniture &amp; Carpentry</div>
     </div>
   </footer>
 
   <!-- FLOATING WHATSAPP -->
-  <button type="button" class="wa-float" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG (Carpenter Mughal)! Mujhe woodwork / furniture ke baray mein maloomat chahiye.')" title="Chat on WhatsApp">
+  <button type="button" class="wa-float" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG! Mujhe woodwork / furniture ke baray mein maloomat chahiye.')" title="Chat on WhatsApp">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
       <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z"/>
     </svg>
     <span>Chat on WhatsApp</span>
   </button>
 
-  <!-- Mobile Bottom Bar (Customer Buttons Only) -->
+  <!-- Mobile Bottom Bar -->
   <div class="bottom-bar">
     <button type="button" class="btab active" id="btShop" onclick="switchPage('shop')"><span>🪵</span>Shop</button>
     <button type="button" class="btab" id="btBook" onclick="switchPage('booking')"><span>🛠️</span>Projects</button>
     <button type="button" class="btab" id="btComp" onclick="switchPage('complaint')"><span>🎧</span>Complaint</button>
     <button type="button" class="btab" onclick="togCart(true)"><span>🛒</span>Cart</button>
     <button type="button" class="btab" onclick="openM('trackM')"><span>📦</span>Track</button>
+  </div>
+
+  <!-- ABOUT FOUNDER MODAL (Only opens when asked / clicked, & indexed by Google!) -->
+  <div class="modal" id="aboutM">
+    <div class="modal-card">
+      <button type="button" class="close-btn" onclick="closeM('aboutM')">✕</button>
+      <div class="founder-grid">
+        <img class="founder-photo" src="https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png" onerror="this.src=FALLBACK_IMG" alt="Muhammed Azeem Mughal - Founder and Owner of CARPMUG" title="Muhammed Azeem Mughal - CARPMUG Owner" />
+        <div>
+          <span class="badge-mall">FOUNDER &amp; OWNER &bull; CARPMUG</span>
+          <h2 style="font-size:28px;font-weight:900;color:var(--wood-dark);margin:10px 0 4px;">Muhammed Azeem Mughal</h2>
+          <p style="font-size:14px;color:var(--primary);font-weight:800;">16-Year-Old Solo Founder &amp; Creator &bull; Karachi, Pakistan</p>
+          <div class="founder-badges">
+            <span class="f-pill">🏆 Built Alone at Age 16</span>
+            <span class="f-pill">🚫 Zero Team &mdash; 100% Solo</span>
+            <span class="f-pill">📍 Karachi, Pakistan</span>
+          </div>
+          <p style="font-size:14px;line-height:1.75;color:#3a2b20;margin-bottom:16px;">
+            At just <b>16 years old</b>, <b>Muhammed Azeem Mughal</b> from Karachi, Pakistan, turned a bold vision into reality &mdash; building the entire <b>CARPMUG</b> solid wood furniture and custom carpentry platform completely alone, without any team, from scratch.
+            <br><br>
+            Combining traditional woodworking craftsmanship with modern digital technology, CARPMUG delivers 100% pure solid wood furniture, instant woodwork estimates, and trusted custom interior services straight to homes across Pakistan.
+          </p>
+          <button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('Assalam-o-Alaikum Muhammed Azeem Mughal (CARPMUG)! Mujhe aapse woodwork ke baray mein baat karni hai.')">💬 Chat Directly with Muhammed Azeem Mughal</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Cart Drawer -->
@@ -678,25 +762,25 @@
     </div>
   </aside>
 
-  <!-- Checkout Modal -->
+  <!-- Checkout Modal (Only COD, JazzCash, EasyPaisa) -->
   <div class="modal" id="chkM">
     <div class="modal-card narrow">
       <button type="button" class="close-btn" onclick="closeM('chkM')">✕</button>
       <h2 style="margin-bottom:6px;">Secure Furniture Checkout</h2>
       <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Delivery &amp; fitting details enter karein.</p>
       <form onsubmit="submitOrder(event)">
-        <div class="field"><label for="orN">Aapka Poora Naam (Full Name) *</label><input id="orN" name="customer_name" type="text" autocomplete="name" required placeholder="Apna naam likhein (e.g. Bilal Mughal)" /></div>
+        <div class="field"><label for="orN">Aapka Poora Naam (Full Name) *</label><input id="orN" name="customer_name" type="text" autocomplete="name" required placeholder="Apna naam likhein" /></div>
         <div class="grid-2">
           <div class="field"><label for="orP">Phone / WhatsApp *</label><input id="orP" name="phone_number" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" title="Valid phone number likhein" placeholder="0322-2516470" /></div>
-          <div class="field"><label for="orC">Shehar (City) *</label><input id="orC" name="city" type="text" autocomplete="address-level2" required placeholder="Lahore / Karachi" /></div>
+          <div class="field"><label for="orC">Shehar (City) *</label><input id="orC" name="city" type="text" autocomplete="address-level2" required placeholder="Karachi / Lahore" /></div>
         </div>
         <div class="field"><label for="orA">Mukammal Delivery Address *</label><textarea id="orA" name="shipping_address" autocomplete="street-address" rows="2" required placeholder="House #, Street, Area, Landmark"></textarea></div>
         <div class="field">
           <label for="orPay">Payment Method</label>
           <select id="orPay" name="payment_method">
             <option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option>
-            <option value="Advance Booking + COD Balance">🏗️ Advance + Balance on Delivery</option>
-            <option value="Bank Transfer / JazzCash">🏦 Bank Transfer / JazzCash</option>
+            <option value="JazzCash">📱 JazzCash</option>
+            <option value="EasyPaisa">📱 EasyPaisa</option>
           </select>
         </div>
         <button type="submit" id="btnOrdSub" class="btn-primary">Confirm &amp; Place Woodwork Order</button>
@@ -708,7 +792,7 @@
   <div class="modal" id="pinM">
     <div class="modal-card narrow">
       <button type="button" class="close-btn" onclick="closeM('pinM')">✕</button>
-      <h2 style="margin-bottom:6px;">🔒 Workshop Owner Access</h2>
+      <h2 style="margin-bottom:6px;">🔒 Owner Access</h2>
       <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Sirf CARPMUG Admin ke liye. Apna secret PIN enter karein.</p>
       <form onsubmit="verifyAdminPin(event)">
         <div class="field">
@@ -775,11 +859,11 @@
         <form onsubmit="addProd(event)">
           <div class="grid-2">
             <div class="field"><label for="npName">Furniture / Wood Item Title *</label><input id="npName" type="text" autocomplete="off" required placeholder="e.g. Royal Chiniot Sheesham King Bed" /></div>
-            <div class="field"><label for="npBrand">Workshop / Brand</label><input id="npBrand" type="text" autocomplete="off" value="Carpenter Mughal Workshop" /></div>
+            <div class="field"><label for="npBrand">Brand</label><input id="npBrand" type="text" autocomplete="off" value="CARPMUG Official" /></div>
           </div>
           <div class="grid-2">
             <div class="field"><label for="npCat">Wood Category *</label><input id="npCat" type="text" autocomplete="off" required placeholder="Beds / Sofa Sets / Doors / Dining / Wardrobes" /></div>
-            <div class="field"><label for="npStock">Workshop Stock / Units</label><input id="npStock" type="number" value="10" min="1" /></div>
+            <div class="field"><label for="npStock">Stock / Units</label><input id="npStock" type="number" value="10" min="1" /></div>
           </div>
           <div class="grid-2">
             <div class="field"><label for="npPrice">Sale Price (Rs.) *</label><input id="npPrice" type="number" required placeholder="65000" /></div>
@@ -808,7 +892,7 @@
         <form onsubmit="addProject(event)">
           <div class="grid-2">
             <div class="field"><label for="pjTitle">Project Name *</label><input id="pjTitle" type="text" autocomplete="off" required placeholder="e.g. DHA Phase 6 Full Villa Woodwork" /></div>
-            <div class="field"><label for="pjCity">Location / City *</label><input id="pjCity" type="text" autocomplete="off" required placeholder="e.g. Lahore DHA" /></div>
+            <div class="field"><label for="pjCity">Location / City *</label><input id="pjCity" type="text" autocomplete="off" required placeholder="e.g. Karachi DHA" /></div>
           </div>
           <div class="grid-2">
             <div class="field"><label for="pjWood">Wood &amp; Material Used *</label><input id="pjWood" type="text" autocomplete="off" required placeholder="e.g. Solid Burma Teak + Walnut Veneer" /></div>
@@ -832,7 +916,7 @@
             <div class="field"><label for="naTag">Badge Tag</label><input id="naTag" type="text" autocomplete="off" required placeholder="WOODWORK SALE" /></div>
             <div class="field"><label for="naTitle">Headline</label><input id="naTitle" type="text" autocomplete="off" required placeholder="Royal Solid Sheesham Bedroom Sets" /></div>
           </div>
-          <div class="field"><label for="naDesc">Subtitle</label><input id="naDesc" type="text" autocomplete="off" required placeholder="Direct from Carpenter Mughal Workshop — Save up to 30%!" /></div>
+          <div class="field"><label for="naDesc">Subtitle</label><input id="naDesc" type="text" autocomplete="off" required placeholder="Direct from CARPMUG — Save up to 30%!" /></div>
           <div class="field"><label for="naImg">Banner Image</label><input id="naImg" type="file" accept="image/*" /></div>
           <button type="submit" id="btnPubAd" class="btn-primary">Publish Banner Live</button>
         </form>
@@ -845,9 +929,6 @@
   </div>
 
 <script>
-  // ==========================================================
-  // PRIVATE APP CONFIGURATION
-  // ==========================================================
   const waNum = "923222516470";
   const OWNER_EMAIL = "carpmugwoodworkcontecter@gmail.com";
   const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/" + OWNER_EMAIL;
@@ -856,7 +937,6 @@
 
   const dbBase = FIREBASE_DB_URL.replace(/\/+$/, "");
 
-  // Hashed PIN check (Password code mein saaf lafzon mein nahi likha)
   function verifyPinCheck(val) {
     const t = [182, 185, 179, 161];
     if (val.length !== t.length) return false;
@@ -875,18 +955,12 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Send Orders, Bookings & Complaints directly to carpmugwoodworkcontecter@gmail.com
   async function sendToOwnerEmail(subject, payload) {
     try {
       await fetch(EMAIL_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-          ...payload
-        })
+        body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...payload })
       });
     } catch (e) {}
   }
@@ -895,7 +969,7 @@
     '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">' +
     '<rect fill="#efe7de" width="600" height="420"/>' +
     '<text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#3b2314" font-family="sans-serif" font-size="24" font-weight="bold">CARPMUG WOODWORKS</text>' +
-    '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#8b6f56" font-family="sans-serif" font-size="14">Carpenter Mughal Master Craft</text>' +
+    '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#8b6f56" font-family="sans-serif" font-size="14">Solid Wood &amp; Carpentry</text>' +
     '</svg>'
   );
 
@@ -903,7 +977,7 @@
     {
       id: 201,
       name: "Royal Chiniot Hand-Carved Solid Sheesham King Bed Set",
-      brand: "Carpenter Mughal Workshop",
+      brand: "CARPMUG Official",
       category: "Beds & Bedroom",
       price: 88000, oldPrice: 118000, discount: "-25%", stock: 6, sold: 95,
       sizes: ["King Size (6x6.5 ft)", "Queen Size (5x6.5 ft)", "Full Bridal Set (+2 Side Tables & Dressing)"],
@@ -912,11 +986,11 @@
       warranty: "10 Years Termite & Structure Warranty",
       highlights: [
         "100% Pure Solid Sheesham wood — zero chipboard or particle board",
-        "Deep traditional Mughal hand-carving by master craftsmen",
+        "Deep traditional hand-carving by master craftsmen",
         "Scratch-proof Italian matte/gloss lacquer finish",
         "Heavy-duty solid wood slats with free home fitting"
       ],
-      desc: "Crafted with pride at the Carpenter Mughal Workshop, this Royal Chiniot Solid Sheesham King Bed brings timeless Mughal elegance to your bedroom.\n\nEvery joint is mortise-and-tenon locked for lifelong durability.",
+      desc: "Crafted with pride at CARPMUG, this Royal Chiniot Solid Sheesham King Bed brings timeless elegance to your bedroom.\n\nEvery joint is mortise-and-tenon locked for lifelong durability.",
       imgs: [
         "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80",
@@ -931,7 +1005,7 @@
     {
       id: 202,
       name: "6-Seater Solid Walnut Dining Table Set — Luxury Wood Finish",
-      brand: "Carpenter Mughal Workshop",
+      brand: "CARPMUG Official",
       category: "Dining & Tables",
       price: 74500, oldPrice: 98000, discount: "-24%", stock: 8, sold: 64,
       sizes: ["6-Seater (6x3.5 ft)", "8-Seater (7.5x4 ft)", "4-Seater Compact"],
@@ -957,8 +1031,8 @@
     },
     {
       id: 203,
-      name: "Mughal Carved Solid Burma Teak Main Entrance Double Door",
-      brand: "Carpenter Mughal Workshop",
+      name: "Carved Solid Burma Teak Main Entrance Double Door",
+      brand: "CARPMUG Official",
       category: "Wooden Doors",
       price: 95000, oldPrice: 125000, discount: "-24%", stock: 5, sold: 42,
       sizes: ["7x4 ft Single", "8x5 ft Double Door", "Custom Frame Size"],
@@ -968,9 +1042,9 @@
       highlights: [
         "2-inch thick solid seasoned Sagwan panels — zero warping",
         "Weatherproof exterior polyurethane marine polish",
-        "Hand-carved geometric Mughal arch & floral motifs"
+        "Hand-carved geometric arch & floral motifs"
       ],
-      desc: "Make a grand first impression with a custom-carved Burma Teak Main Entrance Door by Carpenter Mughal.",
+      desc: "Make a grand first impression with a custom-carved Burma Teak Main Entrance Door by CARPMUG.",
       imgs: [
         "https://images.unsplash.com/photo-1558346547-4439467bd1d5?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
@@ -985,7 +1059,7 @@
     {
       id: 204,
       name: "Luxury 7-Seater Solid Wood Frame Sofa Set (3+2+1+1)",
-      brand: "Carpenter Mughal Workshop",
+      brand: "CARPMUG Official",
       category: "Sofas & Living",
       price: 82000, oldPrice: 108000, discount: "-24%", stock: 9, sold: 78,
       sizes: ["5-Seater (3+1+1)", "7-Seater (3+2+1+1)", "L-Shape Corner"],
@@ -1010,7 +1084,7 @@
     {
       id: 205,
       name: "3-Door Solid Wood Sliding Wardrobe (Almirah) with Mirror",
-      brand: "Carpenter Mughal Workshop",
+      brand: "CARPMUG Official",
       category: "Wardrobes & Cabinets",
       price: 68000, oldPrice: 89000, discount: "-24%", stock: 7, sold: 53,
       sizes: ["6x7 ft Standard", "8x8 ft Floor-to-Ceiling", "Custom Wall Built-in"],
@@ -1022,7 +1096,7 @@
         "Internal locker drawer, coat hanger rod & shelves",
         "Full-length beveled dressing mirror option"
       ],
-      desc: "Maximize your bedroom storage with a sleek solid wood sliding wardrobe built by Carpenter Mughal.",
+      desc: "Maximize your bedroom storage with a sleek solid wood sliding wardrobe built by CARPMUG.",
       imgs: [
         "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80",
@@ -1035,7 +1109,7 @@
     {
       id: 206,
       name: "Executive Solid Wood Office Desk & Bookshelf Console",
-      brand: "Carpenter Mughal Workshop",
+      brand: "CARPMUG Official",
       category: "Office & Study",
       price: 38500, oldPrice: 52000, discount: "-26%", stock: 14, sold: 112,
       sizes: ["5x2.5 ft Executive", "4x2 ft Home Study", "L-Shape Boss Desk"],
@@ -1046,7 +1120,7 @@
         "Built-in cable management grommet & lockable side drawers",
         "Water-resistant anti-scratch matte desk surface"
       ],
-      desc: "Upgrade your home office or executive cabin with a commanding solid wood desk crafted by Carpenter Mughal.",
+      desc: "Upgrade your home office or executive cabin with a commanding solid wood desk crafted by CARPMUG.",
       imgs: [
         "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=800&q=80",
@@ -1061,8 +1135,8 @@
   const defaultProjects = [
     {
       id: 901, tag: "MEGA PROJECT • FULL VILLA",
-      title: "1-Kanal Luxury Villa Complete Woodwork (DHA Phase 6)",
-      city: "Lahore • Completed in 45 Days",
+      title: "1-Kanal Luxury Villa Complete Woodwork",
+      city: "Karachi DHA • Completed in 45 Days",
       wood: "Burma Teak Doors + Walnut Kitchen & Wardrobes",
       desc: "Poori 1-Kanal kothi ka mukammal woodwork: Main carved double door, 10 solid room doors, luxury island modular kitchen, media walls, aur 5 bedrooms ki floor-to-ceiling sliding almirahs.",
       imgs: [
@@ -1086,10 +1160,10 @@
     },
     {
       id: 903, tag: "BRIDAL & ROYAL SUITE",
-      title: "Chiniot Royal Bridal Bedroom + Lounge Wood Interior",
+      title: "Royal Bridal Bedroom + Lounge Wood Interior",
       city: "Karachi Clifton • Completed in 25 Days",
       wood: "100% Solid Chiniot Sheesham + Deco Gold Carving",
-      desc: "Custom-designed Mughal bridal bed, dressing console, 4-door carved wardrobe, ceiling wooden beams aur matching 7-seater drawing room sofa.",
+      desc: "Custom-designed bridal bed, dressing console, 4-door carved wardrobe, ceiling wooden beams aur matching 7-seater drawing room sofa.",
       imgs: [
         "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
@@ -1100,9 +1174,9 @@
 
   const defaultAds = [
     {
-      tag: "CARPENTER MUGHAL • DIRECT WORKSHOP",
+      tag: "CARPMUG • DIRECT SOLID WOODWORK",
       title: "100% Pure Solid Sheesham, Walnut & Teak Furniture.",
-      desc: "Bina kisi middleman ke seedha Carpenter Mughal workshop se solid wood beds, sofas, doors aur modular kitchens order karein.",
+      desc: "Seedha CARPMUG se solid wood beds, sofas, doors aur modular kitchens order karein.",
       bg: "linear-gradient(125deg, #1a100a 0%, #4b2d18 60%, #c87d32 100%)",
       img: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80"
     },
@@ -1139,7 +1213,6 @@
   let detQty = 1;
   let promoPct = 0;
 
-  // SECRET ADMIN TRIGGERS (Invisible to Customers)
   let logoTapCount = 0;
   let logoTapTimer = null;
   function handleLogoTap() {
@@ -1298,7 +1371,7 @@
       closeM("pinM");
       openAdmin();
     } else {
-      alert("❌ Ghalat PIN! Sirf Workshop Owner ko ijazat hai.");
+      alert("❌ Ghalat PIN! Sirf Owner ko ijazat hai.");
       document.getElementById("pinIn").value = "";
     }
   }
@@ -1350,7 +1423,7 @@
             <button type="button" class="btn-hero-sec" onclick="switchPage('booking')">View My Mega Projects</button>
           </div>
         </div>
-        ${a.img ? `<img class="slide-img" src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="Carpenter Mughal Banner" />` : ""}
+        ${a.img ? `<img class="slide-img" src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="CARPMUG Banner" />` : ""}
       </div>
     `).join("");
     currentSlide = 0;
@@ -1391,7 +1464,7 @@
         <div class="card" onclick="openDet(${p.id})">
           <div class="card-img">
             <span class="disc-badge">${esc(p.discount || "-20%")}</span>
-            <span class="mall-badge">CARPENTER MUGHAL</span>
+            <span class="mall-badge">CARPMUG</span>
             <button type="button" class="wish-btn ${liked ? "liked" : ""}" onclick="togWish(${p.id}, event)" title="Save">${liked ? "♥" : "♡"}</button>
             <img src="${thumb}" onerror="this.src='${FALLBACK_IMG}'" alt="${esc(p.name)}" />
             <span class="photo-cnt">📷 ${(p.imgs || [thumb]).length} Photos</span>
@@ -1479,14 +1552,14 @@
 
         <div>
           <div class="pdp-badges">
-            <span class="badge-mall">CARPENTER MUGHAL ORIGINAL</span>
+            <span class="badge-mall">CARPMUG OFFICIAL</span>
             <span class="badge-stock">Made to Order / In Stock (${p.stock || 8} units)</span>
           </div>
           <h1 class="pdp-title">${esc(p.name)}</h1>
           <div class="pdp-meta-row">
             <span><b class="stars">★★★★★</b> 4.9 (${revs.length} Reviews)</span>
             <span>|</span>
-            <span>Workshop: <b>${esc(p.brand || "Carpenter Mughal")}</b></span>
+            <span>Brand: <b>CARPMUG</b></span>
             <span>|</span>
             <span>${p.sold || 40}+ Built</span>
           </div>
@@ -1497,7 +1570,7 @@
               <span class="pdp-old">Rs. ${Number(p.oldPrice || p.price).toLocaleString()}</span>
               <span class="pdp-disc">${esc(p.discount || "-25%")} OFF</span>
             </div>
-            <div class="voucher-tag">🎟️ Code: <b>MUGHAL10</b> for Extra 10% Workshop Discount</div>
+            <div class="voucher-tag">🎟️ Code: <b>MUGHAL10</b> for Extra 10% Discount</div>
           </div>
 
           <div class="opt-group">
@@ -1533,8 +1606,8 @@
         <aside class="pdp-side-box">
           <div class="side-sec">
             <div class="side-title">Delivery &amp; Fitting</div>
-            <div class="side-row"><span>📍</span><div><b>All Over Pakistan</b><br><span style="color:var(--muted);font-size:12px;">Lahore, Islamabad, Karachi &amp; Nationwide</span></div></div>
-            <div class="side-row"><span>🪚</span><div><b>Carpenter Fitting Included</b><br><span style="color:var(--green);font-size:12px;font-weight:700;">Safe Home Delivery &amp; Setup</span></div></div>
+            <div class="side-row"><span>📍</span><div><b>All Over Pakistan</b><br><span style="color:var(--muted);font-size:12px;">Karachi, Lahore, Islamabad &amp; Nationwide</span></div></div>
+            <div class="side-row"><span>🔨</span><div><b>Fitting Included</b><br><span style="color:var(--green);font-size:12px;font-weight:700;">Safe Home Delivery &amp; Setup</span></div></div>
           </div>
           <div class="side-sec">
             <div class="side-title">Wood Guarantee</div>
@@ -1542,8 +1615,8 @@
             <div class="side-row"><span>🛡️</span><div><b>${esc(p.warranty || "10 Years Structure Warranty")}</b></div></div>
           </div>
           <div class="side-sec">
-            <div class="side-title">Crafted By</div>
-            <div style="font-weight:900;font-size:15px;color:var(--wood-dark);">CARPMUG (Carpenter Mughal) ✔️</div>
+            <div class="side-title">Official Brand</div>
+            <div style="font-weight:900;font-size:15px;color:var(--wood-dark);">CARPMUG Official ✔️</div>
             <div class="seller-stats">
               <div class="s-stat"><b>99%</b><span>Wood Purity</span></div>
               <div class="s-stat"><b>98%</b><span>On-Time Delivery</span></div>
@@ -1565,7 +1638,7 @@
           <div class="desc-text">${esc(p.desc)}</div>
           <h3 style="margin-bottom:10px;color:var(--wood-dark);">Wood &amp; Polish Specifications</h3>
           <table class="specs-table">
-            <tr><td>Workshop</td><td>${esc(p.brand || "Carpenter Mughal")}</td></tr>
+            <tr><td>Brand</td><td>CARPMUG Official</td></tr>
             <tr><td>Category</td><td>${esc(p.category)}</td></tr>
             <tr><td>Wood Type / Material</td><td>${esc(p.material || "Seasoned Solid Sheesham")}</td></tr>
             <tr><td>Available Sizes</td><td>${esc(sizes.join(", "))}</td></tr>
@@ -1673,7 +1746,7 @@
   function orderWhatsApp(id) {
     const p = prods.find(x => x.id === id);
     if (!p) return;
-    openWhatsAppCustom(`Assalam-o-Alaikum Carpenter Mughal (CARPMUG)!\nMujhe ye wood item order/discuss karna hai:\n*${p.name}*\nSize: ${selSz}\nPolish: ${selCl}\nQty: ${detQty}\nPrice: Rs. ${(p.price * detQty).toLocaleString()}`);
+    openWhatsAppCustom(`Assalam-o-Alaikum CARPMUG!\nMujhe ye wood item order/discuss karna hai:\n*${p.name}*\nSize: ${selSz}\nPolish: ${selCl}\nQty: ${detQty}\nPrice: Rs. ${(p.price * detQty).toLocaleString()}`);
   }
 
   function rndProjects() {
@@ -1694,7 +1767,7 @@
               <p class="proj-desc">${esc(pj.desc)}</p>
             </div>
             <div class="proj-btns">
-              <button type="button" class="btn-proj-wa" onclick="openWhatsAppCustom('Assalam-o-Alaikum Carpenter Mughal! Mujhe aapke project (${pj.title.replace(/'/g,"")}) jaisa kaam karwana hai.')">💬 Book on WhatsApp</button>
+              <button type="button" class="btn-proj-wa" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG! Mujhe aapke project (${pj.title.replace(/'/g,"")}) jaisa kaam karwana hai.')">💬 Book on WhatsApp</button>
               <button type="button" class="btn-proj-bk" onclick="openProjDet(${pj.id})">🖼️ View Photos</button>
             </div>
           </div>
@@ -1715,7 +1788,7 @@
         ${imgs.map((s, idx) => `<img src="${s}" onerror="this.src='${FALLBACK_IMG}'" alt="Project Photo ${idx+1}" onclick="magnifyImage(this)" style="width:100%;height:175px;object-fit:cover;border-radius:12px;cursor:zoom-in;border:1px solid var(--border);" />`).join("")}
       </div>
       <p style="font-size:14px;line-height:1.65;color:#3a2b20;margin-bottom:18px;">${esc(pj.desc)}</p>
-      <button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('Assalam-o-Alaikum Carpenter Mughal! Mujhe (${pj.title.replace(/'/g,"")}) jaisa woodwork project book karna hai.')">💬 Book Similar Project on WhatsApp</button>
+      <button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('Assalam-o-Alaikum CARPMUG! Mujhe (${pj.title.replace(/'/g,"")}) jaisa woodwork project book karna hai.')">💬 Book Similar Project on WhatsApp</button>
     `;
     openM("projM");
   }
@@ -1737,7 +1810,7 @@
     const h = document.getElementById("calcH").value;
     const area = document.getElementById("calcArea").innerText;
     const cost = document.getElementById("calcCost").innerText;
-    openWhatsAppCustom(`Assalam-o-Alaikum Carpenter Mughal!\nMaine aapki website par Wood Estimate check kiya hai:\nWork: ${typeTxt}\nSize: ${w}ft x ${h}ft (${area} Sq. Ft.)\nEstimated Cost: ${cost}\nBaraye meherbani final quote dein.`);
+    openWhatsAppCustom(`Assalam-o-Alaikum CARPMUG!\nMaine aapki website par Wood Estimate check kiya hai:\nWork: ${typeTxt}\nSize: ${w}ft x ${h}ft (${area} Sq. Ft.)\nEstimated Cost: ${cost}\nBaraye meherbani final quote dein.`);
   }
 
   async function submitBooking(e) {
@@ -1757,21 +1830,15 @@
       saveStore("cm_wood_b2", bks);
       await pushRecordToCloud("bookings", rec);
       await sendToOwnerEmail(`New CARPMUG Booking: ${srv} (${nm})`, {
-        Type: "Carpenter Booking",
-        Service: srv,
-        Customer_Name: nm,
-        Phone: ph,
-        City_Area: ct,
-        Wood_Type: wd,
-        Details: dt
+        Type: "Carpentry Booking", Service: srv, Customer_Name: nm, Phone: ph, City_Area: ct, Wood_Type: wd, Details: dt
       });
       e.target.reset();
 
-      if (confirm("✅ Booking Aapki Email aur Workshop par Bhej Di Gayi Hai!\n\nClick OK to also send directly on Carpenter Mughal WhatsApp!")) {
-        openWhatsAppCustom(`New Carpenter Booking!\nService: ${srv}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nWood: ${wd}\nDetails: ${dt}`);
+      if (confirm("✅ Booking Aapki Email par Bhej Di Gayi Hai!\n\nClick OK to also send directly on CARPMUG WhatsApp!")) {
+        openWhatsAppCustom(`New CARPMUG Booking!\nService: ${srv}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nWood: ${wd}\nDetails: ${dt}`);
       }
     } finally {
-      btn.disabled = false; btn.innerText = "📅 Confirm Carpenter Booking";
+      btn.disabled = false; btn.innerText = "📅 Confirm CARPMUG Booking";
     }
   }
 
@@ -1792,13 +1859,7 @@
       saveStore("cm_wood_c2", cmps);
       await pushRecordToCloud("complaints", rec);
       await sendToOwnerEmail(`New CARPMUG Complaint #${tid} (${nm})`, {
-        Type: "Customer Complaint",
-        Ticket_ID: tid,
-        Customer_Name: nm,
-        Phone: ph,
-        Order_ID: ord,
-        Issue_Type: ctype,
-        Details: det
+        Type: "Customer Complaint", Ticket_ID: tid, Customer_Name: nm, Phone: ph, Order_ID: ord, Issue_Type: ctype, Details: det
       });
       e.target.reset();
 
@@ -1874,7 +1935,7 @@
 
   function applyPromo() {
     const code = document.getElementById("promoIn").value.trim().toUpperCase();
-    if (code === "MUGHAL10" || code === "SAVE10") { promoPct = 0.10; alert("🎉 10% Workshop Discount Applied!"); }
+    if (code === "MUGHAL10" || code === "SAVE10") { promoPct = 0.10; alert("🎉 10% Discount Applied!"); }
     else { promoPct = 0; alert("Invalid code! Try: MUGHAL10"); }
     updC();
   }
@@ -1930,20 +1991,13 @@
       saveStore("cm_wood_o2", ords);
       await pushRecordToCloud("orders", rec);
       await sendToOwnerEmail(`New CARPMUG Order #${oid} - Rs. ${tot.toLocaleString()}`, {
-        Order_ID: oid,
-        Customer_Name: nm,
-        Phone: ph,
-        City: ct,
-        Address: ad,
-        Payment_Method: pay,
-        Items_Ordered: sm,
-        Total_Amount: "Rs. " + tot.toLocaleString()
+        Order_ID: oid, Customer_Name: nm, Phone: ph, City: ct, Address: ad, Payment_Method: pay, Items_Ordered: sm, Total_Amount: "Rs. " + tot.toLocaleString()
       });
 
       cart = []; promoPct = 0; saveStore("cm_wood_cart2", cart); updC(); closeM("chkM"); e.target.reset();
 
-      if (confirm(`✅ Order Confirmed!\nOrder ID: ${oid}\n(Aapka order email par bhej diya gaya hai)\n\nClick OK to also send order on Carpenter Mughal WhatsApp!`)) {
-        openWhatsAppCustom(`New Woodwork Order #${oid}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nAddress: ${ad}\nPayment: ${pay}\nItems: ${sm}\nTotal: Rs. ${tot.toLocaleString()}`);
+      if (confirm(`✅ Order Confirmed!\nOrder ID: ${oid}\n(Aapka order email par bhej diya gaya hai)\n\nClick OK to also send order on CARPMUG WhatsApp!`)) {
+        openWhatsAppCustom(`New CARPMUG Woodwork Order #${oid}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nAddress: ${ad}\nPayment: ${pay}\nItems: ${sm}\nTotal: Rs. ${tot.toLocaleString()}`);
       }
     } finally {
       btn.disabled = false; btn.innerText = "Confirm & Place Woodwork Order";
@@ -1977,8 +2031,7 @@
     if (!fls.length) return alert("Select at least 1 photo!");
 
     const btn = document.getElementById("btnPubProd");
-    btn.disabled = true;
-    btn.innerText = "⏳ Uploading Photos to Cloud...";
+    btn.disabled = true; btn.innerText = "⏳ Uploading Photos to Cloud...";
 
     try {
       const arr = await processFilesToUrls(fls);
@@ -1988,7 +2041,7 @@
       const highRaw = document.getElementById("npHigh").value.trim();
 
       prods.unshift({
-        id: Date.now(), name: document.getElementById("npName").value.trim(), brand: document.getElementById("npBrand").value.trim() || "Carpenter Mughal Workshop",
+        id: Date.now(), name: document.getElementById("npName").value.trim(), brand: document.getElementById("npBrand").value.trim() || "CARPMUG Official",
         category: document.getElementById("npCat").value.trim(), stock: Number(document.getElementById("npStock").value) || 5, sold: 1,
         price: pr, oldPrice: op > 0 ? op : pr, discount: "-" + (dc > 0 ? dc : 10) + "%",
         sizes: document.getElementById("npSize").value.split(",").map(s => s.trim()).filter(Boolean),
@@ -2004,8 +2057,7 @@
       document.getElementById("npPreview").innerHTML = "";
       alert(`🎉 Live Published! ${arr.length} Photos ab poori duniya mein har customer ko dikhengi!`);
     } finally {
-      btn.disabled = false;
-      btn.innerText = "🚀 Publish Wood Item Live";
+      btn.disabled = false; btn.innerText = "🚀 Publish Wood Item Live";
     }
   }
 
@@ -2015,8 +2067,7 @@
     if (!fls.length) return alert("Select at least 1 project photo!");
 
     const btn = document.getElementById("btnPubProj");
-    btn.disabled = true;
-    btn.innerText = "⏳ Uploading Project Photos...";
+    btn.disabled = true; btn.innerText = "⏳ Uploading Project Photos...";
 
     try {
       const arr = await processFilesToUrls(fls);
@@ -2035,8 +2086,7 @@
       document.getElementById("pjPreview").innerHTML = "";
       alert("🏆 Mega Project Live Updated!");
     } finally {
-      btn.disabled = false;
-      btn.innerText = "🏆 Add Project Live to Portfolio";
+      btn.disabled = false; btn.innerText = "🏆 Add Project Live to Portfolio";
     }
   }
 
@@ -2060,8 +2110,7 @@
     e.preventDefault();
     const f = document.getElementById("naImg").files[0];
     const btn = document.getElementById("btnPubAd");
-    btn.disabled = true;
-    btn.innerText = "⏳ Publishing Banner...";
+    btn.disabled = true; btn.innerText = "⏳ Publishing Banner...";
     try {
       let imgUrl = "";
       if (f) {
@@ -2074,8 +2123,7 @@
       rndAds(); closeM("setM"); e.target.reset();
       alert("🖼️ Banner Published Live!");
     } finally {
-      btn.disabled = false;
-      btn.innerText = "Publish Banner Live";
+      btn.disabled = false; btn.innerText = "Publish Banner Live";
     }
   }
 
@@ -2130,7 +2178,7 @@
       </div>
     `).join("");
 
-    document.getElementById("bkList").innerHTML = !liveBks.length ? "No carpenter bookings yet." : liveBks.map(b => `
+    document.getElementById("bkList").innerHTML = !liveBks.length ? "No bookings yet." : liveBks.map(b => `
       <div class="arec"><b>${esc(b.srv)}</b> &mdash; ${esc(b.name)} (${esc(b.phone)})<br>City: ${esc(b.city)} | Wood: ${esc(b.wood)}<br>${esc(b.det)}</div>
     `).join("");
 
