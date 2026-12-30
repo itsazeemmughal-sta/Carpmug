@@ -1,14 +1,25 @@
 {
-  "name": "CARPMUG — Custom Wood & Carpentry",
+  "name": "CARPMUG — Custom Wood Furniture & Carpentry",
   "short_name": "CARPMUG",
-  "description": "Custom Wood Furniture & Carpentry across Pakistan.",
+  "description": "Custom wood furniture & carpentry in Sheesham, Teak, Walnut, UV, MDF & Lasani across Pakistan.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a100a",
   "theme_color": "#1a100a",
-  "prefer_related_applications": false,
+  "orientation": "portrait-primary",
   "icons": [
-    { "src": "https://i.ibb.co/tPKWNmVr/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "https://i.ibb.co/tPKWNmVr/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "https://i.ibb.co/tPKWNmVr/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/tPKWNmVr/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
