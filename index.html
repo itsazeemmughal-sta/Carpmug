@@ -1,4 +1,23 @@
 
+Aapke bataye hue **saare issues** ek hi baar mein fix aur upgrade kar diye gaye hain:
+
+1. **Install Button Fix:** App install hone ke baad (ya jab app mobile home screen se khulegi) upar wala **`Install App` bar khud gayab** ho jayega, aur browser tab ke liye ek chhota **`✕`** button bhi laga diya hai.
+2. **Google Search Logo & Mobile Icon:** `<head>` mein Google Search ke standard **`48x48`, `192x192`, `shortcut icon`, `apple-touch-icon` aur Schema `ImageObject`** sab aapke CARPMUG logo (`https://i.ibb.co/tPKWNmVr/logo.png`) par set kar diye hain. *(Iske niche `manifest.json` ka code bhi diya hai taake GitHub par icon 100% pakka ho).*
+3. **Mobile App View (Koi Half-Show Nahi!):**
+   * **AR Room, 2D Designer, Budget Planner, Projects, Booking, Calculator, Track Order, aur Complain** — sab par mobile mein **Native App Sub-Tabs** laga diye hain aur CSS grid overflow (`min-width: 0`) fix kar diya hai, taake koi bhi box ya table screen se bahar kat kar "half show" na ho!
+   * **Cart Drawer & Modals:** Mobile par poori screen / bottom-sheet app view mein khulenge.
+   * **PC par:** Bilkul waisa hi full multi-column desktop layout chalega!
+4. **Complain Option:** Top links, Quick Tools strip, Mobile Bottom Bar / Track & Complain page har jagah **1-Click Complain** button add kar diya hai.
+5. **👤 My Account Section (Har User ke Liye):**
+   * User apni **DP (Photo)** upload kar sakta hai (auto-crop & save), apna **Naam, Phone, Email, City, Complete Address, aur Pasandeeda Lakri** save kar sakta hai.
+   * Profile save hone ke baad **Checkout, Site Visit Booking, Callback, aur Complain** forms mein naam/phone/address **khud-ba-khud fill** ho jayenge!
+   * Account ke andar user apne **Orders, Bookings, aur Complaints** ki history bhi dekh sakega.
+
+---
+
+### 📄 Poora Updated `index.html` Code (Direct GitHub par Paste Karein)
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,8 +31,11 @@
   <title>CARPMUG — Custom Wood Furniture &amp; Carpentry App</title>
   <meta name="google-site-verification" content="8xR0Ge0Lkqd--XOFpiIqOVz4IxEiRq2zozO1-kSOAwo" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="shortcut icon" href="https://i.ibb.co/tPKWNmVr/logo.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://i.ibb.co/tPKWNmVr/logo.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co/tPKWNmVr/logo.png" />
-  <link rel="apple-touch-icon" href="https://i.ibb.co/tPKWNmVr/logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/tPKWNmVr/logo.png" />
+  <meta name="msapplication-TileImage" content="https://i.ibb.co/tPKWNmVr/logo.png" />
   <meta name="description" content="CARPMUG — Custom Wood Furniture & Carpentry in Sheesham, Teak, Walnut, UV, MDF & Lasani across Pakistan. Founded solo at age 16 by Muhammed Azeem Mughal in Karachi." />
   <meta property="og:site_name" content="CARPMUG" />
   <meta property="og:type" content="website" />
@@ -21,14 +43,17 @@
   <meta property="og:description" content="Custom furniture in any wood you choose — Sheesham, Teak, Walnut, Lasani, MDF & UV Sheets across Pakistan." />
   <meta property="og:image" content="https://i.ibb.co/tPKWNmVr/logo.png" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#website","name":"CARPMUG","alternateName":["Carpmug","CARPMUG Woodworks"],"url":"https://itsazeemmughal-sta.github.io/Carpmug/"},{"@type":"Person","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#founder","name":"Muhammed Azeem Mughal","alternateName":["Azeem Mughal","CARPMUG Owner","CARPMUG Founder"],"jobTitle":"Founder & Owner","image":["https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png"],"address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"description":"Muhammed Azeem Mughal is the 16-year-old solo founder of CARPMUG from Karachi, Pakistan, who built the CARPMUG custom wood furniture and carpentry app completely alone without a team.","worksFor":{"@id":"https://itsazeemmughal-sta.github.io/Carpmug/#organization"}},{"@type":"Organization","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#organization","name":"CARPMUG","url":"https://itsazeemmughal-sta.github.io/Carpmug/","logo":"https://i.ibb.co/tPKWNmVr/logo.png","founder":{"@id":"https://itsazeemmughal-sta.github.io/Carpmug/#founder"},"email":"carpmugwoodworkcontecter@gmail.com","telephone":"+923222516470","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"}}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#website","name":"CARPMUG","alternateName":["Carpmug","CARPMUG Woodworks"],"url":"https://itsazeemmughal-sta.github.io/Carpmug/"},{"@type":"Person","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#founder","name":"Muhammed Azeem Mughal","alternateName":["Azeem Mughal","CARPMUG Owner","CARPMUG Founder"],"jobTitle":"Founder & Owner","image":["https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png"],"address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"description":"Muhammed Azeem Mughal is the 16-year-old solo founder of CARPMUG from Karachi, Pakistan, who built the CARPMUG custom wood furniture and carpentry app completely alone without a team.","worksFor":{"@id":"https://itsazeemmughal-sta.github.io/Carpmug/#organization"}},{"@type":"Organization","@id":"https://itsazeemmughal-sta.github.io/Carpmug/#organization","name":"CARPMUG","url":"https://itsazeemmughal-sta.github.io/Carpmug/","logo":{"@type":"ImageObject","url":"https://i.ibb.co/tPKWNmVr/logo.png","width":512,"height":512},"image":"https://i.ibb.co/tPKWNmVr/logo.png","founder":{"@id":"https://itsazeemmughal-sta.github.io/Carpmug/#founder"},"email":"carpmugwoodworkcontecter@gmail.com","telephone":"+923222516470","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"}}]}
   </script>
   <style>
     :root{--wood-dark:#1a100a;--wood-rich:#3b2314;--primary:#c87d32;--accent:#f59e0b;--bg:#f7f4f0;--card:#ffffff;--text:#1f1610;--muted:#6b5b4e;--border:#e6ddd3;--green:#16a34a;--soft:#fbf4ec;}
     body.dark{--bg:#100a06;--card:#1c120b;--text:#f5ebe0;--muted:#b8a696;--border:#3b2719;--soft:#281910;}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
     html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);transition:background .3s,color .3s;}
     button,input,select,textarea{font-family:inherit;touch-action:manipulation;}
+    img,svg,canvas,video{max-width:100%;}
+    .grid > *, .split-2 > *, .grid-2 > *, .grid-3 > *, .grid-4 > *, .pdp-main > *, .proj-grid > *, .footer-inner > *, .founder-grid > *{min-width:0;}
+    .panel-box, .arec, .card, .proj-card, .warranty-card{max-width:100%;overflow-wrap:break-word;word-wrap:break-word;}
 
     #splashScreen{position:fixed;inset:0;z-index:9999;height:100vh;height:100dvh;background:radial-gradient(circle at top,#3b2314 0%,#220e02 55%,#0d0704 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:transform .75s cubic-bezier(.77,0,.175,1),opacity .6s ease;}
     #splashScreen.hide{transform:translateY(-100%) scale(.96);opacity:0;pointer-events:none;}
@@ -39,11 +64,13 @@
     .splash-sub{margin-top:10px;font-size:13.5px;color:#d6c7b8;max-width:420px;line-height:1.5;}
     .splash-bar{width:200px;height:4px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:20px auto 16px;}
     .splash-fill{width:0;height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);animation:loadBar 1.9s ease forwards;}
-    @keyframes loadBar{to{width:100%;}} @keyframes pptZoom{from{opacity:0;transform:scale(.82) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}} @keyframes pptSlide{from{opacity:0;transform:translateX(36px) scale(.98);}to{opacity:1;transform:translateX(0) scale(1);}} @keyframes pptUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes loadBar{to{width:100%;}} @keyframes pptZoom{from{opacity:0;transform:scale(.82) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}} @keyframes pptSlide{from{opacity:0;transform:translateX(28px) scale(.98);}to{opacity:1;transform:translateX(0) scale(1);}} @keyframes pptUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
     .btn-enter{background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 28px;border-radius:30px;font-size:14px;font-weight:800;cursor:pointer;}
 
-    .install-bar{background:linear-gradient(90deg,#2b1a0e,#4a2c16);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;}
-    .install-btn{background:#f59e0b;color:#1a100a;border:none;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap;}
+    .install-bar{background:linear-gradient(90deg,#2b1a0e,#4a2c16);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;}
+    .install-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .install-btn{background:#f59e0b;color:#1a100a;border:none;padding:6px 13px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap;}
+    .install-close{background:rgba(255,255,255,.15);color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:900;cursor:pointer;}
     .top-strip{background:var(--wood-dark);color:#e2d5c8;font-size:12px;padding:7px 20px;}
     .top-strip-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
     .top-links{display:flex;gap:14px;align-items:center;} .top-links span{cursor:pointer;} .top-links span:hover{color:#f6c478;}
@@ -57,20 +84,23 @@
     .brand-sub{font-size:8.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:1.4px;margin-top:2px;padding-left:3px;}
 
     .main-nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;}
-    .mnav-btn{border:none;background:transparent;padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;}
+    .mnav-btn{border:none;background:transparent;padding:8px 11px;border-radius:9px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;}
     .mnav-btn.active{background:var(--wood-dark);color:#f6c478;}
 
-    .nav-search{flex:1 1 260px;max-width:340px;display:flex;background:var(--soft);border-radius:11px;border:1.5px solid var(--border);overflow:hidden;}
-    .nav-search input{flex:1 1 auto;border:none;background:transparent;padding:9px 12px;font-size:14px;outline:none;color:var(--text);min-width:60px;}
-    .nav-search button{background:var(--primary);color:#fff;border:none;padding:0 13px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;}
+    .nav-search{flex:1 1 220px;max-width:320px;display:flex;background:var(--soft);border-radius:11px;border:1.5px solid var(--border);overflow:hidden;}
+    .nav-search input{flex:1 1 auto;border:none;background:transparent;padding:9px 11px;font-size:14px;outline:none;color:var(--text);min-width:50px;}
+    .nav-search button{background:var(--primary);color:#fff;border:none;padding:0 12px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;}
     .mic-btn{background:transparent!important;color:var(--text)!important;padding:0 8px!important;font-size:16px!important;}
 
     .nav-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
-    .nav-btn{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+    .nav-btn{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+    .nav-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--primary);}
     .badge{background:var(--primary);color:#fff;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:20px;}
 
     .container{max-width:1280px;margin:0 auto;padding:16px;min-height:70vh;}
-    .page-sec{display:none;} .page-sec.active{display:block;animation:pptSlide .42s cubic-bezier(.22,1,.36,1);}
+    .page-sec{display:none;} .page-sec.active{display:block;animation:pptSlide .38s cubic-bezier(.22,1,.36,1);}
+    .mob-subtabs{display:none;}
+
     .hero-wrap{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:0 12px 28px rgba(0,0,0,.14);background:var(--wood-dark);}
     .slide{display:none;padding:34px 40px;color:#fff;align-items:center;justify-content:space-between;gap:24px;min-height:250px;}
     .slide.active{display:flex;animation:pptZoom .5s ease;}
@@ -91,19 +121,19 @@
 
     .quick-bar{background:var(--card);border:1.5px solid var(--primary);border-radius:16px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
     .qb-form{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;}
-    .qb-form input{padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;outline:none;min-width:140px;flex:1;}
-    .qb-form button{background:var(--green);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;}
+    .qb-form input{padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px;outline:none;min-width:130px;flex:1;}
+    .qb-form button{background:var(--green);color:#fff;border:none;padding:11px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;}
     .tools-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;}
-    .tool-chip{background:var(--card);border:1.5px solid var(--border);color:var(--text);padding:8px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
+    .tool-chip{background:var(--card);border:1.5px solid var(--border);color:var(--text);padding:8px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;}
 
     .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
     .flash-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;} .flash-title h2{font-size:20px;font-weight:900;}
     .timer-box{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--primary);}
     .t-pill{background:var(--wood-dark);color:#f6c478;padding:3px 7px;border-radius:6px;font-size:11px;}
     .filter-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-    .sort-select{padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:700;color:var(--text);outline:none;}
+    .sort-select{padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:700;color:var(--text);outline:none;max-width:100%;}
     .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;}
-    .pill{background:var(--card);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+    .pill{background:var(--card);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
     .pill.active,.pill:hover{background:var(--wood-dark);color:#f6c478;border-color:var(--wood-dark);}
 
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:15px;}
@@ -154,8 +184,8 @@
     .swatch-dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block;}
     .qty-row{display:flex;align-items:center;gap:12px;margin:12px 0;}
     .qty-box{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;}
-    .qty-box button{width:34px;height:34px;border:none;background:var(--soft);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;}
-    .qty-box span{width:38px;text-align:center;font-weight:800;font-size:14px;}
+    .qty-box button{width:36px;height:36px;border:none;background:var(--soft);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;}
+    .qty-box span{width:40px;text-align:center;font-weight:800;font-size:14px;}
     .pdp-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
     .btn-buy{background:linear-gradient(135deg,var(--primary),#e08e3d);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;}
     .btn-cart-add{background:var(--wood-dark);color:#f6c478;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;}
@@ -171,7 +201,7 @@
     .dtab-btn.active{background:var(--wood-dark);color:#f6c478;}
     .desc-text{font-size:14px;line-height:1.7;white-space:pre-line;margin-bottom:16px;}
     .highlights-list{background:var(--soft);border-radius:12px;padding:12px 18px;margin-bottom:16px;} .highlights-list li{margin:5px 0;font-size:13px;}
-    .specs-table{width:100%;border-collapse:collapse;} .specs-table td{padding:9px 12px;border:1px solid var(--border);font-size:13px;} .specs-table td:first-child{background:var(--soft);font-weight:800;width:34%;}
+    .specs-table{width:100%;border-collapse:collapse;} .specs-table td{padding:9px 12px;border:1px solid var(--border);font-size:13px;} .specs-table td:first-child{background:var(--soft);font-weight:800;width:36%;}
 
     .rev-summary{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;background:var(--soft);padding:16px;border-radius:14px;margin-bottom:16px;}
     .rev-big{text-align:center;} .rev-big b{font-size:38px;font-weight:900;}
@@ -184,8 +214,9 @@
     .split-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
     .ar-stage{position:relative;width:100%;height:320px;background:#1a100a;border-radius:16px;overflow:hidden;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;}
     .ar-stage video,.ar-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-    .ar-furn{position:absolute;width:160px;cursor:move;touch-action:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));border:2px dashed #f59e0b;border-radius:10px;}
-    .designer-stage{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;}
+    .ar-furn{position:absolute;width:150px;cursor:move;touch-action:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));border:2px dashed #f59e0b;border-radius:10px;z-index:5;}
+    .ar-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fde68a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;z-index:6;pointer-events:none;white-space:nowrap;}
+    .designer-stage{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;overflow:hidden;}
     .calc-result{background:linear-gradient(135deg,#2b1a0e,#4a2c16);color:#fff;padding:15px;border-radius:12px;margin:12px 0;} .calc-result b{font-size:21px;color:#fde68a;display:block;margin:4px 0;}
 
     .hero-banner-mini{background:linear-gradient(125deg,#1a100a 0%,#4b2d18 65%,#c87d32 100%);color:#fff;border-radius:18px;padding:24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
@@ -196,13 +227,18 @@
     .proj-body{padding:15px;flex:1;display:flex;flex-direction:column;justify-content:space-between;} .proj-body h3{font-size:16px;font-weight:900;margin-bottom:5px;}
     .proj-meta{font-size:11.5px;color:var(--primary);font-weight:800;margin-bottom:6px;} .proj-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px;}
     .proj-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-    .btn-proj-wa{background:#16a34a;color:#fff;border:none;padding:9px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;}
-    .btn-proj-bk{background:var(--wood-dark);color:#f6c478;border:none;padding:9px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;}
+    .btn-proj-wa{background:#16a34a;color:#fff;border:none;padding:10px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;}
+    .btn-proj-bk{background:var(--wood-dark);color:#f6c478;border:none;padding:10px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;}
 
     .track-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;}
     .ts-box{background:var(--soft);padding:8px 4px;border-radius:8px;text-align:center;font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--border);}
     .ts-box.done{background:#dcfce7;color:#15803d;border-color:#86efac;}
-    .warranty-card{background:linear-gradient(135deg,#1a100a,#3b2314);color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-top:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    .warranty-card{background:linear-gradient(135deg,#1a100a,#3b2314);color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-top:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+
+    .acc-hero{background:linear-gradient(135deg,#1a100a,#3b2314);color:#fff;border-radius:18px;padding:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;border:1px solid rgba(246,196,120,.3);}
+    .acc-dp-wrap{position:relative;width:88px;height:88px;flex-shrink:0;}
+    .acc-dp{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;background:#2b1a0e;}
+    .acc-dp-btn{position:absolute;bottom:0;right:0;background:#f59e0b;color:#1a100a;border:2px solid #fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;font-weight:900;}
 
     .founder-grid{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start;}
     .founder-photo{width:100%;height:300px;object-fit:cover;object-position:top center;border-radius:16px;border:3px solid var(--primary);}
@@ -234,7 +270,7 @@
     .cd-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
     .cd-body{flex:1;overflow-y:auto;padding:14px 18px;} .cd-foot{padding:16px 18px;border-top:1px solid var(--border);background:var(--soft);}
     .citem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
-    .citem-img{width:50px;height:50px;border-radius:9px;object-fit:cover;border:1px solid var(--border);}
+    .citem-img{width:54px;height:54px;border-radius:9px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;}
 
     .modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px);}
     .modal.open{display:flex;animation:pptZoom .25s ease;}
@@ -242,7 +278,7 @@
     .modal-card.narrow{max-width:450px;}
     .close-btn{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:none;background:var(--soft);color:var(--text);font-weight:900;font-size:15px;cursor:pointer;}
     .field{margin-bottom:10px;} .field label{display:block;font-size:11.5px;font-weight:800;margin-bottom:4px;}
-    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none;}
+    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;} .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
     .btn-primary{width:100%;background:var(--wood-dark);color:#f6c478;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;}
     .btn-primary:disabled{opacity:.6;cursor:wait;}
@@ -262,24 +298,46 @@
     .cloud-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:10px;}
     .s-stat{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;} .s-stat b{font-size:14px;color:var(--green);display:block;} .s-stat span{font-size:10.5px;color:var(--muted);}
 
-    .bottom-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:190;background:var(--card);border-top:1px solid var(--border);justify-content:space-around;padding:7px 0;box-shadow:0 -4px 14px rgba(0,0,0,.08);}
-    .btab{background:none;border:none;font-size:10px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;}
+    .bottom-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:190;background:var(--card);border-top:1px solid var(--border);justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08);}
+    .btab{background:none;border:none;font-size:10px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1;}
+    .btab span{font-size:16px;}
     .btab.active{color:var(--primary);}
 
     @media(max-width:1024px){.pdp-main{grid-template-columns:1fr 1fr;}.pdp-side-box{grid-column:1/-1;}.main-nav{display:none;}.footer-inner{grid-template-columns:1fr 1fr;}}
     @media(max-width:768px){
-      .top-strip{display:none;} .container{padding:10px;} .nav-inner{flex-wrap:wrap;gap:8px;padding:8px 12px;}
+      .top-strip{display:none;}
+      .container{padding:10px 10px 24px;}
+      .nav-inner{flex-wrap:wrap;gap:6px;padding:8px 10px;}
+      .brand-rest{font-size:15px;} .nav-c-img{width:24px;height:24px;}
       .nav-search{order:3;flex:1 0 100%;width:100%;max-width:100%;margin-top:2px;}
+      .nav-actions{gap:4px;} .nav-btn{padding:6px 8px;font-size:11.5px;} .nav-btn .hide-xs{display:none;}
       .nav-btn.hide-sm{display:none;}
-      .slide{flex-direction:column;padding:18px 14px;text-align:center;min-height:200px;} .slide h1{font-size:20px;}
+      .slide{flex-direction:column;padding:16px 14px;text-align:center;min-height:190px;gap:12px;} .slide h1{font-size:19px;}
       .slide-btns{justify-content:center;} .slide-img{width:100%;height:145px;}
+      .hero-banner-mini{padding:16px 14px;border-radius:14px;margin-bottom:12px;} .hero-banner-mini h1{font-size:19px!important;}
       .trust-strip{grid-template-columns:1fr 1fr;gap:8px;} .trust-item{padding:9px;}
+      .quick-bar{padding:12px;} .qb-form{width:100%;} .qb-form input,.qb-form button{width:100%;}
+      .filter-controls{width:100%;} .filter-controls .sort-select{flex:1 1 45%;}
       .grid{grid-template-columns:repeat(2,1fr);gap:10px;}
-      .card-img{height:150px;} .card-title{font-size:12px;} .price-now{font-size:14.5px;}
-      .pdp-main{grid-template-columns:1fr;padding:14px;gap:14px;} .pdp-gallery-main{height:275px;}
+      .card-img{height:145px;} .card-title{font-size:12px;} .price-now{font-size:14.5px;}
+      .pdp-main{grid-template-columns:1fr;padding:12px;gap:14px;} .pdp-gallery-main{height:255px;}
+      .pdp-thumbs{grid-template-columns:repeat(5,1fr);}
       .rev-summary,.split-2,.grid-2,.grid-3,.grid-4,.footer-inner,.founder-grid{grid-template-columns:1fr;}
-      .founder-photo{height:260px;} .proj-grid{grid-template-columns:1fr;}
-      .bottom-bar{display:flex;} .wa-float{bottom:66px;right:10px;padding:8px 12px;font-size:12px;} .top-btn{bottom:66px;left:10px;}
+      .rev-form{flex-direction:column;} .rev-form input,.rev-form select,.rev-form button{width:100%;}
+      .founder-photo{height:250px;} .proj-grid{grid-template-columns:1fr;}
+      .panel-box{padding:14px 12px;border-radius:14px;margin-bottom:14px;}
+      .ar-stage{height:265px;} .ar-furn{width:130px;}
+      .warranty-card{flex-direction:column;align-items:flex-start;}
+      .mob-subtabs{display:flex;gap:6px;overflow-x:auto;padding:5px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;scrollbar-width:none;}
+      .mob-stab{flex:1;min-width:max-content;border:none;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
+      .mob-stab.active{background:var(--wood-dark);color:#f6c478;}
+      .mob-sec-hidden{display:none !important;}
+      .cart-drawer{max-width:100%;width:100%;right:-100%;}
+      .cd-foot{padding:14px 14px calc(18px + env(safe-area-inset-bottom));}
+      .modal{padding:0;align-items:flex-end;}
+      .modal-card,.modal-card.narrow{max-width:100%;border-radius:20px 20px 0 0;padding:18px 14px 28px;max-height:92dvh;}
+      .bottom-bar{display:flex;} .wa-float{bottom:68px;right:10px;padding:8px 12px;font-size:12px;} .top-btn{bottom:68px;left:10px;}
+      .site-footer{padding:28px 14px 100px;}
       .wiz-steps{grid-template-columns:1fr 1fr;}
     }
   </style>
@@ -296,7 +354,10 @@
 
   <div id="installBar" class="install-bar">
     <span>📲 <b>CARPMUG App:</b> Install directly on your mobile or desktop</span>
-    <button type="button" class="install-btn" id="btnInstallApp" onclick="triggerInstall()">Install App</button>
+    <div class="install-actions">
+      <button type="button" class="install-btn" id="btnInstallApp" onclick="triggerInstall()">Install App</button>
+      <button type="button" class="install-close" onclick="dismissInstallBar()" title="Dismiss">✕</button>
+    </div>
   </div>
 
   <div class="top-strip">
@@ -306,8 +367,10 @@
         <span onclick="switchPage('shop')">🪑 Shop</span>
         <span onclick="switchPage('studio')">📷 AR &amp; Studio</span>
         <span onclick="switchPage('booking')">🛠️ Projects &amp; Booking</span>
-        <span onclick="switchPage('support')">📦 Track &amp; Support</span>
-        <span onclick="openM('aboutM')">ℹ️ About Founder</span>
+        <span onclick="openSupportTab('supSecTrack')">📦 Track</span>
+        <span onclick="openSupportTab('supSecComp')">📝 Complain</span>
+        <span onclick="switchPage('account')">👤 My Account</span>
+        <span onclick="openM('aboutM')">ℹ️ Founder</span>
       </div>
     </div>
   </div>
@@ -323,7 +386,8 @@
         <button type="button" class="mnav-btn active" id="navShop" onclick="switchPage('shop')">🪵 Shop</button>
         <button type="button" class="mnav-btn" id="navStudio" onclick="switchPage('studio')">🖌️ AR &amp; Studio</button>
         <button type="button" class="mnav-btn" id="navBooking" onclick="switchPage('booking')">🏗️ Projects &amp; Book</button>
-        <button type="button" class="mnav-btn" id="navSupport" onclick="switchPage('support')">🎧 Track &amp; Care</button>
+        <button type="button" class="mnav-btn" id="navSupport" onclick="switchPage('support')">🎧 Track &amp; Complain</button>
+        <button type="button" class="mnav-btn" id="navAccount" onclick="switchPage('account')">👤 My Account</button>
       </nav>
 
       <div class="nav-search">
@@ -334,9 +398,10 @@
 
       <div class="nav-actions">
         <button type="button" class="nav-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Theme">🌙</button>
-        <button type="button" class="nav-btn" id="langBtn" onclick="toggleLang()" title="Change Language">🌐 Language</button>
+        <button type="button" class="nav-btn" id="langBtn" onclick="toggleLang()" title="Change Language">🌐 <span class="hide-xs">Language</span></button>
         <button type="button" class="nav-btn hide-sm" onclick="openM('notifM')">🔔</button>
         <button type="button" class="nav-btn hide-sm" onclick="openM('wishM'); rndWish()">❤️ <span class="badge" id="wCnt">0</span></button>
+        <button type="button" class="nav-btn" onclick="switchPage('account')" title="My Account"><img id="navAccAvatar" class="nav-avatar" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="DP"/><span class="hide-xs" id="navAccTxt">Account</span></button>
         <button type="button" class="nav-btn" onclick="togCart(true)">🛒 <span class="badge" id="cCnt">0</span></button>
       </div>
     </div>
@@ -358,12 +423,12 @@
       </div>
 
       <div class="tools-strip">
-        <button type="button" class="tool-chip" onclick="openM('quizM')">🎯 10-Sec Furniture Finder</button>
-        <button type="button" class="tool-chip" onclick="openM('woodGuideM')">🪵 Wood &amp; Sheet Guide</button>
-        <button type="button" class="tool-chip" onclick="openM('compareM'); rndCompareOpts()">⚖️ Compare 2 Products</button>
-        <button type="button" class="tool-chip" onclick="switchPage('studio')">📷 Live AR Room Preview</button>
-        <button type="button" class="tool-chip" onclick="switchPage('studio')">🖌️ Custom 2D Designer</button>
-        <button type="button" class="tool-chip" onclick="switchPage('support')">📌 Dream Home Board</button>
+        <button type="button" class="tool-chip" onclick="openM('quizM')">🎯 10-Sec Finder</button>
+        <button type="button" class="tool-chip" onclick="openM('woodGuideM')">🪵 Wood Guide</button>
+        <button type="button" class="tool-chip" onclick="openM('compareM'); rndCompareOpts()">⚖️ Compare 2 Items</button>
+        <button type="button" class="tool-chip" onclick="switchPage('studio')">📷 Live AR Room</button>
+        <button type="button" class="tool-chip" onclick="openSupportTab('supSecComp')">📝 File Complaint</button>
+        <button type="button" class="tool-chip" onclick="switchPage('account')">👤 My Account</button>
       </div>
 
       <div id="pSec" class="section-head">
@@ -388,15 +453,34 @@
 
     <section id="viewStudio" class="page-sec">
       <div class="hero-banner-mini"><div><span class="slide-tag">CARPMUG SMART STUDIO</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">📷 AR Room Preview &amp; 2D Custom Designer</h1><p style="color:#e7ddd3;font-size:13px;">Preview furniture live in your room, design custom wardrobes/doors, or generate a full-home budget plan.</p></div></div>
+      <div class="mob-subtabs" id="studioMobTabs">
+        <button type="button" class="mob-stab active" onclick="swMobTab('studio','stSecAr',this)">📷 AR Room</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('studio','stSecDes',this)">🖌️ 2D Designer</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('studio','stSecPlan',this)">🏠 Budget &amp; Guide</button>
+      </div>
+
       <div class="split-2">
-        <div class="panel-box">
+        <div class="panel-box" id="stSecAr">
           <h3 style="margin-bottom:6px;">📷 Live Camera / Room Photo Preview</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Open your live rear camera or upload a room photo, then drag and resize the furniture to preview the fit.</p>
-          <div class="grid-2" style="margin-bottom:10px;"><select id="arItemSel" onchange="updArImg()" aria-label="Select AR item"></select><input id="arSizeRng" type="range" min="90" max="280" value="160" oninput="updArSize(this.value)"/></div>
-          <div class="ar-stage" id="arStage"><video id="arCam" autoplay playsinline muted style="display:none;"></video><img id="arRoomBg" class="ar-bg-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Room"/><img id="arFurnImg" class="ar-furn" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80" alt="Furniture" style="left:80px;top:80px;"/></div>
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;"><button type="button" class="btn-proj-bk" style="flex:1;" onclick="startArCam()">📷 Start Live Camera</button><label style="flex:1;background:var(--primary);color:#fff;padding:9px;border-radius:9px;font-size:12px;font-weight:800;text-align:center;cursor:pointer;">🖼️ Upload Room Photo<input type="file" accept="image/*" style="display:none;" onchange="loadRoomPhoto(this)"/></label><button type="button" class="btn-proj-wa" onclick="stopArCam()">Stop</button></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Open your live camera or upload a room photo, then drag and resize the furniture to preview the fit.</p>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field" style="margin:0;"><label>Choose Furniture</label><select id="arItemSel" onchange="updArImg()" aria-label="Select AR item"></select></div>
+            <div class="field" style="margin:0;"><label>Adjust Size</label><input id="arSizeRng" type="range" min="80" max="260" value="145" oninput="updArSize(this.value)"/></div>
+          </div>
+          <div class="ar-stage" id="arStage">
+            <video id="arCam" autoplay playsinline muted style="display:none;"></video>
+            <img id="arRoomBg" class="ar-bg-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Room"/>
+            <img id="arFurnImg" class="ar-furn" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80" alt="Furniture" style="left:35px;top:40px;"/>
+            <span class="ar-hint">👆 Furniture ko drag karein aur slider se size adjust karein</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+            <button type="button" class="btn-proj-bk" onclick="startArCam()">📷 Start Live Camera</button>
+            <label style="background:var(--primary);color:#fff;padding:10px;border-radius:9px;font-size:12px;font-weight:800;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;">🖼️ Room Photo<input type="file" accept="image/*" style="display:none;" onchange="loadRoomPhoto(this)"/></label>
+            <button type="button" class="btn-proj-wa" style="grid-column:1/-1;" onclick="stopArCam()">⏹️ Reset / Stop Camera</button>
+          </div>
         </div>
-        <div class="panel-box">
+
+        <div class="panel-box mob-sec-hidden" id="stSecDes">
           <h3 style="margin-bottom:6px;">🖌️ 2D Custom Wardrobe / Door Designer</h3>
           <div class="grid-2"><div class="field"><label>Item &amp; Doors</label><select id="dsDoors" onchange="drawDesigner()"><option value="2">2-Door Wardrobe</option><option value="3" selected>3-Door Wardrobe</option><option value="4">4-Door Wardrobe</option><option value="1">Solid Main Door</option></select></div><div class="field"><label>Wood / Sheet Shade</label><select id="dsCol" onchange="drawDesigner()"><option value="#5c2d12">Dark Walnut</option><option value="#c87d32">Honey Teak</option><option value="#8a5a36">Natural Sheesham</option><option value="#e8e2d8">Off-White Deco</option><option value="#2b2b2b">Matte Charcoal UV</option></select></div></div>
           <div class="grid-2"><div class="field"><label>Mirror Option</label><select id="dsMir" onchange="drawDesigner()"><option value="yes">Full Mirror Included</option><option value="no">No Mirror</option></select></div><div class="field"><label>Handle Finish</label><select id="dsHnd" onchange="drawDesigner()"><option value="#f59e0b">Royal Gold</option><option value="#111111">Matte Black</option></select></div></div>
@@ -404,18 +488,28 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;"><b id="dsPriceTxt" style="font-size:18px;color:var(--primary);">Est: Rs. 62,000</b><button type="button" class="btn-proj-wa" style="padding:10px 16px;" onclick="sendDesignWa()">💬 Send on WhatsApp</button></div>
         </div>
       </div>
-      <div class="split-2">
+
+      <div class="split-2 mob-sec-hidden" id="stSecPlan">
         <div class="panel-box"><h3 style="margin-bottom:6px;">🏠 Whole-Home Budget Planner</h3><div class="grid-2"><div class="field"><label>Total Budget (Rs.)</label><input id="hpBudget" type="number" value="250000" min="50000" step="10000"/></div><div class="field"><label>Property / Package</label><select id="hpType"><option value="Bridal Bedroom Set">Bridal Bedroom Set</option><option value="2-Bedroom Flat">2-Bedroom Flat</option><option value="3-Bedroom House">3-Bedroom House</option></select></div></div><button type="button" class="btn-primary" onclick="genBudgetPlans()">✨ Generate 3 Smart Plans</button><div id="hpPlansOut" style="margin-top:12px;"></div></div>
         <div class="panel-box"><h3 style="margin-bottom:6px;">🎨 Wall Polish Matcher &amp; 📏 Measurement Guide</h3><div class="field"><label>Select Wall / Tile Tone:</label><select id="wallColSel" onchange="matchPolish()"><option value="white">White / Off-White Walls</option><option value="cream">Cream / Beige Marble</option><option value="grey">Grey / Modern Tiles</option><option value="dark">Dark Accent Wall</option></select></div><div id="polishMatchOut" class="arec"></div><div style="margin-top:10px;background:var(--soft);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;"><b>📏 How to Measure Your Space:</b><br>1. <b>Width:</b> Measure left to right wall in feet/inches.<br>2. <b>Height:</b> Measure floor to ceiling or door lintel.<br>3. <b>Depth:</b> Standard Wardrobe 22"&ndash;24", Kitchen 24".</div></div>
       </div>
     </section>
 
     <section id="viewBooking" class="page-sec">
-      <div class="hero-banner-mini"><div><span class="slide-tag">CARPMUG PORTFOLIO &amp; BOOKING</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">🏗️ Mega Projects, Booking &amp; Repair</h1><p style="color:#e7ddd3;font-size:13px;">Our team conducts a physical site visit for exact measurements and advance collection — zero online payment risk.</p></div><button type="button" class="btn-hero" onclick="openWhatsAppCustom('Hello CARPMUG! I would like to book a site visit.')">💬 Chat on WhatsApp</button></div>
-      <div class="section-head"><div class="flash-title"><h2>🏆 Completed Mega Projects</h2></div></div>
-      <div class="proj-grid" id="projGrid"></div>
+      <div class="hero-banner-mini"><div><span class="slide-tag">CARPMUG PORTFOLIO &amp; BOOKING</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">🏗️ Mega Projects, Booking &amp; Repair</h1><p style="color:#e7ddd3;font-size:13px;">Physical site visit for exact measurements and advance collection — zero online payment risk.</p></div><button type="button" class="btn-hero" onclick="openWhatsAppCustom('Hello CARPMUG! I would like to book a site visit.')">💬 Chat on WhatsApp</button></div>
+      <div class="mob-subtabs" id="bookingMobTabs">
+        <button type="button" class="mob-stab active" onclick="swMobTab('booking','bkSecProj',this)">🏗️ Mega Projects</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('booking','bkSecForm',this)">📅 Book Site Visit</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('booking','bkSecCalc',this)">📐 Rate &amp; Repair</button>
+      </div>
+
+      <div id="bkSecProj">
+        <div class="section-head"><div class="flash-title"><h2>🏆 Completed Mega Projects</h2></div></div>
+        <div class="proj-grid" id="projGrid"></div>
+      </div>
+
       <div class="split-2">
-        <div class="panel-box">
+        <div class="panel-box mob-sec-hidden" id="bkSecForm">
           <h2 style="margin-bottom:6px;">🛠️ Book Custom Woodwork (Site Visit)</h2>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">We will confirm the visit schedule via phone/WhatsApp. Attach a room or reference photo if available.</p>
           <form onsubmit="submitBooking(event)">
@@ -427,7 +521,8 @@
             <button type="submit" id="btnBkSub" class="btn-primary">📅 Confirm Site Visit Booking</button>
           </form>
         </div>
-        <div class="panel-box">
+
+        <div class="panel-box mob-sec-hidden" id="bkSecCalc">
           <h2 style="margin-bottom:6px;">📐 Quick Rate Calculator &amp; Official Slip</h2>
           <div class="field"><label>Work Type &amp; Material</label><select id="calcType" onchange="calcEstimate()"><option value="1800">Wooden Wall Paneling / Media Wall — Rs. 1,800/sq.ft</option><option value="2200">Wardrobe (Lasani / UV Sheet) — Rs. 2,200/sq.ft</option><option value="2800">Modular Kitchen (Soft-Close) — Rs. 2,800/sq.ft</option><option value="3400">Solid Sheesham Carved Door — Rs. 3,400/sq.ft</option><option value="4500">Burma Teak Royal Door — Rs. 4,500/sq.ft</option></select></div>
           <div class="grid-2"><div class="field"><label>Width (Feet)</label><input id="calcW" type="number" value="6" min="1" step="0.5" oninput="calcEstimate()"/></div><div class="field"><label>Height (Feet)</label><input id="calcH" type="number" value="7" min="1" step="0.5" oninput="calcEstimate()"/></div></div>
@@ -441,27 +536,82 @@
     </section>
 
     <section id="viewSupport" class="page-sec">
-      <div class="hero-banner-mini" style="background:linear-gradient(125deg,#2b130a 0%,#6b2113 100%);"><div><span class="slide-tag">TRACKER &bull; WARRANTY &bull; SUPPORT</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">📦 Order Tracker, QR Warranty &amp; Support</h1><p style="color:#f5ded7;font-size:13px;">Track workshop photos, download your QR Warranty Card, or register a support ticket.</p></div><button type="button" class="btn-hero" style="background:#25d366;" onclick="openWhatsAppCustom('Hello CARPMUG Support!')">💬 WhatsApp Support</button></div>
+      <div class="hero-banner-mini" style="background:linear-gradient(125deg,#2b130a 0%,#6b2113 100%);"><div><span class="slide-tag">TRACKER &bull; COMPLAINTS &bull; WARRANTY</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">📦 Order Tracker, Complaint &amp; QR Warranty</h1><p style="color:#f5ded7;font-size:13px;">Track workshop photos, download your QR Warranty Card, or register a complaint/support ticket.</p></div><button type="button" class="btn-hero" style="background:#25d366;" onclick="openWhatsAppCustom('Hello CARPMUG Support!')">💬 WhatsApp Support</button></div>
+      <div class="mob-subtabs" id="supportMobTabs">
+        <button type="button" class="mob-stab active" onclick="swMobTab('support','supSecTrack',this)">📦 Track &amp; Card</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('support','supSecComp',this)">📝 File Complaint</button>
+        <button type="button" class="mob-stab" onclick="swMobTab('support','supSecBoard',this)">📌 Saved Board</button>
+      </div>
+
       <div class="split-2">
-        <div class="panel-box">
+        <div class="panel-box" id="supSecTrack">
           <h2 style="margin-bottom:6px;">📦 4-Step Live Order &amp; Ticket Tracker</h2>
-          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="cmpSearchIn" type="text" autocomplete="off" placeholder="Enter Order ID (CM-XXXXX) or Ticket ID" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);"/><button type="button" onclick="checkAnyTicket()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Check</button></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="cmpSearchIn" type="text" autocomplete="off" placeholder="Order ID (CM-XXXXX) ya Ticket ID" style="flex:1;min-width:0;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;"/><button type="button" onclick="checkAnyTicket()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 16px;border-radius:10px;font-weight:800;cursor:pointer;flex-shrink:0;">Check</button></div>
           <div id="cmpSearchRes"></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
           <h3 style="margin-bottom:8px;">💳 CARPMUG Digital Visiting Card</h3>
-          <div class="warranty-card" style="margin-top:0;"><div><b style="font-size:15px;color:#f6c478;">CARPMUG &mdash; Custom Woodworks</b><br><span>📍 Karachi, Pakistan | 📞 +92 322 2516470</span><br><span>✉️ carpmugwoodworkcontecter@gmail.com</span><br><button type="button" onclick="downloadVCard()" style="margin-top:8px;background:#f59e0b;color:#1a100a;border:none;padding:6px 12px;border-radius:8px;font-weight:900;cursor:pointer;font-size:11.5px;">📲 Save Contact</button></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=95x95&data=https://itsazeemmughal-sta.github.io/Carpmug/" alt="CARPMUG QR" style="width:82px;height:82px;border-radius:8px;background:#fff;padding:4px;"/></div>
+          <div class="warranty-card" style="margin-top:0;"><div><b style="font-size:15px;color:#f6c478;">CARPMUG &mdash; Custom Woodworks</b><br><span>📍 Karachi, Pakistan | 📞 +92 322 2516470</span><br><span>✉️ carpmugwoodworkcontecter@gmail.com</span><br><button type="button" onclick="downloadVCard()" style="margin-top:8px;background:#f59e0b;color:#1a100a;border:none;padding:7px 14px;border-radius:8px;font-weight:900;cursor:pointer;font-size:12px;">📲 Save Contact</button></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=95x95&data=https://itsazeemmughal-sta.github.io/Carpmug/" alt="CARPMUG QR" style="width:82px;height:82px;border-radius:8px;background:#fff;padding:4px;"/></div>
         </div>
-        <div class="panel-box">
-          <h2 style="margin-bottom:6px;">📝 Register a Support Ticket</h2>
+
+        <div class="panel-box mob-sec-hidden" id="supSecComp">
+          <h2 style="margin-bottom:6px;">📝 Register a Complaint / Support Ticket</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Kisi bhi order, polish, fitting ya delivery ke masle ke liye yahan complaint darj karein.</p>
           <form onsubmit="submitComplaint(event)">
             <div class="grid-2"><div class="field"><label>Full Name *</label><input id="cmN" type="text" autocomplete="name" required placeholder="Enter full name"/></div><div class="field"><label>Phone Number *</label><input id="cmP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="03XX-XXXXXXX"/></div></div>
-            <div class="grid-2"><div class="field"><label>Order ID *</label><input id="cmO" type="text" autocomplete="off" required placeholder="CM-45812"/></div><div class="field"><label>Issue Type</label><select id="cmType"><option>Polish / Touch-Up</option><option>Fitting / Site Visit</option><option>Delivery Delay</option><option>Other Issue</option></select></div></div>
-            <div class="field"><label>Issue Details *</label><textarea id="cmD" rows="3" required placeholder="Describe the issue clearly..."></textarea></div>
-            <button type="submit" id="btnCmpSub" class="btn-primary">Submit Support Ticket</button>
+            <div class="grid-2"><div class="field"><label>Order ID (if any) *</label><input id="cmO" type="text" autocomplete="off" required placeholder="CM-45812"/></div><div class="field"><label>Complaint Type</label><select id="cmType"><option>Polish / Touch-Up</option><option>Fitting / Site Visit</option><option>Delivery Delay</option><option>Wood Quality / Damage</option><option>Other Issue</option></select></div></div>
+            <div class="field"><label>Complaint Details *</label><textarea id="cmD" rows="3" required placeholder="Apna masla detail mein likhein..."></textarea></div>
+            <button type="submit" id="btnCmpSub" class="btn-primary">Submit Complaint Ticket</button>
           </form>
         </div>
       </div>
-      <div class="panel-box"><div class="section-head"><div class="flash-title"><h2>📌 My Dream Home Board</h2></div><button type="button" class="btn-proj-wa" onclick="shareBoardWa()">💬 Share Board on WhatsApp</button></div><div class="grid" id="boardGrid"></div></div>
+
+      <div class="panel-box mob-sec-hidden" id="supSecBoard"><div class="section-head"><div class="flash-title"><h2>📌 My Dream Home Board</h2></div><button type="button" class="btn-proj-wa" onclick="shareBoardWa()">💬 Share Board on WhatsApp</button></div><div class="grid" id="boardGrid"></div></div>
+    </section>
+
+    <section id="viewAccount" class="page-sec">
+      <div class="acc-hero">
+        <div class="acc-dp-wrap">
+          <img id="accAvatarImg" class="acc-dp" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="My DP"/>
+          <label class="acc-dp-btn" title="Change Profile Photo">📷<input type="file" accept="image/*" style="display:none;" onchange="uploadAccountDp(this)"/></label>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <span class="slide-tag" style="margin-bottom:4px;">MY CARPMUG PROFILE</span>
+          <h2 id="accHeroName" style="font-size:21px;font-weight:900;">Guest User</h2>
+          <p id="accHeroMeta" style="font-size:12.5px;color:#e7ddd3;margin-top:2px;">Apna naam, DP aur address save karein — har order par auto-fill hoga!</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="panel-box">
+          <h2 style="margin-bottom:6px;">👤 Personal Profile &amp; Address</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Aapki saari details aapke apne mobile/browser mein mehfooz rahengi.</p>
+          <form onsubmit="saveAccount(event)">
+            <div class="field"><label>Full Name *</label><input id="accName" type="text" autocomplete="name" required placeholder="Apna poora naam likhein"/></div>
+            <div class="grid-2">
+              <div class="field"><label>Phone / WhatsApp *</label><input id="accPhone" type="tel" autocomplete="tel" required placeholder="03XX-XXXXXXX"/></div>
+              <div class="field"><label>Email (Optional)</label><input id="accEmail" type="email" autocomplete="email" placeholder="name@gmail.com"/></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>City / Area *</label><input id="accCity" type="text" autocomplete="address-level2" required placeholder="Karachi / Gulshan"/></div>
+              <div class="field"><label>Favorite Wood</label><select id="accWood"><option>Sheesham (Rosewood)</option><option>Burma Teak</option><option>Walnut</option><option>High-Gloss UV Sheet</option><option>Lasani / MDF</option></select></div>
+            </div>
+            <div class="field"><label>Complete Delivery Address *</label><textarea id="accAddr" rows="2" autocomplete="street-address" required placeholder="House #, Street, Area, Landmark"></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+              <button type="submit" class="btn-primary">💾 Save Profile &amp; Address</button>
+              <button type="button" onclick="clearAccount()" style="background:#fee2e2;color:#dc2626;border:none;padding:0 14px;border-radius:12px;font-weight:800;cursor:pointer;">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-box">
+          <h2 style="margin-bottom:10px;">📋 My Orders, Bookings &amp; Complaints</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <button type="button" class="btn-proj-bk" onclick="togCart(true)">🛒 Open My Cart</button>
+            <button type="button" class="btn-proj-wa" onclick="openSupportTab('supSecComp')">📝 New Complaint</button>
+          </div>
+          <div id="accHistoryOut"></div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -477,7 +627,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col"><h4>🪵 CARPMUG</h4><p>Custom wood furniture &amp; carpentry platform. Crafted in every wood quality and budget to fit your home.</p><div class="social-row"><a class="soc-pill" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a><a class="soc-pill" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a><a class="soc-pill" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a><a class="soc-pill" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></div></div>
-      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li onclick="switchPage('shop')">Wood Shop</li><li onclick="switchPage('studio')">AR &amp; 2D Studio</li><li onclick="switchPage('booking')">Mega Projects &amp; Booking</li><li onclick="switchPage('support')">Track &amp; Support</li><li onclick="openM('aboutM')">About CARPMUG &amp; Founder</li></ul></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li onclick="switchPage('shop')">Wood Shop</li><li onclick="switchPage('studio')">AR &amp; 2D Studio</li><li onclick="switchPage('booking')">Mega Projects &amp; Booking</li><li onclick="openSupportTab('supSecTrack')">Track Order</li><li onclick="openSupportTab('supSecComp')">File Complaint</li><li onclick="switchPage('account')">My Account</li><li onclick="openM('aboutM')">About Founder</li></ul></div>
       <div class="footer-col"><h4>Trust &amp; Payments</h4><p>🤝 Physical Site Visit Advance<br>💵 Cash on Delivery (COD)<br>📱 JazzCash / EasyPaisa (On Delivery)</p></div>
       <div class="footer-col"><h4>Contact Us</h4><p>📍 Karachi, Pakistan<br>🕒 Mon &ndash; Sat: 9 AM &ndash; 9 PM<br>📞 WhatsApp: +92 322 2516470<br>✉️ carpmugwoodworkcontecter@gmail.com</p></div>
     </div>
@@ -491,8 +641,8 @@
     <button type="button" class="btab active" id="btShop" onclick="switchPage('shop')"><span>🪵</span>Shop</button>
     <button type="button" class="btab" id="btStudio" onclick="switchPage('studio')"><span>📷</span>Studio</button>
     <button type="button" class="btab" id="btBook" onclick="switchPage('booking')"><span>🛠️</span>Projects</button>
-    <button type="button" class="btab" id="btSup" onclick="switchPage('support')"><span>📦</span>Track</button>
-    <button type="button" class="btab" onclick="togCart(true)"><span>🛒</span>Cart</button>
+    <button type="button" class="btab" id="btSup" onclick="switchPage('support')"><span>🎧</span>Complain</button>
+    <button type="button" class="btab" id="btAcc" onclick="switchPage('account')"><span>👤</span>Account</button>
   </div>
 
   <!-- MODALS -->
@@ -507,7 +657,7 @@
   <div class="modal" id="slipM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('slipM')">✕</button><div id="slipBody"></div><button type="button" class="btn-primary" style="margin-top:12px;" onclick="window.print()">🖨️ Print / Save PDF</button></div></div>
 
   <div class="drawer-ov" id="cOv" onclick="togCart(false)"></div>
-  <aside class="cart-drawer" id="cDrw"><div class="cd-head"><h3>🛒 Shopping Cart</h3><button type="button" onclick="togCart(false)" style="border:none;background:var(--soft);color:var(--text);width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button></div><div class="cd-body" id="cItems"></div><div class="cd-foot"><div style="display:flex;gap:8px;margin-bottom:10px;"><input id="promoIn" type="text" autocomplete="off" placeholder="Promo Code: MUGHAL10" style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;"/><button type="button" onclick="applyPromo()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 12px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;">Apply</button></div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px;"><span>Discount:</span><span id="cDisc">Rs. 0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:10px;"><span>Total:</span><span id="cTot">Rs. 0</span></div><button type="button" class="btn-primary" onclick="openChk()">Proceed to Checkout</button></div></aside>
+  <aside class="cart-drawer" id="cDrw"><div class="cd-head"><h3>🛒 Shopping Cart</h3><button type="button" onclick="togCart(false)" style="border:none;background:var(--soft);color:var(--text);width:34px;height:34px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button></div><div class="cd-body" id="cItems"></div><div class="cd-foot"><div style="display:flex;gap:8px;margin-bottom:10px;"><input id="promoIn" type="text" autocomplete="off" placeholder="Promo Code: MUGHAL10" style="flex:1;min-width:0;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:14px;"/><button type="button" onclick="applyPromo()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 14px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;">Apply</button></div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px;"><span>Discount:</span><span id="cDisc">Rs. 0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:10px;"><span>Total:</span><span id="cTot">Rs. 0</span></div><button type="button" class="btn-primary" onclick="openChk()">Proceed to Checkout</button></div></aside>
 
   <div class="modal" id="chkM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('chkM')">✕</button><h2 style="margin-bottom:4px;">Secure Order Checkout</h2><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Order without online advance — our team visits physically to confirm and collect advance.</p><form onsubmit="submitOrder(event)"><div class="field"><label>Full Name *</label><input id="orN" name="customer_name" type="text" autocomplete="name" required placeholder="Enter full name"/></div><div class="grid-2"><div class="field"><label>Phone / WhatsApp *</label><input id="orP" name="phone_number" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="0322-2516470"/></div><div class="field"><label>City *</label><input id="orC" name="city" type="text" autocomplete="address-level2" required placeholder="Karachi / Lahore"/></div></div><div class="field"><label>Complete Delivery Address *</label><textarea id="orA" name="shipping_address" autocomplete="street-address" rows="2" required placeholder="House #, Street, Area, Landmark"></textarea></div><div class="field"><label>Payment Method</label><select id="orPay"><option value="Physical Visit Advance + COD">🤝 Physical Visit Advance + COD</option><option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option></select></div><button type="submit" id="btnOrdSub" class="btn-primary">Confirm Order</button></form></div></div>
 
@@ -577,13 +727,26 @@
 <script>
   const waNum="923222516470", OWNER_EMAIL="carpmugwoodworkcontecter@gmail.com", EMAIL_ENDPOINT="https://formsubmit.co/ajax/"+OWNER_EMAIL;
   const IMGBB_API_KEY="e62ff9924400d2d6d6de3ec586f755ba", FIREBASE_DB_URL="https://carpmug-20604-default-rtdb.firebaseio.com";
-  const dbBase=FIREBASE_DB_URL.replace(/\/+$/,""), FOUNDER_PHOTOS=["https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png"];
+  const dbBase=FIREBASE_DB_URL.replace(/\/+$/,""), FOUNDER_PHOTOS=["https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png"], LOGO_URL="https://i.ibb.co/tPKWNmVr/logo.png";
 
   if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
   let deferredPrompt=null;
-  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
-  window.addEventListener("appinstalled",()=>{deferredPrompt=null;const b=document.getElementById("installBar");if(b)b.style.display="none";});
-  async function triggerInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else openM("installHelpM");}
+  function isAppInstalled(){
+    return window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: minimal-ui)").matches || window.navigator.standalone===true || localStorage.getItem("cm_app_installed")==="1";
+  }
+  function updateInstallBar(){const b=document.getElementById("installBar");if(b)b.style.display=isAppInstalled()?"none":"flex";}
+  function dismissInstallBar(){localStorage.setItem("cm_app_installed","1");updateInstallBar();}
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;updateInstallBar();});
+  window.addEventListener("appinstalled",()=>{deferredPrompt=null;localStorage.setItem("cm_app_installed","1");updateInstallBar();});
+  async function triggerInstall(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const ch=await deferredPrompt.userChoice;
+      if(ch&&ch.outcome==="accepted"){localStorage.setItem("cm_app_installed","1");updateInstallBar();}
+      deferredPrompt=null;
+    }else openM("installHelpM");
+  }
+  updateInstallBar();
 
   function verifyPinCheck(v){const t=[182,185,179,161];if(v.length!==t.length)return false;for(let i=0;i<t.length;i++)if(v.charCodeAt(i)*3+17!==t[i])return false;return true;}
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -613,18 +776,20 @@
   function loadStore(k,fb){try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb;}catch{return fb;}}
   function saveStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
   let prods=loadStore("cm_wood_p2",defaultProds),projects=loadStore("cm_wood_proj2",defaultProjects),ads=loadStore("cm_wood_a2",defaultAds),ords=loadStore("cm_wood_o2",[]),bks=loadStore("cm_wood_b2",[]),cmps=loadStore("cm_wood_c2",[]),cart=loadStore("cm_wood_cart2",[]),wish=loadStore("cm_wood_wish2",[]);
+  let userProfile=loadStore("cm_user_profile",{name:"",phone:"",email:"",city:"",address:"",wood:"Sheesham (Rosewood)",dp:""});
   let currentSlide=0,activeCat="all",selSz="",selCl="",selWoodChoice="Sheesham / Custom",detQty=1,promoPct=0,magActive=false,isUrdu=false;
 
   if(localStorage.getItem("cm_dark")==="1"){document.body.classList.add("dark");document.getElementById("themeBtn").innerText="☀️";}
   function toggleTheme(){document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem("cm_dark",d?"1":"0");document.getElementById("themeBtn").innerText=d?"☀️":"🌙";}
   function toggleLang(){
     isUrdu=!isUrdu;
-    document.getElementById("langBtn").innerText=isUrdu?"🌐 English":"🌐 Language";
+    document.getElementById("langBtn").innerHTML=isUrdu?'🌐 <span class="hide-xs">English</span>':'🌐 <span class="hide-xs">Language</span>';
     document.getElementById("shopHeading").innerText=isUrdu?"🪵 کارپ مگ ووڈ کلیکشن":"🪵 Custom Woodwork Collection";
     document.getElementById("navShop").innerText=isUrdu?"🪵 دکان":"🪵 Shop";
     document.getElementById("navStudio").innerText=isUrdu?"📷 اسٹوڈیو":"🖌️ AR & Studio";
     document.getElementById("navBooking").innerText=isUrdu?"🛠️ پروجیکٹس":"🏗️ Projects & Book";
-    document.getElementById("navSupport").innerText=isUrdu?"📦 ٹریک/مدد":"🎧 Track & Care";
+    document.getElementById("navSupport").innerText=isUrdu?"🎧 شکایت/ٹریک":"🎧 Track & Complain";
+    document.getElementById("navAccount").innerText=isUrdu?"👤 میرا اکاؤنٹ":"👤 My Account";
     document.getElementById("tr1").innerText=isUrdu?"ہر لکڑی دستیاب":"Any Wood You Choose";
     document.getElementById("tr2").innerText=isUrdu?"سائٹ وزٹ اور ایڈوانس":"Physical Site Visit";
     document.getElementById("tr3").innerText=isUrdu?"ڈیلیوری اور فٹنگ":"Delivery & Fitting";
@@ -659,17 +824,111 @@
   function verifyAdminPin(e){e.preventDefault();if(verifyPinCheck(document.getElementById("pinIn").value.trim())){sessionStorage.setItem("cm_admin_unlocked","1");closeM("pinM");openAdmin();}else{alert("Incorrect PIN. Access denied.");document.getElementById("pinIn").value="";}}
   function logoutAdmin(){sessionStorage.removeItem("cm_admin_unlocked");closeM("setM");alert("Admin Center Locked.");}
 
+  // MOBILE SUB-TABS + PAGE SWITCHER
+  const MOB_GROUPS={
+    studio:["stSecAr","stSecDes","stSecPlan"],
+    booking:["bkSecProj","bkSecForm","bkSecCalc"],
+    support:["supSecTrack","supSecComp","supSecBoard"]
+  };
+  function swMobTab(group,targetId,btn){
+    const ids=MOB_GROUPS[group]||[];
+    ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)el.classList.toggle("mob-sec-hidden",id!==targetId);
+    });
+    const tabWrap=document.getElementById(group+"MobTabs");
+    if(tabWrap){tabWrap.querySelectorAll(".mob-stab").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}
+  }
+  function openSupportTab(subId){
+    switchPage("support");
+    const tabs=document.querySelectorAll("#supportMobTabs .mob-stab");
+    const idx=subId==="supSecTrack"?0:(subId==="supSecComp"?1:2);
+    swMobTab("support",subId,tabs[idx]);
+    if(window.innerWidth>768){const el=document.getElementById(subId);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),100);}
+  }
+
   function switchPage(page){
     document.getElementById("productDetailView").classList.remove("active");
     document.querySelectorAll(".page-sec").forEach(s=>s.classList.remove("active"));
     document.querySelectorAll(".mnav-btn,.btab").forEach(b=>b.classList.remove("active"));
     if(page==="shop"){document.getElementById("viewShop").classList.add("active");document.getElementById("navShop").classList.add("active");document.getElementById("btShop").classList.add("active");}
     else if(page==="studio"){document.getElementById("viewStudio").classList.add("active");document.getElementById("navStudio").classList.add("active");document.getElementById("btStudio").classList.add("active");drawDesigner();matchPolish();populateStudioSelects();}
-    else if(page==="booking"){document.getElementById("viewBooking").classList.add("active");document.getElementById("navBooking").classList.add("active");document.getElementById("btBook").classList.add("active");rndProjects();calcEstimate();}
-    else if(page==="support"){document.getElementById("viewSupport").classList.add("active");document.getElementById("navSupport").classList.add("active");document.getElementById("btSup").classList.add("active");rndBoard();}
+    else if(page==="booking"){document.getElementById("viewBooking").classList.add("active");document.getElementById("navBooking").classList.add("active");document.getElementById("btBook").classList.add("active");rndProjects();calcEstimate();autofillUserForms();}
+    else if(page==="support"){document.getElementById("viewSupport").classList.add("active");document.getElementById("navSupport").classList.add("active");document.getElementById("btSup").classList.add("active");rndBoard();autofillUserForms();}
+    else if(page==="account"){document.getElementById("viewAccount").classList.add("active");document.getElementById("navAccount").classList.add("active");document.getElementById("btAcc").classList.add("active");loadAccount();renderAccountHistory();}
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function openWhatsAppCustom(t){window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(t)}`,"_blank");}
+
+  // MY ACCOUNT (DP + NAME + ADDRESS + AUTO-FILL)
+  function uploadAccountDp(inp){
+    const f=inp.files&&inp.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        const c=document.createElement("canvas");c.width=220;c.height=220;
+        const ctx=c.getContext("2d"),min=Math.min(img.width,img.height),sx=(img.width-min)/2,sy=(img.height-min)/2;
+        ctx.drawImage(img,sx,sy,min,min,0,0,220,220);
+        userProfile.dp=c.toDataURL("image/jpeg",.82);
+        saveStore("cm_user_profile",userProfile);
+        loadAccount();
+      };
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(f);
+  }
+  function loadAccount(){
+    const dp=userProfile.dp||LOGO_URL;
+    document.getElementById("accAvatarImg").src=dp;
+    document.getElementById("navAccAvatar").src=dp;
+    document.getElementById("accHeroName").innerText=userProfile.name||"Guest User";
+    document.getElementById("navAccTxt").innerText=userProfile.name?userProfile.name.split(" ")[0]:"Account";
+    document.getElementById("accHeroMeta").innerText=(userProfile.city||userProfile.phone)?`📍 ${userProfile.city||""} ${userProfile.phone?"• 📞 "+userProfile.phone:""}`:"Apna naam, DP aur address save karein — har order par auto-fill hoga!";
+    document.getElementById("accName").value=userProfile.name||"";
+    document.getElementById("accPhone").value=userProfile.phone||"";
+    document.getElementById("accEmail").value=userProfile.email||"";
+    document.getElementById("accCity").value=userProfile.city||"";
+    document.getElementById("accWood").value=userProfile.wood||"Sheesham (Rosewood)";
+    document.getElementById("accAddr").value=userProfile.address||"";
+    autofillUserForms();
+  }
+  function saveAccount(e){
+    e.preventDefault();
+    userProfile={
+      ...userProfile,
+      name:document.getElementById("accName").value.trim(),
+      phone:document.getElementById("accPhone").value.trim(),
+      email:document.getElementById("accEmail").value.trim(),
+      city:document.getElementById("accCity").value.trim(),
+      wood:document.getElementById("accWood").value,
+      address:document.getElementById("accAddr").value.trim()
+    };
+    saveStore("cm_user_profile",userProfile);
+    loadAccount();
+    alert("✅ Profile & Address saved! Ab har order aur booking par khud fill ho jayega.");
+  }
+  function clearAccount(){
+    if(!confirm("Apni saved profile reset karein?"))return;
+    userProfile={name:"",phone:"",email:"",city:"",address:"",wood:"Sheesham (Rosewood)",dp:""};
+    saveStore("cm_user_profile",userProfile);
+    loadAccount();
+  }
+  function autofillUserForms(){
+    const setIfEmpty=(id,val)=>{const el=document.getElementById(id);if(el&&val&&!el.value)el.value=val;};
+    setIfEmpty("orN",userProfile.name);setIfEmpty("orP",userProfile.phone);setIfEmpty("orC",userProfile.city);setIfEmpty("orA",userProfile.address);
+    setIfEmpty("bkN",userProfile.name);setIfEmpty("bkP",userProfile.phone);setIfEmpty("bkC",userProfile.city);
+    setIfEmpty("cmN",userProfile.name);setIfEmpty("cmP",userProfile.phone);
+    setIfEmpty("qbN",userProfile.name);setIfEmpty("qbP",userProfile.phone);
+  }
+  function renderAccountHistory(){
+    const out=document.getElementById("accHistoryOut");if(!out)return;
+    let html="";
+    if(ords.length)html+=`<h4 style="margin-bottom:6px;">🧾 My Orders (${ords.length})</h4>`+ords.slice(0,5).map(o=>`<div class="arec"><b>#${esc(o.id)}</b> &mdash; <span style="color:var(--green);font-weight:800;">${esc(o.status)}</span><br>${esc(o.items)}<br><b>Rs. ${Number(o.total).toLocaleString()}</b> <button type="button" onclick="openSupportTab('supSecTrack');document.getElementById('cmpSearchIn').value='${esc(o.id)}';checkAnyTicket();" style="margin-left:6px;padding:3px 9px;border-radius:6px;border:none;background:var(--wood-dark);color:#f6c478;font-size:11px;cursor:pointer;">Track</button></div>`).join("");
+    if(bks.length)html+=`<h4 style="margin:10px 0 6px;">🛠️ My Bookings (${bks.length})</h4>`+bks.slice(0,4).map(b=>`<div class="arec"><b>${esc(b.srv)}</b> (${esc(b.date||"")})<br>${esc(b.city)} &bull; ${esc(b.wood)}</div>`).join("");
+    if(cmps.length)html+=`<h4 style="margin:10px 0 6px;">📝 My Complaints (${cmps.length})</h4>`+cmps.slice(0,4).map(c=>`<div class="arec"><b>#${esc(c.id)}</b> &mdash; ${esc(c.status)}<br>${esc(c.det)}</div>`).join("");
+    out.innerHTML=html||`<p style="color:var(--muted);font-size:13px;">Abhi tak is mobile par koi order, booking ya complaint save nahi hai.</p>`;
+  }
 
   function rndAds(){const el=document.getElementById("adSlides");if(!ads.length)ads=defaultAds;el.innerHTML=ads.map((a,i)=>`<div class="slide ${i===0?"active":""}" style="background:${esc(a.bg||"linear-gradient(135deg,#1a100a,#c87d32)")}"><div class="slide-text"><div class="slide-tag">${esc(a.tag)}</div><h1>${esc(a.title)}</h1><p>${esc(a.desc)}</p><div class="slide-btns"><button type="button" class="btn-hero" onclick="goP()">Explore Collection</button><button type="button" class="btn-hero-sec" onclick="switchPage('studio')">📷 AR Room Preview</button></div></div>${a.img?`<img class="slide-img" src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="Banner"/>`:""}</div>`).join("");currentSlide=0;}
   function chgS(d){const s=document.querySelectorAll(".slide");if(!s.length)return;s[currentSlide].classList.remove("active");currentSlide=(currentSlide+d+s.length)%s.length;s[currentSlide].classList.add("active");}
@@ -731,7 +990,7 @@
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  function updCityDays(){document.getElementById("cityChkSel")&&(document.getElementById("cityDaysTxt").innerText="🚚 "+document.getElementById("cityChkSel").value);}
+  function updCityDays(){if(document.getElementById("cityChkSel"))document.getElementById("cityDaysTxt").innerText="🚚 "+document.getElementById("cityChkSel").value;}
   function shareProduct(id){openWhatsAppCustom(`Check out this CARPMUG design:\n${location.origin+location.pathname}?product=${id}`);}
   function openVideoModal(url){const ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px;";ov.innerHTML=`<button onclick="this.parentElement.remove()" style="background:#ef4444;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:900;cursor:pointer;">✕ Close Video</button>`+(url.endsWith(".mp4")?`<video src="${url}" controls autoplay style="max-width:95%;max-height:80vh;border-radius:12px;"></video>`:`<iframe src="${url}" style="width:92vw;max-width:720px;height:60vh;border:none;border-radius:12px;" allowfullscreen></iframe>`);document.body.appendChild(ov);}
   function goHome(){switchPage("shop");}
@@ -745,17 +1004,17 @@
 
   function populateStudioSelects(){const a=document.getElementById("arItemSel");if(a)a.innerHTML=prods.map(p=>`<option value="${(p.imgs&&p.imgs[0])||FALLBACK_IMG}">${esc(p.name)}</option>`).join("");}
   function updArImg(){document.getElementById("arFurnImg").src=document.getElementById("arItemSel").value;}
-  function updArSize(v){document.getElementById("arFurnImg").style.width=v+"px";}
+  function updArSize(v){const f=document.getElementById("arFurnImg"),st=document.getElementById("arStage");f.style.width=v+"px";const maxL=Math.max(0,st.clientWidth-f.offsetWidth),maxT=Math.max(0,st.clientHeight-f.offsetHeight);f.style.left=Math.min(parseFloat(f.style.left)||30,maxL)+"px";f.style.top=Math.min(parseFloat(f.style.top)||40,maxT)+"px";}
   let arStream=null;
-  async function startArCam(){try{arStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const v=document.getElementById("arCam");v.srcObject=arStream;v.style.display="block";document.getElementById("arRoomBg").style.display="none";}catch{alert("Camera access denied. Please use 'Upload Room Photo' instead.");}}
+  async function startArCam(){try{arStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const v=document.getElementById("arCam");v.srcObject=arStream;v.style.display="block";document.getElementById("arRoomBg").style.display="none";}catch{alert("Camera access denied. Please use 'Room Photo' instead.");}}
   function stopArCam(){if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;}document.getElementById("arCam").style.display="none";document.getElementById("arRoomBg").style.display="block";}
   function loadRoomPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{stopArCam();document.getElementById("arRoomBg").src=e.target.result;};r.readAsDataURL(f);}
-  (function(){const el=document.getElementById("arFurnImg"),st=document.getElementById("arStage");let drag=false,ox=0,oy=0;function down(cx,cy){drag=true;const r=el.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;}function move(cx,cy){if(!drag)return;const sr=st.getBoundingClientRect();el.style.left=Math.max(0,Math.min(sr.width-60,cx-sr.left-ox))+"px";el.style.top=Math.max(0,Math.min(sr.height-60,cy-sr.top-oy))+"px";}el.onmousedown=e=>{e.preventDefault();down(e.clientX,e.clientY);};window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));window.addEventListener("mouseup",()=>{drag=false;});el.ontouchstart=e=>{if(e.touches[0])down(e.touches[0].clientX,e.touches[0].clientY);};el.ontouchmove=e=>{if(drag&&e.touches[0]){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);}};el.ontouchend=()=>{drag=false;};})();
+  (function(){const el=document.getElementById("arFurnImg"),st=document.getElementById("arStage");let drag=false,ox=0,oy=0;function down(cx,cy){drag=true;const r=el.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;}function move(cx,cy){if(!drag)return;const sr=st.getBoundingClientRect(),fw=el.offsetWidth||120,fh=el.offsetHeight||90;el.style.left=Math.max(0,Math.min(sr.width-fw,cx-sr.left-ox))+"px";el.style.top=Math.max(0,Math.min(sr.height-fh,cy-sr.top-oy))+"px";}el.onmousedown=e=>{e.preventDefault();down(e.clientX,e.clientY);};window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));window.addEventListener("mouseup",()=>{drag=false;});el.ontouchstart=e=>{if(e.touches[0])down(e.touches[0].clientX,e.touches[0].clientY);};el.ontouchmove=e=>{if(drag&&e.touches[0]){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY);}};el.ontouchend=()=>{drag=false;};})();
 
   function drawDesigner(){
     const doors=Number(document.getElementById("dsDoors").value),col=document.getElementById("dsCol").value,mir=document.getElementById("dsMir").value,hnd=document.getElementById("dsHnd").value;let svg="",price=45000;
-    if(doors===1){price=38000;svg=`<svg width="130" height="220" viewBox="0 0 130 220"><rect x="10" y="10" width="110" height="200" rx="4" fill="${col}" stroke="#1a100a" stroke-width="4"/><rect x="24" y="26" width="82" height="75" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="24" y="114" width="82" height="75" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="102" y="95" width="6" height="32" rx="3" fill="${hnd}"/></svg>`;}
-    else{price=doors===2?42000:(doors===3?62000:82000);if(mir==="yes")price+=6000;const w=doors*58,pw=54;let panels="";for(let i=0;i<doors;i++){const x=10+i*56,isMir=(mir==="yes"&&i===Math.floor(doors/2));panels+=`<rect x="${x}" y="12" width="${pw}" height="186" fill="${isMir?'#dbeafe':col}" stroke="#1a100a" stroke-width="3"/>`;if(isMir)panels+=`<line x1="${x+8}" y1="26" x2="${x+pw-8}" y2="170" stroke="#fff" stroke-width="3" opacity=".6"/>`;panels+=`<rect x="${x+pw-10}" y="88" width="4" height="28" rx="2" fill="${hnd}"/>`;}svg=`<svg width="${w+20}" height="215" viewBox="0 0 ${w+20} 215"><rect x="6" y="6" width="${w+8}" height="198" rx="4" fill="#1a100a"/>${panels}</svg>`;}
+    if(doors===1){price=38000;svg=`<svg width="130" height="220" style="max-width:100%;height:auto;" viewBox="0 0 130 220"><rect x="10" y="10" width="110" height="200" rx="4" fill="${col}" stroke="#1a100a" stroke-width="4"/><rect x="24" y="26" width="82" height="75" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="24" y="114" width="82" height="75" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3"/><rect x="102" y="95" width="6" height="32" rx="3" fill="${hnd}"/></svg>`;}
+    else{price=doors===2?42000:(doors===3?62000:82000);if(mir==="yes")price+=6000;const w=doors*58,pw=54;let panels="";for(let i=0;i<doors;i++){const x=10+i*56,isMir=(mir==="yes"&&i===Math.floor(doors/2));panels+=`<rect x="${x}" y="12" width="${pw}" height="186" fill="${isMir?'#dbeafe':col}" stroke="#1a100a" stroke-width="3"/>`;if(isMir)panels+=`<line x1="${x+8}" y1="26" x2="${x+pw-8}" y2="170" stroke="#fff" stroke-width="3" opacity=".6"/>`;panels+=`<rect x="${x+pw-10}" y="88" width="4" height="28" rx="2" fill="${hnd}"/>`;}svg=`<svg width="${w+20}" height="215" style="max-width:100%;height:auto;" viewBox="0 0 ${w+20} 215"><rect x="6" y="6" width="${w+8}" height="198" rx="4" fill="#1a100a"/>${panels}</svg>`;}
     document.getElementById("dsSvgBox").innerHTML=svg;document.getElementById("dsPriceTxt").innerText="Est: Rs. "+price.toLocaleString();
   }
   function sendDesignWa(){openWhatsAppCustom(`CARPMUG 2D Designer Quote:\nItem: ${document.getElementById("dsDoors").options[document.getElementById("dsDoors").selectedIndex].text}\nColor: ${document.getElementById("dsCol").options[document.getElementById("dsCol").selectedIndex].text}\nMirror: ${document.getElementById("dsMir").value}\nEstimate: ${document.getElementById("dsPriceTxt").innerText}`);}
@@ -763,14 +1022,14 @@
   function matchPolish(){const w=document.getElementById("wallColSel").value,m={white:"<b>Recommended:</b> Dark Walnut or Honey Teak for a rich, bold contrast against white walls.",cream:"<b>Recommended:</b> Natural Sheesham or Espresso Dark to complement warm marble floors.",grey:"<b>Recommended:</b> Matte Charcoal UV or Smoked Walnut for a sleek contemporary interior.",dark:"<b>Recommended:</b> Off-White Deco or Natural Oak to brighten up darker accent rooms."};document.getElementById("polishMatchOut").innerHTML=m[w];}
 
   function rndProjects(){document.getElementById("projGrid").innerHTML=projects.map(pj=>{const th=(pj.imgs&&pj.imgs[0])?pj.imgs[0]:FALLBACK_IMG;return`<div class="proj-card"><div class="proj-img-box" onclick="openProjDet(${pj.id})"><span class="proj-tag">${esc(pj.tag||"MEGA PROJECT")}</span><img src="${th}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" alt="${esc(pj.title)}"/><span class="photo-cnt">📷 ${(pj.imgs||[th]).length}${pj.video?"+🎬":""}</span></div><div class="proj-body"><div><div class="proj-meta">📍 ${esc(pj.city)} &bull; ${esc(pj.wood)}</div><h3>${esc(pj.title)}</h3><p class="proj-desc">${esc(pj.desc)}</p></div><div class="proj-btns"><button type="button" class="btn-proj-wa" onclick="openWhatsAppCustom('CARPMUG Project Inquiry: ${pj.title.replace(/'/g,"")}')">💬 Book</button><button type="button" class="btn-proj-bk" onclick="openProjDet(${pj.id})">🖼️ Photos</button></div></div></div>`;}).join("");}
-  function openProjDet(id){const pj=projects.find(x=>x.id===id);if(!pj)return;const imgs=(pj.imgs&&pj.imgs.length)?pj.imgs:[FALLBACK_IMG],vid=getEmbedUrl(pj.video);document.getElementById("projModalBody").innerHTML=`<span class="badge-mall">${esc(pj.tag||"PROJECT")}</span><h2 style="margin:8px 0 4px;">${esc(pj.title)}</h2><p style="font-size:12.5px;color:var(--primary);font-weight:800;margin-bottom:12px;">📍 ${esc(pj.city)} &bull; 🪵 ${esc(pj.wood)}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px;">${imgs.map((s,i)=>`<img src="${s}" onclick="magnifyImage(this)" style="width:100%;height:165px;object-fit:cover;border-radius:10px;cursor:zoom-in;" alt="P${i+1}"/>`).join("")}</div>${vid?`<button type="button" class="btn-proj-bk" style="width:100%;margin-bottom:10px;padding:12px;" onclick="openVideoModal('${esc(vid)}')">🎬 Watch Video</button>`:""}<p style="font-size:13.5px;line-height:1.6;margin-bottom:14px;">${esc(pj.desc)}</p><button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('I want to book a similar project: ${pj.title.replace(/'/g,"")}')">💬 Book Similar Project</button>`;openM("projM");}
+  function openProjDet(id){const pj=projects.find(x=>x.id===id);if(!pj)return;const imgs=(pj.imgs&&pj.imgs.length)?pj.imgs:[FALLBACK_IMG],vid=getEmbedUrl(pj.video);document.getElementById("projModalBody").innerHTML=`<span class="badge-mall">${esc(pj.tag||"PROJECT")}</span><h2 style="margin:8px 0 4px;">${esc(pj.title)}</h2><p style="font-size:12.5px;color:var(--primary);font-weight:800;margin-bottom:12px;">📍 ${esc(pj.city)} &bull; 🪵 ${esc(pj.wood)}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px;">${imgs.map((s,i)=>`<img src="${s}" onclick="magnifyImage(this)" style="width:100%;height:165px;object-fit:cover;border-radius:10px;cursor:zoom-in;" alt="P${i+1}"/>`).join("")}</div>${vid?`<button type="button" class="btn-proj-bk" style="width:100%;margin-bottom:10px;padding:12px;" onclick="openVideoModal('${esc(vid)}')">🎬 Watch Video</button>`:""}<p style="font-size:13.5px;line-height:1.6;margin-bottom:14px;">${esc(pj.desc)}</p><button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('I want to book a similar project: ${pj.title.replace(/'/g,"")}')">💬 Book Similar Project</button>`;openM("projM");}
   function calcEstimate(){const r=Number(document.getElementById("calcType").value)||2200,w=Math.max(1,Number(document.getElementById("calcW").value)||1),h=Math.max(1,Number(document.getElementById("calcH").value)||1),a=Math.round(w*h*10)/10;document.getElementById("calcArea").innerText=a;document.getElementById("calcCost").innerText="Rs. "+Math.round(a*r).toLocaleString();}
   function sendCalcWhatsApp(){const s=document.getElementById("calcType");openWhatsAppCustom(`CARPMUG Estimate:\nWork: ${s.options[s.selectedIndex].text}\nSize: ${document.getElementById("calcW").value}ft x ${document.getElementById("calcH").value}ft (${document.getElementById("calcArea").innerText} Sq.Ft)\nEst: ${document.getElementById("calcCost").innerText}`);}
-  function openEstimateSlip(){const s=document.getElementById("calcType"),t=s.options[s.selectedIndex].text,a=document.getElementById("calcArea").innerText,c=document.getElementById("calcCost").innerText,id="EST-"+Math.floor(1000+Math.random()*9000);document.getElementById("slipBody").innerHTML=`<div style="border:2px solid var(--wood-dark);border-radius:14px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);padding-bottom:10px;margin-bottom:10px;"><div><h3 style="color:var(--primary);">CARPMUG ESTIMATE SLIP</h3><small>Ref: ${id} &bull; ${new Date().toLocaleDateString()}</small></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=https://itsazeemmughal-sta.github.io/Carpmug/" style="width:62px;height:62px;" alt="QR"/></div><p style="font-size:13px;line-height:1.7;"><b>Work:</b> ${esc(t)}<br><b>Area:</b> ${a} Sq. Ft.<br><b>Estimated Total:</b> <span style="font-size:18px;font-weight:900;color:var(--primary);">${c}</span><br><small>Note: Final quotation &amp; advance confirmed after physical site visit. WhatsApp: 0322-2516470</small></p></div>`;openM("slipM");}
+  function openEstimateSlip(){const s=document.getElementById("calcType"),t=s.options[s.selectedIndex].text,a=document.getElementById("calcArea").innerText,c=document.getElementById("calcCost").innerText,id="EST-"+Math.floor(1000+Math.random()*9000);document.getElementById("slipBody").innerHTML=`<div style="border:2px solid var(--wood-dark);border-radius:14px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);padding-bottom:10px;margin-bottom:10px;gap:8px;"><div><h3 style="color:var(--primary);">CARPMUG ESTIMATE SLIP</h3><small>Ref: ${id} &bull; ${new Date().toLocaleDateString()}</small></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=https://itsazeemmughal-sta.github.io/Carpmug/" style="width:62px;height:62px;" alt="QR"/></div><p style="font-size:13px;line-height:1.7;"><b>Work:</b> ${esc(t)}<br><b>Area:</b> ${a} Sq. Ft.<br><b>Estimated Total:</b> <span style="font-size:18px;font-weight:900;color:var(--primary);">${c}</span><br><small>Note: Final quotation &amp; advance confirmed after physical site visit. WhatsApp: 0322-2516470</small></p></div>`;openM("slipM");}
 
-  async function submitCallback(e){e.preventDefault();const btn=document.getElementById("btnQb");btn.disabled=true;btn.innerText="Sending...";try{const nm=document.getElementById("qbN").value.trim(),ph=document.getElementById("qbP").value.trim(),rec={type:"CALLBACK",srv:"10-Sec Callback",name:nm,phone:ph,city:"Inquiry",wood:"Any",det:"Callback requested",date:new Date().toLocaleDateString()};bks.unshift(rec);saveStore("cm_wood_b2",bks);await pushRecordToCloud("bookings",rec);await sendToOwnerEmail(`Quick Callback: ${nm} (${ph})`,{Name:nm,Phone:ph});e.target.reset();alert("Callback request sent! Our team will call you shortly.");}finally{btn.disabled=false;btn.innerText="Request Callback";}}
-  async function submitBooking(e){e.preventDefault();const btn=document.getElementById("btnBkSub");btn.disabled=true;btn.innerText="Sending...";try{let pu="None";const pf=document.getElementById("bkPhoto").files[0];if(pf){const u=await processFilesToUrls([pf]);pu=u[0]||"None";}const srv=document.getElementById("bkSrv").value,nm=document.getElementById("bkN").value.trim(),ph=document.getElementById("bkP").value.trim(),ct=document.getElementById("bkC").value.trim(),wd=document.getElementById("bkWood").value,dt=document.getElementById("bkD").value.trim(),rec={type:"BOOKING",srv,name:nm,phone:ph,city:ct,wood:wd,det:dt,photo:pu,date:new Date().toLocaleDateString()};bks.unshift(rec);saveStore("cm_wood_b2",bks);await pushRecordToCloud("bookings",rec);await sendToOwnerEmail(`Booking: ${srv} (${nm})`,{Service:srv,Name:nm,Phone:ph,City:ct,Wood:wd,Details:dt,Photo:pu});e.target.reset();if(confirm("Booking received! We will contact you to confirm the site visit schedule.\n\nClick OK to also send via WhatsApp."))openWhatsAppCustom(`New Booking!\nService: ${srv}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nMaterial: ${wd}\nDetails: ${dt}\nPhoto: ${pu}`);}finally{btn.disabled=false;btn.innerText="📅 Confirm Site Visit Booking";}}
-  async function submitComplaint(e){e.preventDefault();const btn=document.getElementById("btnCmpSub");btn.disabled=true;btn.innerText="Submitting...";try{const tid="CMP-"+Math.floor(100000+Math.random()*900000),nm=document.getElementById("cmN").value.trim(),ph=document.getElementById("cmP").value.trim(),ord=document.getElementById("cmO").value.trim(),ctype=document.getElementById("cmType").value,det=document.getElementById("cmD").value.trim(),rec={type:"COMPLAINT",id:tid,name:nm,phone:ph,ord,ctype,det,status:"Open — Assigned"};cmps.unshift(rec);saveStore("cm_wood_c2",cmps);await pushRecordToCloud("complaints",rec);await sendToOwnerEmail(`Support Ticket #${tid}`,{Ticket:tid,Name:nm,Phone:ph,Order:ord,Type:ctype,Details:det});e.target.reset();alert(`Support Ticket Registered: ${tid}`);}finally{btn.disabled=false;btn.innerText="Submit Support Ticket";}}
+  async function submitCallback(e){e.preventDefault();const btn=document.getElementById("btnQb");btn.disabled=true;btn.innerText="Sending...";try{const nm=document.getElementById("qbN").value.trim(),ph=document.getElementById("qbP").value.trim(),rec={type:"CALLBACK",srv:"10-Sec Callback",name:nm,phone:ph,city:"Inquiry",wood:"Any",det:"Callback requested",date:new Date().toLocaleDateString()};bks.unshift(rec);saveStore("cm_wood_b2",bks);await pushRecordToCloud("bookings",rec);await sendToOwnerEmail(`Quick Callback: ${nm} (${ph})`,{Name:nm,Phone:ph});e.target.reset();autofillUserForms();alert("Callback request sent! Our team will call you shortly.");}finally{btn.disabled=false;btn.innerText="Request Callback";}}
+  async function submitBooking(e){e.preventDefault();const btn=document.getElementById("btnBkSub");btn.disabled=true;btn.innerText="Sending...";try{let pu="None";const pf=document.getElementById("bkPhoto").files[0];if(pf){const u=await processFilesToUrls([pf]);pu=u[0]||"None";}const srv=document.getElementById("bkSrv").value,nm=document.getElementById("bkN").value.trim(),ph=document.getElementById("bkP").value.trim(),ct=document.getElementById("bkC").value.trim(),wd=document.getElementById("bkWood").value,dt=document.getElementById("bkD").value.trim(),rec={type:"BOOKING",srv,name:nm,phone:ph,city:ct,wood:wd,det:dt,photo:pu,date:new Date().toLocaleDateString()};bks.unshift(rec);saveStore("cm_wood_b2",bks);await pushRecordToCloud("bookings",rec);await sendToOwnerEmail(`Booking: ${srv} (${nm})`,{Service:srv,Name:nm,Phone:ph,City:ct,Wood:wd,Details:dt,Photo:pu});e.target.reset();autofillUserForms();if(confirm("Booking received! We will contact you to confirm the site visit schedule.\n\nClick OK to also send via WhatsApp."))openWhatsAppCustom(`New Booking!\nService: ${srv}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nMaterial: ${wd}\nDetails: ${dt}\nPhoto: ${pu}`);}finally{btn.disabled=false;btn.innerText="📅 Confirm Site Visit Booking";}}
+  async function submitComplaint(e){e.preventDefault();const btn=document.getElementById("btnCmpSub");btn.disabled=true;btn.innerText="Submitting...";try{const tid="CMP-"+Math.floor(100000+Math.random()*900000),nm=document.getElementById("cmN").value.trim(),ph=document.getElementById("cmP").value.trim(),ord=document.getElementById("cmO").value.trim(),ctype=document.getElementById("cmType").value,det=document.getElementById("cmD").value.trim(),rec={type:"COMPLAINT",id:tid,name:nm,phone:ph,ord,ctype,det,status:"Open — Assigned"};cmps.unshift(rec);saveStore("cm_wood_c2",cmps);await pushRecordToCloud("complaints",rec);await sendToOwnerEmail(`Support Ticket #${tid}`,{Ticket:tid,Name:nm,Phone:ph,Order:ord,Type:ctype,Details:det});e.target.reset();autofillUserForms();alert(`Complaint Ticket Registered: ${tid}`);}finally{btn.disabled=false;btn.innerText="Submit Complaint Ticket";}}
 
   function renderOrderTrackerHtml(o){const s=(o.status||"").toLowerCase(),st1=true,st2=s.includes("polish")||s.includes("delivery")||s.includes("fitted"),st3=s.includes("polish")||s.includes("delivery")||s.includes("fitted"),st4=s.includes("fitted")||s.includes("delivered"),progImg=o.progressPhoto?`<div style="margin-top:8px;"><b>📸 Workshop Progress:</b><br><img src="${esc(o.progressPhoto)}" onclick="magnifyImage(this)" style="width:140px;height:100px;object-fit:cover;border-radius:10px;margin-top:4px;cursor:zoom-in;"/></div>`:"";return`<div class="arec" style="border-color:#86efac;"><b>Order #${esc(o.id)}</b> &mdash; <b style="color:var(--green);">${esc(o.status)}</b><div class="track-steps"><div class="ts-box ${st1?'done':''}">1. Cutting</div><div class="ts-box ${st2?'done':''}">2. Making</div><div class="ts-box ${st3?'done':''}">3. Polish</div><div class="ts-box ${st4?'done':''}">4. Fitted</div></div>Name: ${esc(o.name)} (${esc(o.city)})<br>Items: ${esc(o.items)}<br><b>Total: Rs. ${Number(o.total).toLocaleString()}</b>${progImg}<div class="warranty-card"><div><b style="color:#f6c478;">🛡️ CARPMUG DIGITAL WARRANTY</b><br>Holder: ${esc(o.name)}<br>Order ID: ${esc(o.id)} &bull; Verified Authentic</div><img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=${encodeURIComponent('https://itsazeemmughal-sta.github.io/Carpmug/?track='+o.id)}" style="width:60px;height:60px;background:#fff;padding:3px;border-radius:6px;" alt="QR"/></div></div>`;}
   async function checkAnyTicket(){const q=document.getElementById("cmpSearchIn").value.trim().toUpperCase(),box=document.getElementById("cmpSearchRes");if(!q)return;box.innerHTML="<p>Checking...</p>";const lc=await fetchCloudList("complaints",cmps),lo=await fetchCloudList("orders",ords),cmp=lc.find(x=>(x.id||"").toUpperCase()===q),ord=lo.find(x=>(x.id||"").toUpperCase()===q);if(cmp)box.innerHTML=`<div class="arec"><b>Ticket #${esc(cmp.id)}</b><br>Status: <b style="color:var(--green);">${esc(cmp.status)}</b><br>${esc(cmp.det)}</div>`;else if(ord)box.innerHTML=renderOrderTrackerHtml(ord);else box.innerHTML=`<div class="arec" style="color:#dc2626;">ID <b>${esc(q)}</b> not found.</div>`;}
@@ -791,9 +1050,9 @@
   function chgCartQty(id,d){const i=cart.find(c=>c.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(c=>c.id!==id);saveStore("cm_wood_cart2",cart);updC();}
   function rmC(id){cart=cart.filter(c=>c.id!==id);saveStore("cm_wood_cart2",cart);updC();}
   function applyPromo(){const c=document.getElementById("promoIn").value.trim().toUpperCase();if(c==="MUGHAL10"||c==="SAVE10"){promoPct=.1;alert("10% Discount Applied!");}else{promoPct=0;alert("Invalid voucher. Try: MUGHAL10");}updC();}
-  function updC(){document.getElementById("cCnt").innerText=cart.reduce((s,i)=>s+i.qty,0);const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),disc=Math.round(sub*promoPct);document.getElementById("cDisc").innerText="- Rs. "+disc.toLocaleString();document.getElementById("cTot").innerText="Rs. "+(sub-disc).toLocaleString();const d=document.getElementById("cItems");if(!cart.length){d.innerHTML="<div style='text-align:center;padding:30px;color:var(--muted);'>Your cart is empty.</div>";return;}d.innerHTML=cart.map(i=>`<div class="citem"><img class="citem-img" src="${i.img||FALLBACK_IMG}"/><div style="flex:1;"><div style="font-size:12.5px;font-weight:700;">${esc(i.fn)}</div><div style="font-size:12px;color:var(--primary);font-weight:800;">Rs. ${Number(i.price).toLocaleString()}</div><div style="display:flex;align-items:center;gap:6px;margin-top:4px;"><button type="button" onclick="chgCartQty(${i.id},-1)" style="width:22px;height:22px;">−</button><span>${i.qty}</span><button type="button" onclick="chgCartQty(${i.id},1)" style="width:22px;height:22px;">+</button></div></div><button type="button" onclick="rmC(${i.id})" style="color:red;border:none;background:none;font-weight:900;cursor:pointer;">✕</button></div>`).join("");}
+  function updC(){document.getElementById("cCnt").innerText=cart.reduce((s,i)=>s+i.qty,0);const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),disc=Math.round(sub*promoPct);document.getElementById("cDisc").innerText="- Rs. "+disc.toLocaleString();document.getElementById("cTot").innerText="Rs. "+(sub-disc).toLocaleString();const d=document.getElementById("cItems");if(!cart.length){d.innerHTML="<div style='text-align:center;padding:30px;color:var(--muted);'>Your cart is empty.</div>";return;}d.innerHTML=cart.map(i=>`<div class="citem"><img class="citem-img" src="${i.img||FALLBACK_IMG}"/><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;">${esc(i.fn)}</div><div style="font-size:12.5px;color:var(--primary);font-weight:800;">Rs. ${Number(i.price).toLocaleString()}</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><button type="button" onclick="chgCartQty(${i.id},-1)" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--soft);font-weight:900;">−</button><span style="font-weight:800;">${i.qty}</span><button type="button" onclick="chgCartQty(${i.id},1)" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--soft);font-weight:900;">+</button></div></div><button type="button" onclick="rmC(${i.id})" style="color:red;border:none;background:none;font-weight:900;font-size:16px;padding:6px;cursor:pointer;">✕</button></div>`).join("");}
   function togCart(op){const d=document.getElementById("cDrw"),o=document.getElementById("cOv");if(op===true){d.classList.add("open");o.classList.add("open");}else if(op===false){d.classList.remove("open");o.classList.remove("open");}else{d.classList.toggle("open");o.classList.toggle("open");}}
-  function openChk(){if(!cart.length)return alert("Your cart is empty.");togCart(false);openM("chkM");}
+  function openChk(){if(!cart.length)return alert("Your cart is empty.");togCart(false);autofillUserForms();openM("chkM");}
 
   async function submitOrder(e){
     e.preventDefault();const btn=document.getElementById("btnOrdSub");btn.disabled=true;btn.innerText="Placing Order...";
@@ -803,7 +1062,7 @@
       const rec={type:"ORDER",id:oid,name:nm,phone:ph,city:ct,addr:ad,pay,items:sm,total:tot,status:"In Workshop Processing",progressPhoto:""};
       ords.unshift(rec);saveStore("cm_wood_o2",ords);await pushRecordToCloud("orders",rec);
       await sendToOwnerEmail(`New CARPMUG Order #${oid}`,{Order_ID:oid,Name:nm,Phone:ph,City:ct,Address:ad,Payment:pay,Items:sm,Total:"Rs. "+tot.toLocaleString()});
-      cart=[];promoPct=0;saveStore("cm_wood_cart2",cart);updC();closeM("chkM");e.target.reset();
+      cart=[];promoPct=0;saveStore("cm_wood_cart2",cart);updC();closeM("chkM");e.target.reset();autofillUserForms();
       if(confirm(`Order Confirmed! ID: ${oid}\nOur team will visit physically to collect advance.\n\nClick OK to also send via WhatsApp.`))openWhatsAppCustom(`New Order #${oid}\nName: ${nm}\nPhone: ${ph}\nCity: ${ct}\nAddress: ${ad}\nItems: ${sm}\nTotal: Rs. ${tot.toLocaleString()}`);
     }finally{btn.disabled=false;btn.innerText="Confirm Order";}
   }
@@ -829,7 +1088,7 @@
   async function setOrdProgPhoto(fk,id){const url=prompt("Paste ImgBB Progress Photo URL:");if(!url)return;if(dbBase&&fk&&fk!=="undefined")try{await fetch(`${dbBase}/orders/${fk}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({progressPhoto:url.trim()})});alert("Progress photo attached.");}catch{}}
   async function updCmpStatus(fk,id,val){const c=cmps.find(x=>x.id===id);if(c){c.status=val;saveStore("cm_wood_c2",cmps);}if(dbBase&&fk&&fk!=="undefined")try{await fetch(`${dbBase}/complaints/${fk}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:val})});}catch{}}
 
-  // PRO CUTLIST OPTIMIZER ENGINE (WITH ANDROID TOUCH DRAG!)
+  // PRO CUTLIST OPTIMIZER ENGINE
   const CUT_COLS=["#d97706","#16a34a","#2563eb","#9333ea","#dc2626","#0d9488","#ca8a04"];
   let cutPieces=[],cutIs3D=false;
   function toIn(v,u){const n=Number(v)||0;return u==="ft"?n*12:(u==="mm"?n/25.4:n);}
@@ -860,7 +1119,7 @@
 
   function addCustomCut(){const u=document.getElementById("spUnit").value,w=toIn(document.getElementById("cpW").value,u),h1=toIn(document.getElementById("cpH1").value,u),h2r=document.getElementById("cpH2").value,h2=h2r?toIn(h2r,u):h1;if(w<=0||h1<=0)return alert("Enter Width & Height.");cutPieces.push({id:Date.now(),name:document.getElementById("cpName").value.trim()||"Custom Part",mat:document.getElementById("cpMat").value,w:cFmt(w),h1:cFmt(h1),h2:cFmt(h2),qty:Math.max(1,parseInt(document.getElementById("cpQ").value)||1),grain:document.getElementById("cpGrain").checked,eb:{t:document.getElementById("ebT").checked,l:document.getElementById("ebL").checked}});document.getElementById("cpName").value="";document.getElementById("cpW").value="";document.getElementById("cpH1").value="";document.getElementById("cpH2").value="";runOpt();}
   function addJointStrip(){cutPieces.push({id:Date.now(),name:"Joint Strip",mat:"18mm",w:4,h1:48,h2:48,qty:1,grain:false,eb:{}});runOpt();}
-  function splitCutPiece(id){const i=cutPieces.findIndex(p=>p.id===id);if(i<0)return;const p=cutPieces[i],isW=p.w>=Math.max(p.h1,p.h2);cutPieces.splice(i,1,{...p,id:Date.now()+1,name:p.name+" A",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)},{...p,id:Date.now()+2,name:p.name+" B",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)});runOpt();}
+function splitCutPiece(id){const i=cutPieces.findIndex(p=>p.id===id);if(i<0)return;const p=cutPieces[i],isW=p.w>=Math.max(p.h1,p.h2);cutPieces.splice(i,1,{...p,id:Date.now()+1,name:p.name+" A",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)},{...p,id:Date.now()+2,name:p.name+" B",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)});runOpt();}
   function rmCut(id){cutPieces=cutPieces.filter(x=>x.id!==id);runOpt();}
   function toggle3DCut(){cutIs3D=!cutIs3D;document.querySelectorAll(".cut-box").forEach(e=>e.classList.toggle("iso3d",cutIs3D));}
 
@@ -896,39 +1155,4 @@
     document.getElementById("cutBomSummary").innerHTML=`<span style="font-size:12px;">18mm Sheets: <b>${mSheets.length}</b> &bull; 6mm Back: <b>${bSheets.length}</b> &bull; Usage: <b>${eff}%</b> &bull; Edge Tape: <b>${tFt} ft</b></span><b>Total Cost: Rs. ${tot.toLocaleString()}</b>`;
     const grp=[...mSheets.map((s,i)=>({...s,lbl:`18mm Sheet #${i+1}`})),...bSheets.map((s,i)=>({...s,lbl:`6mm Back #${i+1}`}))];
     document.getElementById("cutSheetsOut").innerHTML=grp.map((s,idx)=>`<div class="cut-wrap"><div style="color:#f6c478;font-size:12px;font-weight:800;margin-bottom:6px;">${s.lbl} (${sh}"&times;${sw}") &mdash; ${s.items.length} Cuts</div><div class="cut-box ${cutIs3D?'iso3d':''}"><canvas id="acv_${idx}" class="cut-cv" width="600" height="300"></canvas></div></div>`).join("");
-    let offs=[];grp.forEach((s,idx)=>{drawCutCv(`acv_${idx}`,s,sw,sh);s.offcuts.forEach(o=>offs.push(`${s.lbl}: ${o.w}"&times;${o.h}"`));});
-    document.getElementById("cutOffcutsOut").innerHTML=offs.length?`<b>Usable Offcuts:</b> `+offs.map(o=>`<span class="offcut-pill">♻️ ${o}</span>`).join(""):"";
-  }
-  function drawCutCv(id,sheet,sw,sh){
-    const cv=document.getElementById(id);if(!cv)return;const ctx=cv.getContext("2d"),sx=cv.width/sh,sy=cv.height/sw;
-    function rdr(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle="rgba(80,35,10,0.16)";for(let y=12;y<cv.height;y+=14){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}sheet.items.forEach(r=>{const x=r.rx*sx,y=r.ry*sy,w=r.rw*sx,h=r.rh*sy;ctx.fillStyle=r.over?"#991b1b":r.color;ctx.globalAlpha=.88;ctx.beginPath();if(r.h1!==r.h2){const w2=(Math.min(r.h1,r.h2)/Math.max(r.h1,r.h2))*w;ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w2,y+h);ctx.lineTo(x,y+h);}else ctx.rect(x,y,w,h);ctx.closePath();ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle="#1a100a";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";if(w>35&&h>16)ctx.fillText(`${r.name} ${cFmt(r.rw)}"x${cFmt(r.rh)}"`,x+4,y+14,w-6);});}
-    rdr();
-    let dr=null,ox=0,oy=0;function gp(cx,cy){const r=cv.getBoundingClientRect();return{x:(cx-r.left)*(cv.width/r.width),y:(cy-r.top)*(cv.height/r.height)};}
-    function st(cx,cy){const p=gp(cx,cy);for(let i=sheet.items.length-1;i>=0;i--){const it=sheet.items[i];if(p.x>=it.rx*sx&&p.x<=(it.rx+it.rw)*sx&&p.y>=it.ry*sy&&p.y<=(it.ry+it.rh)*sy){dr=it;ox=p.x-it.rx*sx;oy=p.y-it.ry*sy;break;}}}
-    function mv(cx,cy){if(!dr)return;const p=gp(cx,cy);dr.rx=Math.max(0,Math.min(sh-dr.rw,(p.x-ox)/sx));dr.ry=Math.max(0,Math.min(sw-dr.rh,(p.y-oy)/sy));rdr();}
-    cv.onmousedown=e=>st(e.clientX,e.clientY);window.addEventListener("mousemove",e=>mv(e.clientX,e.clientY));window.addEventListener("mouseup",()=>{dr=null;});
-    cv.ontouchstart=e=>{if(e.touches[0])st(e.touches[0].clientX,e.touches[0].clientY);};cv.ontouchmove=e=>{if(dr&&e.touches[0]){e.preventDefault();mv(e.touches[0].clientX,e.touches[0].clientY);}};cv.ontouchend=()=>{dr=null;};
-  }
-
-  async function openAdmin(){
-    const b=document.getElementById("cloudStatusBadge");b.innerHTML=(dbBase&&IMGBB_API_KEY)?`<span class="cloud-badge" style="background:#dcfce7;color:#15803d;">☁️ Cloud Sync ON &amp; Email Active</span>`:`<span class="cloud-badge" style="background:#fef3c7;color:#92400e;">⚠️ Cloud Off</span>`;
-    document.getElementById("prodAdminList").innerHTML=`<h4>🪵 Wood Products</h4>`+prods.map(p=>`<div class="arec" style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><b>${esc(p.name)}</b> (Rs. ${Number(p.price).toLocaleString()})</div><div style="display:flex;gap:6px;"><button type="button" onclick="editProd(${p.id})" style="background:#fef3c7;color:#b45309;border:none;padding:5px 9px;border-radius:7px;font-weight:800;cursor:pointer;">✏️ Edit</button><button type="button" onclick="delProd(${p.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 9px;border-radius:7px;font-weight:800;cursor:pointer;">Del</button></div></div>`).join("")+`<h4 style="margin:10px 0 6px;">🏗️ Projects</h4>`+projects.map(pj=>`<div class="arec" style="display:flex;justify-content:space-between;align-items:center;"><div><b>${esc(pj.title)}</b></div><button type="button" onclick="delProj(${pj.id})" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 9px;border-radius:7px;font-weight:800;">Del</button></div>`).join("");
-    wizGo(1);pjGo(1);openM("setM");if(!cutPieces.length)genSpacePieces();else runOpt();
-    const lo=await fetchCloudList("orders",ords),lb=await fetchCloudList("bookings",bks),lc=await fetchCloudList("complaints",cmps),sales=lo.reduce((s,o)=>s+Number(o.total||0),0);
-    document.getElementById("ceoStats").innerHTML=`<div class="s-stat"><b>${lo.length}</b><span>Total Orders</span></div><div class="s-stat"><b>Rs. ${sales.toLocaleString()}</b><span>Total Sales</span></div><div class="s-stat"><b>${lb.length}</b><span>Bookings</span></div>`;
-    document.getElementById("ordList").innerHTML=!lo.length?"No orders yet.":lo.map(o=>`<div class="arec"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><b>#${esc(o.id)} &mdash; ${esc(o.name)} (${esc(o.phone)})</b><select onchange="updOrdStatus('${esc(o.fbKey)}','${esc(o.id)}',this.value)"><option ${o.status==="In Workshop Processing"?"selected":""}>In Workshop Processing</option><option ${o.status==="Polishing & Finishing"?"selected":""}>Polishing &amp; Finishing</option><option ${o.status==="Out for Delivery"?"selected":""}>Out for Delivery</option><option ${o.status==="Delivered & Fitted"?"selected":""}>Delivered &amp; Fitted</option></select></div>${esc(o.addr)}, ${esc(o.city)} | ${esc(o.items)}<br><b>Total: Rs. ${Number(o.total).toLocaleString()}</b> <button type="button" onclick="setOrdProgPhoto('${esc(o.fbKey)}','${esc(o.id)}')" style="margin-left:8px;padding:3px 8px;border-radius:6px;border:1px solid var(--primary);background:var(--soft);cursor:pointer;font-size:11px;">📸 +Progress Photo</button></div>`).join("");
-    document.getElementById("bkList").innerHTML=!lb.length?"No bookings yet.":lb.map(b=>`<div class="arec"><b>${esc(b.srv)}</b> &mdash; ${esc(b.name)} (${esc(b.phone)})<br>${esc(b.city)} | ${esc(b.wood)}<br>${esc(b.det)}${b.photo&&b.photo!=="None"?`<br><a href="${esc(b.photo)}" target="_blank">🖼️ View Room Photo</a>`:""}</div>`).join("");
-    document.getElementById("cmpList").innerHTML=!lc.length?"No tickets.":lc.map(c=>`<div class="arec"><b>${esc(c.id)}</b> &mdash; ${esc(c.name)} (${esc(c.ord)}) <select onchange="updCmpStatus('${esc(c.fbKey)}','${esc(c.id)}',this.value)"><option ${c.status.includes("Open")?"selected":""}>Open — Assigned</option><option ${c.status==="Resolved"?"selected":""}>Resolved</option></select><br>${esc(c.det)}</div>`).join("");
-  }
-
-  function swTab(id,b){document.querySelectorAll(".tpnl").forEach(p=>p.style.display="none");document.querySelectorAll(".tbtn").forEach(x=>x.classList.remove("active"));document.getElementById(id).style.display="block";if(b)b.classList.add("active");if(id==="tabCutlist"){if(!cutPieces.length)genSpacePieces();else runOpt();}}
-  function openM(id){document.getElementById(id).classList.add("open");}
-  function closeM(id){document.getElementById(id).classList.remove("open");if(id==="setM"){sessionStorage.removeItem("cm_admin_unlocked");const p=document.getElementById("pinIn");if(p)p.value="";}}
-  function goP(){document.getElementById("pSec").scrollIntoView({behavior:"smooth"});}
-  document.getElementById("founderThumbs").innerHTML=FOUNDER_PHOTOS.map((s,i)=>`<img src="${s}" onclick="document.getElementById('fMainImg').src='${s}'" alt="Founder ${i+1}"/>`).join("");
-  let secsLeft=8*3600+45*60+19;setInterval(()=>{secsLeft=secsLeft>0?secsLeft-1:8*3600;document.getElementById("tH").innerText=String(Math.floor(secsLeft/3600)).padStart(2,"0");document.getElementById("tM").innerText=String(Math.floor((secsLeft%3600)/60)).padStart(2,"0");document.getElementById("tS").innerText=String(secsLeft%60).padStart(2,"0");},1000);
-  rndAds();rndCats();rndProds(prods);rndProjects();calcEstimate();updC();updWishCount();populateStudioSelects();loadCatalogFromCloud();
-  (function(){const q=new URLSearchParams(window.location.search);if(q.get("admin")==="1")setTimeout(()=>{enterApp();requestAdmin();},400);else if(q.get("product")){setTimeout(()=>{enterApp();openDet(Number(q.get("product")));},400);}else if(q.get("track")){setTimeout(()=>{enterApp();switchPage("support");document.getElementById("cmpSearchIn").value=q.get("track");checkAnyTicket();},400);}})();
-</script>
-</body>
-</html>
+    let offs=[];grp.forEach((s,idx)=>{drawCutCv(`acv_${idx}`,s,sw,sh);s.offcuts.forEach(o=>offs.push(`${s.lbl}: ${o.w}"&
