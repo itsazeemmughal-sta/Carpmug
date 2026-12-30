@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -270,7 +269,6 @@
     @media(max-width:1024px){.pdp-main{grid-template-columns:1fr 1fr;}.pdp-side-box{grid-column:1/-1;}.main-nav{display:none;}.footer-inner{grid-template-columns:1fr 1fr;}}
     @media(max-width:768px){
       .top-strip{display:none;} .container{padding:10px;} .nav-inner{flex-wrap:wrap;gap:8px;padding:8px 12px;}
-      /* CRITICAL MOBILE SEARCH FIX: flex-basis 100% forces clean full-width row 2 */
       .nav-search{order:3;flex:1 0 100%;width:100%;max-width:100%;margin-top:2px;}
       .nav-btn.hide-sm{display:none;}
       .slide{flex-direction:column;padding:18px 14px;text-align:center;min-height:200px;} .slide h1{font-size:20px;}
@@ -733,7 +731,7 @@
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  function updCityDays(){document.getElementById("cityDaysTxt").innerText="🚚 "+document.getElementById("cityChkSel").value;}
+  function updCityDays(){document.getElementById("cityChkSel")&&(document.getElementById("cityDaysTxt").innerText="🚚 "+document.getElementById("cityChkSel").value);}
   function shareProduct(id){openWhatsAppCustom(`Check out this CARPMUG design:\n${location.origin+location.pathname}?product=${id}`);}
   function openVideoModal(url){const ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px;";ov.innerHTML=`<button onclick="this.parentElement.remove()" style="background:#ef4444;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:900;cursor:pointer;">✕ Close Video</button>`+(url.endsWith(".mp4")?`<video src="${url}" controls autoplay style="max-width:95%;max-height:80vh;border-radius:12px;"></video>`:`<iframe src="${url}" style="width:92vw;max-width:720px;height:60vh;border:none;border-radius:12px;" allowfullscreen></iframe>`);document.body.appendChild(ov);}
   function goHome(){switchPage("shop");}
@@ -925,7 +923,7 @@
 
   function swTab(id,b){document.querySelectorAll(".tpnl").forEach(p=>p.style.display="none");document.querySelectorAll(".tbtn").forEach(x=>x.classList.remove("active"));document.getElementById(id).style.display="block";if(b)b.classList.add("active");if(id==="tabCutlist"){if(!cutPieces.length)genSpacePieces();else runOpt();}}
   function openM(id){document.getElementById(id).classList.add("open");}
-  function closeM(id){document.getElementById(id).classList.remove("open");}
+  function closeM(id){document.getElementById(id).classList.remove("open");if(id==="setM"){sessionStorage.removeItem("cm_admin_unlocked");const p=document.getElementById("pinIn");if(p)p.value="";}}
   function goP(){document.getElementById("pSec").scrollIntoView({behavior:"smooth"});}
   document.getElementById("founderThumbs").innerHTML=FOUNDER_PHOTOS.map((s,i)=>`<img src="${s}" onclick="document.getElementById('fMainImg').src='${s}'" alt="Founder ${i+1}"/>`).join("");
   let secsLeft=8*3600+45*60+19;setInterval(()=>{secsLeft=secsLeft>0?secsLeft-1:8*3600;document.getElementById("tH").innerText=String(Math.floor(secsLeft/3600)).padStart(2,"0");document.getElementById("tM").innerText=String(Math.floor((secsLeft%3600)/60)).padStart(2,"0");document.getElementById("tS").innerText=String(secsLeft%60).padStart(2,"0");},1000);
@@ -934,7 +932,3 @@
 </script>
 </body>
 </html>
-```
-
-**Note:** GitHub mein check kar lein ke aapki teen files ka naam bilkul ye ho: `index.html`, `manifest.json`, aur `sw.js` (spelling check kar lein, `Imanifest.json` na ho!). Commit karne ke **1 minute baad** apne Android phone mein `https://itsazeemmughal-sta.github.io/Carpmug/` ko **Hard Refresh** karein—Search bar poora dikhega aur **`Install App`** bhi kaam karega! 🎉📱✨
-Dec 29, 3:47 PM
