@@ -1,5 +1,5 @@
 
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +12,7 @@
   <meta name="author" content="Muhammed Azeem Mughal" />
   <title>CARPMUG — Custom Wood Furniture &amp; Carpentry App</title>
   <meta name="google-site-verification" content="8xR0Ge0Lkqd--XOFpiIqOVz4IxEiRq2zozO1-kSOAwo" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CARPMUG%22%2C%22short_name%22%3A%22CARPMUG%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a100a%22%2C%22theme_color%22%3A%22%231a100a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fi.ibb.co%2FtPKWNmVr%2Flogo.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co/tPKWNmVr/logo.png" />
   <link rel="apple-touch-icon" href="https://i.ibb.co/tPKWNmVr/logo.png" />
   <meta name="description" content="CARPMUG — Custom Wood Furniture & Carpentry in Sheesham, Teak, Walnut, UV, MDF & Lasani across Pakistan. Founded solo at age 16 by Muhammed Azeem Mughal in Karachi." />
@@ -28,8 +28,9 @@
     :root{--wood-dark:#1a100a;--wood-rich:#3b2314;--primary:#c87d32;--accent:#f59e0b;--bg:#f7f4f0;--card:#ffffff;--text:#1f1610;--muted:#6b5b4e;--border:#e6ddd3;--green:#16a34a;--soft:#fbf4ec;}
     body.dark{--bg:#100a06;--card:#1c120b;--text:#f5ebe0;--muted:#b8a696;--border:#3b2719;--soft:#281910;}
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
-    body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .3s,color .3s;}
-    button,input,select,textarea{font-family:inherit;}
+    html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);transition:background .3s,color .3s;}
+    button,input,select,textarea{font-family:inherit;touch-action:manipulation;}
+
     #splashScreen{position:fixed;inset:0;z-index:9999;height:100vh;height:100dvh;background:radial-gradient(circle at top,#3b2314 0%,#220e02 55%,#0d0704 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:transform .75s cubic-bezier(.77,0,.175,1),opacity .6s ease;}
     #splashScreen.hide{transform:translateY(-100%) scale(.96);opacity:0;pointer-events:none;}
     .splash-logo-wrap{display:inline-flex;align-items:center;gap:4px;background:#220e02;border:1.5px solid rgba(246,196,120,.32);padding:14px 26px 14px 16px;border-radius:26px;margin-bottom:16px;box-shadow:0 20px 50px rgba(0,0,0,.55);animation:pptZoom .8s ease;}
@@ -38,31 +39,37 @@
     .splash-meaning{margin-top:6px;font-size:12px;font-weight:800;color:#f6c478;letter-spacing:2.5px;text-transform:uppercase;}
     .splash-sub{margin-top:10px;font-size:13.5px;color:#d6c7b8;max-width:420px;line-height:1.5;}
     .splash-bar{width:200px;height:4px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:20px auto 16px;}
-    .splash-fill{width:0;height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);animation:loadBar 2s ease forwards;}
+    .splash-fill{width:0;height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);animation:loadBar 1.9s ease forwards;}
     @keyframes loadBar{to{width:100%;}} @keyframes pptZoom{from{opacity:0;transform:scale(.82) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}} @keyframes pptSlide{from{opacity:0;transform:translateX(36px) scale(.98);}to{opacity:1;transform:translateX(0) scale(1);}} @keyframes pptUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
     .btn-enter{background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 28px;border-radius:30px;font-size:14px;font-weight:800;cursor:pointer;}
-    .install-bar{background:linear-gradient(90deg,#2b1a0e,#4a2c16);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;}
+
+    .install-bar{background:linear-gradient(90deg,#2b1a0e,#4a2c16);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;}
     .install-btn{background:#f59e0b;color:#1a100a;border:none;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap;}
     .top-strip{background:var(--wood-dark);color:#e2d5c8;font-size:12px;padding:7px 20px;}
     .top-strip-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
     .top-links{display:flex;gap:14px;align-items:center;} .top-links span{cursor:pointer;} .top-links span:hover{color:#f6c478;}
+
     .navbar{position:sticky;top:0;z-index:200;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.07);}
-    .nav-inner{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;}
-    .brand{display:flex;flex-direction:column;cursor:pointer;flex-shrink:0;user-select:none;touch-action:manipulation;}
-    .brand-wordmark{display:inline-flex;align-items:center;gap:3px;background:#220e02;padding:4px 12px 4px 5px;border-radius:12px;}
+    .nav-inner{max-width:1280px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;}
+    .brand{display:flex;flex-direction:column;cursor:pointer;flex-shrink:0;user-select:none;}
+    .brand-wordmark{display:inline-flex;align-items:center;gap:3px;background:#220e02;padding:4px 11px 4px 5px;border-radius:12px;}
     .nav-c-img{width:28px;height:28px;object-fit:cover;border-radius:8px;}
-    .brand-rest{font-size:19px;font-weight:900;color:#fff;line-height:1;letter-spacing:.8px;}
+    .brand-rest{font-size:18px;font-weight:900;color:#fff;line-height:1;letter-spacing:.8px;}
     .brand-sub{font-size:8.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:1.4px;margin-top:2px;padding-left:3px;}
+
     .main-nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;}
     .mnav-btn{border:none;background:transparent;padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;}
     .mnav-btn.active{background:var(--wood-dark);color:#f6c478;}
-    .nav-search{flex:1;max-width:340px;display:flex;background:var(--soft);border-radius:11px;border:1.5px solid var(--border);overflow:hidden;}
-    .nav-search input{flex:1;border:none;background:transparent;padding:8px 10px;font-size:13px;outline:none;color:var(--text);min-width:0;}
-    .nav-search button{background:var(--primary);color:#fff;border:none;padding:0 12px;font-weight:700;font-size:13px;cursor:pointer;}
-    .mic-btn{background:transparent!important;color:var(--text)!important;padding:0 8px!important;font-size:15px!important;}
+
+    .nav-search{flex:1 1 260px;max-width:340px;display:flex;background:var(--soft);border-radius:11px;border:1.5px solid var(--border);overflow:hidden;}
+    .nav-search input{flex:1 1 auto;border:none;background:transparent;padding:9px 12px;font-size:14px;outline:none;color:var(--text);min-width:60px;}
+    .nav-search button{background:var(--primary);color:#fff;border:none;padding:0 13px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;}
+    .mic-btn{background:transparent!important;color:var(--text)!important;padding:0 8px!important;font-size:16px!important;}
+
     .nav-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
     .nav-btn{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;}
     .badge{background:var(--primary);color:#fff;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:20px;}
+
     .container{max-width:1280px;margin:0 auto;padding:16px;min-height:70vh;}
     .page-sec{display:none;} .page-sec.active{display:block;animation:pptSlide .42s cubic-bezier(.22,1,.36,1);}
     .hero-wrap{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:0 12px 28px rgba(0,0,0,.14);background:var(--wood-dark);}
@@ -77,25 +84,29 @@
     .slide-img{width:310px;height:200px;object-fit:cover;border-radius:14px;border:2px solid rgba(246,196,120,.35);}
     .slider-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;z-index:5;}
     .slider-arrow.prev{left:10px;} .slider-arrow.next{right:10px;}
+
     .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
     .trust-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px;}
     .trust-ico{font-size:20px;background:var(--soft);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .trust-item h4{font-size:12.5px;font-weight:800;} .trust-item p{font-size:11px;color:var(--muted);margin-top:2px;}
+
     .quick-bar{background:var(--card);border:1.5px solid var(--primary);border-radius:16px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
     .qb-form{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;}
-    .qb-form input{padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px;outline:none;min-width:140px;}
-    .qb-form button{background:var(--green);color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;}
+    .qb-form input{padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;outline:none;min-width:140px;flex:1;}
+    .qb-form button{background:var(--green);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;}
     .tools-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;}
     .tool-chip{background:var(--card);border:1.5px solid var(--border);color:var(--text);padding:8px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
+
     .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
     .flash-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;} .flash-title h2{font-size:20px;font-weight:900;}
     .timer-box{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--primary);}
     .t-pill{background:var(--wood-dark);color:#f6c478;padding:3px 7px;border-radius:6px;font-size:11px;}
     .filter-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-    .sort-select{padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:12.5px;font-weight:700;color:var(--text);outline:none;}
+    .sort-select{padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:700;color:var(--text);outline:none;}
     .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;}
     .pill{background:var(--card);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
     .pill.active,.pill:hover{background:var(--wood-dark);color:#f6c478;border-color:var(--wood-dark);}
+
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:15px;}
     .card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column;position:relative;animation:pptUp .35s ease;}
     .card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.12);}
@@ -168,15 +179,15 @@
     .rev-bar-row{display:flex;align-items:center;gap:10px;font-size:12px;margin:4px 0;} .rev-bar-bg{flex:1;height:8px;background:#e6ddd3;border-radius:10px;overflow:hidden;} .rev-bar-fill{height:100%;background:var(--accent);}
     .rev-item{border-bottom:1px solid var(--border);padding:12px 0;}
     .rev-form{display:flex;gap:8px;flex-wrap:wrap;background:var(--soft);padding:14px;border-radius:12px;margin-top:14px;}
-    .rev-form input,.rev-form select{padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:13px;outline:none;}
+    .rev-form input,.rev-form select{padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:14px;outline:none;}
 
     .panel-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin-bottom:18px;}
     .split-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
-    .ar-stage{position:relative;width:100%;height:330px;background:#1a100a;border-radius:16px;overflow:hidden;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;}
+    .ar-stage{position:relative;width:100%;height:320px;background:#1a100a;border-radius:16px;overflow:hidden;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;}
     .ar-stage video,.ar-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
     .ar-furn{position:absolute;width:160px;cursor:move;touch-action:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));border:2px dashed #f59e0b;border-radius:10px;}
-    .designer-stage{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270px;}
-    .calc-result{background:linear-gradient(135deg,#2b1a0e,#4a2c16);color:#fff;padding:15px;border-radius:12px;margin:12px 0;} .calc-result b{font-size:22px;color:#fde68a;display:block;margin:4px 0;}
+    .designer-stage{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;}
+    .calc-result{background:linear-gradient(135deg,#2b1a0e,#4a2c16);color:#fff;padding:15px;border-radius:12px;margin:12px 0;} .calc-result b{font-size:21px;color:#fde68a;display:block;margin:4px 0;}
 
     .hero-banner-mini{background:linear-gradient(125deg,#1a100a 0%,#4b2d18 65%,#c87d32 100%);color:#fff;border-radius:18px;padding:24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
     .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:20px;}
@@ -201,13 +212,10 @@
     .founder-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
     .f-pill{background:var(--soft);color:var(--primary);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;}
 
-    /* PRO CUTLIST INSIDE ADMIN */
     .cut-wrap{perspective:1100px;background:#120b07;border-radius:14px;padding:16px;margin:10px 0;text-align:center;overflow:auto;border:1px solid #4d311d;}
-    .cut-box{display:inline-block;transition:transform .5s ease;}
-    .cut-box.iso3d{transform:rotateX(44deg) rotateZ(-18deg) scale(.9);box-shadow:-10px 15px 0 #592e14,-14px 20px 24px rgba(0,0,0,.8);}
-    .cut-cv{background:#d49759;border:2px solid #5c2b0d;cursor:grab;max-width:100%;}
-    .cut-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
-    .cut-tbl th,.cut-tbl td{padding:6px;border-bottom:1px solid var(--border);text-align:left;}
+    .cut-box{display:inline-block;transition:transform .5s ease;} .cut-box.iso3d{transform:rotateX(44deg) rotateZ(-18deg) scale(.9);box-shadow:-10px 15px 0 #592e14,-14px 20px 24px rgba(0,0,0,.8);}
+    .cut-cv{background:#d49759;border:2px solid #5c2b0d;cursor:grab;max-width:100%;touch-action:none;}
+    .cut-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;} .cut-tbl th,.cut-tbl td{padding:6px;border-bottom:1px solid var(--border);text-align:left;}
     .offcut-pill{display:inline-block;background:#142818;border:1px solid #166534;color:#86efac;padding:3px 8px;border-radius:8px;font-size:11px;margin:3px;}
 
     .site-footer{background:var(--wood-dark);color:#d6c7b8;margin-top:34px;padding:38px 20px 95px;border-top:4px solid var(--primary);}
@@ -231,11 +239,11 @@
 
     .modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px);}
     .modal.open{display:flex;animation:pptZoom .25s ease;}
-    .modal-card{background:var(--card);color:var(--text);width:100%;max-width:920px;border-radius:20px;padding:22px;position:relative;max-height:92vh;max-height:92dvh;overflow-y:auto;border:1px solid var(--border);}
+    .modal-card{background:var(--card);color:var(--text);width:100%;max-width:920px;border-radius:20px;padding:22px;position:relative;max-height:92vh;max-height:92dvh;overflow-y:auto;border:1px solid var(--border);-webkit-overflow-scrolling:touch;}
     .modal-card.narrow{max-width:450px;}
     .close-btn{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:none;background:var(--soft);color:var(--text);font-weight:900;font-size:15px;cursor:pointer;}
     .field{margin-bottom:10px;} .field label{display:block;font-size:11.5px;font-weight:800;margin-bottom:4px;}
-    .field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;outline:none;}
+    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;} .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
     .btn-primary{width:100%;background:var(--wood-dark);color:#f6c478;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;}
     .btn-primary:disabled{opacity:.6;cursor:wait;}
@@ -262,7 +270,9 @@
     @media(max-width:1024px){.pdp-main{grid-template-columns:1fr 1fr;}.pdp-side-box{grid-column:1/-1;}.main-nav{display:none;}.footer-inner{grid-template-columns:1fr 1fr;}}
     @media(max-width:768px){
       .top-strip{display:none;} .container{padding:10px;} .nav-inner{flex-wrap:wrap;gap:8px;padding:8px 12px;}
-      .nav-search{order:3;max-width:100%;width:100%;} .nav-btn.hide-sm{display:none;}
+      /* CRITICAL MOBILE SEARCH FIX: flex-basis 100% forces clean full-width row 2 */
+      .nav-search{order:3;flex:1 0 100%;width:100%;max-width:100%;margin-top:2px;}
+      .nav-btn.hide-sm{display:none;}
       .slide{flex-direction:column;padding:18px 14px;text-align:center;min-height:200px;} .slide h1{font-size:20px;}
       .slide-btns{justify-content:center;} .slide-img{width:100%;height:145px;}
       .trust-strip{grid-template-columns:1fr 1fr;gap:8px;} .trust-item{padding:9px;}
@@ -279,10 +289,7 @@
 <body>
 
   <div id="splashScreen">
-    <div class="splash-logo-wrap">
-      <img class="splash-c-img" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="C" />
-      <span class="splash-word-rest">ARPMUG</span>
-    </div>
+    <div class="splash-logo-wrap"><img class="splash-c-img" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="C"/><span class="splash-word-rest">ARPMUG</span></div>
     <div class="splash-meaning">CUSTOM WOODWORK &bull; ALL MATERIALS</div>
     <p class="splash-sub">Custom Furniture &amp; Carpentry in Sheesham, Burma Teak, Walnut, UV, MDF &amp; Lasani Across Pakistan.</p>
     <div class="splash-bar"><div class="splash-fill"></div></div>
@@ -290,8 +297,8 @@
   </div>
 
   <div id="installBar" class="install-bar">
-    <span>📲 <b>CARPMUG App:</b> Install as a Mobile App via Chrome Menu (&vellip;) &rarr; Add to Home Screen</span>
-    <button type="button" class="install-btn" onclick="triggerInstall()">Install App</button>
+    <span>📲 <b>CARPMUG App:</b> Install directly on your mobile or desktop</span>
+    <button type="button" class="install-btn" id="btnInstallApp" onclick="triggerInstall()">Install App</button>
   </div>
 
   <div class="top-strip">
@@ -310,10 +317,7 @@
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="handleLogoTap()">
-        <div class="brand-wordmark">
-          <img class="nav-c-img" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="C" />
-          <span class="brand-rest">ARPMUG</span>
-        </div>
+        <div class="brand-wordmark"><img class="nav-c-img" src="https://i.ibb.co/tPKWNmVr/logo.png" alt="C"/><span class="brand-rest">ARPMUG</span></div>
         <div class="brand-sub hide-sm">Custom Woodworks</div>
       </div>
 
@@ -325,7 +329,7 @@
       </nav>
 
       <div class="nav-search">
-        <input id="sIn" type="search" autocomplete="off" placeholder="Search beds, sofas, doors, Lasani, Sheesham..." oninput="flt()" />
+        <input id="sIn" type="search" autocomplete="off" placeholder="Search beds, sofas, doors, Sheesham, Lasani..." oninput="flt()"/>
         <button type="button" class="mic-btn" onclick="startMic('sIn', flt)" title="Voice Search">🎙️</button>
         <button type="button" onclick="switchPage('shop'); flt()">Search</button>
       </div>
@@ -341,15 +345,8 @@
   </header>
 
   <main class="container">
-
-    <!-- 1. SHOP -->
     <section id="viewShop" class="page-sec active">
-      <div class="hero-wrap">
-        <button type="button" class="slider-arrow prev" onclick="chgS(-1)">&#10094;</button>
-        <div id="adSlides"></div>
-        <button type="button" class="slider-arrow next" onclick="chgS(1)">&#10095;</button>
-      </div>
-
+      <div class="hero-wrap"><button type="button" class="slider-arrow prev" onclick="chgS(-1)">&#10094;</button><div id="adSlides"></div><button type="button" class="slider-arrow next" onclick="chgS(1)">&#10095;</button></div>
       <div class="trust-strip">
         <div class="trust-item"><div class="trust-ico">🌳</div><div><h4 id="tr1">Any Wood You Choose</h4><p>Sheesham, Teak, UV, MDF &amp; Lasani</p></div></div>
         <div class="trust-item"><div class="trust-ico">🤝</div><div><h4 id="tr2">Physical Site Visit</h4><p>On-site measurement &amp; advance</p></div></div>
@@ -358,12 +355,8 @@
       </div>
 
       <div class="quick-bar">
-        <div><b style="font-size:14px;" id="cbTitle">📞 10-Second Instant Callback</b><p style="font-size:12px;color:var(--muted);">Leave your name and number — our team will call you shortly.</p></div>
-        <form class="qb-form" onsubmit="submitCallback(event)">
-          <input id="qbN" type="text" autocomplete="name" required placeholder="Full Name" />
-          <input id="qbP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="Phone Number" />
-          <button type="submit" id="btnQb">Request Callback</button>
-        </form>
+        <div><b style="font-size:14px;" id="cbTitle">📞 10-Second Instant Callback</b><p style="font-size:12px;color:var(--muted);">Leave your name and phone number — our team will call you shortly.</p></div>
+        <form class="qb-form" onsubmit="submitCallback(event)"><input id="qbN" type="text" autocomplete="name" required placeholder="Full Name"/><input id="qbP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="Phone Number"/><button type="submit" id="btnQb">Request Callback</button></form>
       </div>
 
       <div class="tools-strip">
@@ -388,7 +381,6 @@
       <div class="grid" id="pGrid"></div>
     </section>
 
-    <!-- 2. PDP -->
     <div id="productDetailView">
       <div class="pdp-topbar"><button type="button" class="back-btn" onclick="goHome()">&larr; Back to Shop</button><div class="breadcrumb" id="pdpBreadcrumb">Home &rsaquo; Woodwork &rsaquo; <span>Product</span></div></div>
       <div id="pdpMainContent"></div>
@@ -396,19 +388,16 @@
       <div class="grid" id="relatedGrid"></div>
     </div>
 
-    <!-- 3. STUDIO -->
     <section id="viewStudio" class="page-sec">
       <div class="hero-banner-mini"><div><span class="slide-tag">CARPMUG SMART STUDIO</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">📷 AR Room Preview &amp; 2D Custom Designer</h1><p style="color:#e7ddd3;font-size:13px;">Preview furniture live in your room, design custom wardrobes/doors, or generate a full-home budget plan.</p></div></div>
-
       <div class="split-2">
         <div class="panel-box">
           <h3 style="margin-bottom:6px;">📷 Live Camera / Room Photo Preview</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Open your live rear camera or upload a room photo, then drag and resize the furniture to preview the fit.</p>
-          <div class="grid-2" style="margin-bottom:10px;"><select id="arItemSel" onchange="updArImg()" aria-label="Select AR item"></select><input id="arSizeRng" type="range" min="90" max="280" value="160" oninput="updArSize(this.value)" /></div>
-          <div class="ar-stage" id="arStage"><video id="arCam" autoplay playsinline muted style="display:none;"></video><img id="arRoomBg" class="ar-bg-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Room" /><img id="arFurnImg" class="ar-furn" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80" alt="Furniture" style="left:80px;top:80px;" /></div>
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;"><button type="button" class="btn-proj-bk" style="flex:1;" onclick="startArCam()">📷 Start Live Camera</button><label style="flex:1;background:var(--primary);color:#fff;padding:9px;border-radius:9px;font-size:12px;font-weight:800;text-align:center;cursor:pointer;">🖼️ Upload Room Photo<input type="file" accept="image/*" style="display:none;" onchange="loadRoomPhoto(this)" /></label><button type="button" class="btn-proj-wa" onclick="stopArCam()">Stop</button></div>
+          <div class="grid-2" style="margin-bottom:10px;"><select id="arItemSel" onchange="updArImg()" aria-label="Select AR item"></select><input id="arSizeRng" type="range" min="90" max="280" value="160" oninput="updArSize(this.value)"/></div>
+          <div class="ar-stage" id="arStage"><video id="arCam" autoplay playsinline muted style="display:none;"></video><img id="arRoomBg" class="ar-bg-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Room"/><img id="arFurnImg" class="ar-furn" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80" alt="Furniture" style="left:80px;top:80px;"/></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;"><button type="button" class="btn-proj-bk" style="flex:1;" onclick="startArCam()">📷 Start Live Camera</button><label style="flex:1;background:var(--primary);color:#fff;padding:9px;border-radius:9px;font-size:12px;font-weight:800;text-align:center;cursor:pointer;">🖼️ Upload Room Photo<input type="file" accept="image/*" style="display:none;" onchange="loadRoomPhoto(this)"/></label><button type="button" class="btn-proj-wa" onclick="stopArCam()">Stop</button></div>
         </div>
-
         <div class="panel-box">
           <h3 style="margin-bottom:6px;">🖌️ 2D Custom Wardrobe / Door Designer</h3>
           <div class="grid-2"><div class="field"><label>Item &amp; Doors</label><select id="dsDoors" onchange="drawDesigner()"><option value="2">2-Door Wardrobe</option><option value="3" selected>3-Door Wardrobe</option><option value="4">4-Door Wardrobe</option><option value="1">Solid Main Door</option></select></div><div class="field"><label>Wood / Sheet Shade</label><select id="dsCol" onchange="drawDesigner()"><option value="#5c2d12">Dark Walnut</option><option value="#c87d32">Honey Teak</option><option value="#8a5a36">Natural Sheesham</option><option value="#e8e2d8">Off-White Deco</option><option value="#2b2b2b">Matte Charcoal UV</option></select></div></div>
@@ -417,24 +406,12 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;"><b id="dsPriceTxt" style="font-size:18px;color:var(--primary);">Est: Rs. 62,000</b><button type="button" class="btn-proj-wa" style="padding:10px 16px;" onclick="sendDesignWa()">💬 Send on WhatsApp</button></div>
         </div>
       </div>
-
       <div class="split-2">
-        <div class="panel-box">
-          <h3 style="margin-bottom:6px;">🏠 Whole-Home Budget Planner</h3>
-          <div class="grid-2"><div class="field"><label>Total Budget (Rs.)</label><input id="hpBudget" type="number" value="250000" min="50000" step="10000" /></div><div class="field"><label>Property / Package</label><select id="hpType"><option value="Bridal Bedroom Set">Bridal Bedroom Set</option><option value="2-Bedroom Flat">2-Bedroom Flat</option><option value="3-Bedroom House">3-Bedroom House</option></select></div></div>
-          <button type="button" class="btn-primary" onclick="genBudgetPlans()">✨ Generate 3 Smart Plans</button>
-          <div id="hpPlansOut" style="margin-top:12px;"></div>
-        </div>
-        <div class="panel-box">
-          <h3 style="margin-bottom:6px;">🎨 Wall Polish Matcher &amp; 📏 Measurement Guide</h3>
-          <div class="field"><label>Select Wall / Tile Tone:</label><select id="wallColSel" onchange="matchPolish()"><option value="white">White / Off-White Walls</option><option value="cream">Cream / Beige Marble</option><option value="grey">Grey / Modern Tiles</option><option value="dark">Dark Accent Wall</option></select></div>
-          <div id="polishMatchOut" class="arec"></div>
-          <div style="margin-top:10px;background:var(--soft);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;"><b>📏 How to Measure Your Space:</b><br>1. <b>Width:</b> Measure left to right wall in feet/inches.<br>2. <b>Height:</b> Measure floor to ceiling or door lintel.<br>3. <b>Depth:</b> Standard Wardrobe 22"&ndash;24", Kitchen 24".</div>
-        </div>
+        <div class="panel-box"><h3 style="margin-bottom:6px;">🏠 Whole-Home Budget Planner</h3><div class="grid-2"><div class="field"><label>Total Budget (Rs.)</label><input id="hpBudget" type="number" value="250000" min="50000" step="10000"/></div><div class="field"><label>Property / Package</label><select id="hpType"><option value="Bridal Bedroom Set">Bridal Bedroom Set</option><option value="2-Bedroom Flat">2-Bedroom Flat</option><option value="3-Bedroom House">3-Bedroom House</option></select></div></div><button type="button" class="btn-primary" onclick="genBudgetPlans()">✨ Generate 3 Smart Plans</button><div id="hpPlansOut" style="margin-top:12px;"></div></div>
+        <div class="panel-box"><h3 style="margin-bottom:6px;">🎨 Wall Polish Matcher &amp; 📏 Measurement Guide</h3><div class="field"><label>Select Wall / Tile Tone:</label><select id="wallColSel" onchange="matchPolish()"><option value="white">White / Off-White Walls</option><option value="cream">Cream / Beige Marble</option><option value="grey">Grey / Modern Tiles</option><option value="dark">Dark Accent Wall</option></select></div><div id="polishMatchOut" class="arec"></div><div style="margin-top:10px;background:var(--soft);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;"><b>📏 How to Measure Your Space:</b><br>1. <b>Width:</b> Measure left to right wall in feet/inches.<br>2. <b>Height:</b> Measure floor to ceiling or door lintel.<br>3. <b>Depth:</b> Standard Wardrobe 22"&ndash;24", Kitchen 24".</div></div>
       </div>
     </section>
 
-    <!-- 4. PROJECTS & BOOKING -->
     <section id="viewBooking" class="page-sec">
       <div class="hero-banner-mini"><div><span class="slide-tag">CARPMUG PORTFOLIO &amp; BOOKING</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">🏗️ Mega Projects, Booking &amp; Repair</h1><p style="color:#e7ddd3;font-size:13px;">Our team conducts a physical site visit for exact measurements and advance collection — zero online payment risk.</p></div><button type="button" class="btn-hero" onclick="openWhatsAppCustom('Hello CARPMUG! I would like to book a site visit.')">💬 Chat on WhatsApp</button></div>
       <div class="section-head"><div class="flash-title"><h2>🏆 Completed Mega Projects</h2></div></div>
@@ -445,9 +422,9 @@
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">We will confirm the visit schedule via phone/WhatsApp. Attach a room or reference photo if available.</p>
           <form onsubmit="submitBooking(event)">
             <div class="field"><label>Service Type *</label><select id="bkSrv"><option>Full Home / Villa Woodwork</option><option>Modular Kitchen &amp; Cabinets</option><option>Bridal Bedroom Set (Bed + Wardrobe + Dressing)</option><option>Solid Doors &amp; Frames</option><option>Custom Sofa / Dining Table</option><option>Old Furniture Repair &amp; Polishing</option></select></div>
-            <div class="grid-2"><div class="field"><label>Full Name *</label><input id="bkN" type="text" autocomplete="name" required placeholder="Enter full name" /></div><div class="field"><label>Phone / WhatsApp *</label><input id="bkP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="0322-2516470" /></div></div>
-            <div class="grid-2"><div class="field"><label>City &amp; Area *</label><input id="bkC" type="text" autocomplete="address-level2" required placeholder="Karachi / DHA / Gulshan" /></div><div class="field"><label>Preferred Material</label><select id="bkWood"><option>Sheesham (Rosewood)</option><option>Burma Teak</option><option>Walnut</option><option>Kail / Partal</option><option>Lasani / MDF</option><option>High-Gloss UV Sheet</option><option>Recommend Best Option</option></select></div></div>
-            <div class="field"><label>Room / Reference Photo (Optional)</label><input id="bkPhoto" type="file" accept="image/*" /></div>
+            <div class="grid-2"><div class="field"><label>Full Name *</label><input id="bkN" type="text" autocomplete="name" required placeholder="Enter full name"/></div><div class="field"><label>Phone / WhatsApp *</label><input id="bkP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="0322-2516470"/></div></div>
+            <div class="grid-2"><div class="field"><label>City &amp; Area *</label><input id="bkC" type="text" autocomplete="address-level2" required placeholder="Karachi / DHA / Gulshan"/></div><div class="field"><label>Preferred Material</label><select id="bkWood"><option>Sheesham (Rosewood)</option><option>Burma Teak</option><option>Walnut</option><option>Kail / Partal</option><option>Lasani / MDF</option><option>High-Gloss UV Sheet</option><option>Recommend Best Option</option></select></div></div>
+            <div class="field"><label>Room / Reference Photo (Optional)</label><input id="bkPhoto" type="file" accept="image/*"/></div>
             <div class="field"><label>Project Details &amp; Size *</label><div style="display:flex;gap:6px;"><textarea id="bkD" rows="2" required placeholder="Enter dimensions, requirements, or use voice mic..."></textarea><button type="button" onclick="startMic('bkD')" style="padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--soft);cursor:pointer;">🎙️</button></div></div>
             <button type="submit" id="btnBkSub" class="btn-primary">📅 Confirm Site Visit Booking</button>
           </form>
@@ -455,7 +432,7 @@
         <div class="panel-box">
           <h2 style="margin-bottom:6px;">📐 Quick Rate Calculator &amp; Official Slip</h2>
           <div class="field"><label>Work Type &amp; Material</label><select id="calcType" onchange="calcEstimate()"><option value="1800">Wooden Wall Paneling / Media Wall — Rs. 1,800/sq.ft</option><option value="2200">Wardrobe (Lasani / UV Sheet) — Rs. 2,200/sq.ft</option><option value="2800">Modular Kitchen (Soft-Close) — Rs. 2,800/sq.ft</option><option value="3400">Solid Sheesham Carved Door — Rs. 3,400/sq.ft</option><option value="4500">Burma Teak Royal Door — Rs. 4,500/sq.ft</option></select></div>
-          <div class="grid-2"><div class="field"><label>Width (Feet)</label><input id="calcW" type="number" value="6" min="1" step="0.5" oninput="calcEstimate()" /></div><div class="field"><label>Height (Feet)</label><input id="calcH" type="number" value="7" min="1" step="0.5" oninput="calcEstimate()" /></div></div>
+          <div class="grid-2"><div class="field"><label>Width (Feet)</label><input id="calcW" type="number" value="6" min="1" step="0.5" oninput="calcEstimate()"/></div><div class="field"><label>Height (Feet)</label><input id="calcH" type="number" value="7" min="1" step="0.5" oninput="calcEstimate()"/></div></div>
           <div class="calc-result"><span style="font-size:12px;">Area: <span id="calcArea">42</span> Sq. Ft.</span><b id="calcCost">Rs. 92,400</b><span style="font-size:11px;color:#d6c7b8;">*Estimated cost (final quote confirmed upon site measurement)</span></div>
           <div class="grid-2"><button type="button" class="btn-proj-wa" style="padding:12px;" onclick="sendCalcWhatsApp()">💬 Send on WhatsApp</button><button type="button" class="btn-proj-bk" style="padding:12px;" onclick="openEstimateSlip()">📄 Official Estimate Slip</button></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
@@ -465,23 +442,22 @@
       </div>
     </section>
 
-    <!-- 5. TRACK, WARRANTY, DREAM BOARD, VISITING CARD, COMPLAINTS -->
     <section id="viewSupport" class="page-sec">
       <div class="hero-banner-mini" style="background:linear-gradient(125deg,#2b130a 0%,#6b2113 100%);"><div><span class="slide-tag">TRACKER &bull; WARRANTY &bull; SUPPORT</span><h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">📦 Order Tracker, QR Warranty &amp; Support</h1><p style="color:#f5ded7;font-size:13px;">Track workshop photos, download your QR Warranty Card, or register a support ticket.</p></div><button type="button" class="btn-hero" style="background:#25d366;" onclick="openWhatsAppCustom('Hello CARPMUG Support!')">💬 WhatsApp Support</button></div>
       <div class="split-2">
         <div class="panel-box">
           <h2 style="margin-bottom:6px;">📦 4-Step Live Order &amp; Ticket Tracker</h2>
-          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="cmpSearchIn" type="text" autocomplete="off" placeholder="Enter Order ID (CM-XXXXX) or Ticket ID" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);" /><button type="button" onclick="checkAnyTicket()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Check</button></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="cmpSearchIn" type="text" autocomplete="off" placeholder="Enter Order ID (CM-XXXXX) or Ticket ID" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);"/><button type="button" onclick="checkAnyTicket()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Check</button></div>
           <div id="cmpSearchRes"></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
           <h3 style="margin-bottom:8px;">💳 CARPMUG Digital Visiting Card</h3>
-          <div class="warranty-card" style="margin-top:0;"><div><b style="font-size:15px;color:#f6c478;">CARPMUG &mdash; Custom Woodworks</b><br><span>📍 Karachi, Pakistan | 📞 +92 322 2516470</span><br><span>✉️ carpmugwoodworkcontecter@gmail.com</span><br><button type="button" onclick="downloadVCard()" style="margin-top:8px;background:#f59e0b;color:#1a100a;border:none;padding:6px 12px;border-radius:8px;font-weight:900;cursor:pointer;font-size:11.5px;">📲 Save Contact</button></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=95x95&data=https://itsazeemmughal-sta.github.io/Carpmug/" alt="CARPMUG QR" style="width:82px;height:82px;border-radius:8px;background:#fff;padding:4px;" /></div>
+          <div class="warranty-card" style="margin-top:0;"><div><b style="font-size:15px;color:#f6c478;">CARPMUG &mdash; Custom Woodworks</b><br><span>📍 Karachi, Pakistan | 📞 +92 322 2516470</span><br><span>✉️ carpmugwoodworkcontecter@gmail.com</span><br><button type="button" onclick="downloadVCard()" style="margin-top:8px;background:#f59e0b;color:#1a100a;border:none;padding:6px 12px;border-radius:8px;font-weight:900;cursor:pointer;font-size:11.5px;">📲 Save Contact</button></div><img src="https://api.qrserver.com/v1/create-qr-code/?size=95x95&data=https://itsazeemmughal-sta.github.io/Carpmug/" alt="CARPMUG QR" style="width:82px;height:82px;border-radius:8px;background:#fff;padding:4px;"/></div>
         </div>
         <div class="panel-box">
           <h2 style="margin-bottom:6px;">📝 Register a Support Ticket</h2>
           <form onsubmit="submitComplaint(event)">
-            <div class="grid-2"><div class="field"><label>Full Name *</label><input id="cmN" type="text" autocomplete="name" required placeholder="Enter full name" /></div><div class="field"><label>Phone Number *</label><input id="cmP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="03XX-XXXXXXX" /></div></div>
-            <div class="grid-2"><div class="field"><label>Order ID *</label><input id="cmO" type="text" autocomplete="off" required placeholder="CM-45812" /></div><div class="field"><label>Issue Type</label><select id="cmType"><option>Polish / Touch-Up</option><option>Fitting / Site Visit</option><option>Delivery Delay</option><option>Other Issue</option></select></div></div>
+            <div class="grid-2"><div class="field"><label>Full Name *</label><input id="cmN" type="text" autocomplete="name" required placeholder="Enter full name"/></div><div class="field"><label>Phone Number *</label><input id="cmP" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="03XX-XXXXXXX"/></div></div>
+            <div class="grid-2"><div class="field"><label>Order ID *</label><input id="cmO" type="text" autocomplete="off" required placeholder="CM-45812"/></div><div class="field"><label>Issue Type</label><select id="cmType"><option>Polish / Touch-Up</option><option>Fitting / Site Visit</option><option>Delivery Delay</option><option>Other Issue</option></select></div></div>
             <div class="field"><label>Issue Details *</label><textarea id="cmD" rows="3" required placeholder="Describe the issue clearly..."></textarea></div>
             <button type="submit" id="btnCmpSub" class="btn-primary">Submit Support Ticket</button>
           </form>
@@ -521,7 +497,10 @@
     <button type="button" class="btab" onclick="togCart(true)"><span>🛒</span>Cart</button>
   </div>
 
-  <div class="modal" id="aboutM"><div class="modal-card"><button type="button" class="close-btn" onclick="closeM('aboutM')">✕</button><div class="founder-grid"><div><img id="fMainImg" class="founder-photo" src="https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png" onerror="this.src=FALLBACK_IMG" alt="Muhammed Azeem Mughal - Founder of CARPMUG" /><div class="founder-gallery" id="founderThumbs"></div></div><div><span class="badge-mall">FOUNDER &amp; OWNER &bull; CARPMUG</span><h2 style="font-size:26px;font-weight:900;margin:8px 0 4px;">Muhammed Azeem Mughal</h2><p style="font-size:13.5px;color:var(--primary);font-weight:800;">16-Year-Old Solo Founder &bull; Karachi, Pakistan</p><div class="founder-badges"><span class="f-pill">🏆 Built Alone at Age 16</span><span class="f-pill">🚫 Zero Team</span><span class="f-pill">📍 Karachi</span></div><p style="font-size:13.5px;line-height:1.7;margin-bottom:14px;">At just <b>16 years old</b>, <b>Muhammed Azeem Mughal</b> from Karachi, Pakistan, built the entire <b>CARPMUG</b> wood furniture and custom carpentry platform completely alone without a team — offering custom woodwork in any material &amp; budget across Pakistan.</p><button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('Hello Muhammed Azeem Mughal (CARPMUG)!')">💬 Chat Directly with Muhammed Azeem Mughal</button></div></div></div></div>
+  <!-- MODALS -->
+  <div class="modal" id="installHelpM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('installHelpM')">✕</button><h2 style="margin-bottom:8px;">📲 Install CARPMUG App</h2><p style="font-size:13px;line-height:1.6;color:var(--muted);"><b>On Android (Chrome):</b><br>1. Tap the <b>3 Dots (⋮)</b> at the top-right corner of Chrome.<br>2. Tap <b>Install app</b> or <b>Add to Home screen</b>.<br>3. Tap <b>Install</b> — the CARPMUG icon will appear on your home screen!<br><br><b>On iPhone (Safari):</b><br>Tap the <b>Share icon (⬆️)</b> &rarr; <b>Add to Home Screen</b>.</p></div></div>
+
+  <div class="modal" id="aboutM"><div class="modal-card"><button type="button" class="close-btn" onclick="closeM('aboutM')">✕</button><div class="founder-grid"><div><img id="fMainImg" class="founder-photo" src="https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png" onerror="this.src=FALLBACK_IMG" alt="Muhammed Azeem Mughal - Founder of CARPMUG"/><div class="founder-gallery" id="founderThumbs"></div></div><div><span class="badge-mall">FOUNDER &amp; OWNER &bull; CARPMUG</span><h2 style="font-size:26px;font-weight:900;margin:8px 0 4px;">Muhammed Azeem Mughal</h2><p style="font-size:13.5px;color:var(--primary);font-weight:800;">16-Year-Old Solo Founder &bull; Karachi, Pakistan</p><div class="founder-badges"><span class="f-pill">🏆 Built Alone at Age 16</span><span class="f-pill">🚫 Zero Team</span><span class="f-pill">📍 Karachi</span></div><p style="font-size:13.5px;line-height:1.7;margin-bottom:14px;">At just <b>16 years old</b>, <b>Muhammed Azeem Mughal</b> from Karachi, Pakistan, built the entire <b>CARPMUG</b> wood furniture and custom carpentry platform completely alone without a team — offering custom woodwork in any material &amp; budget across Pakistan.</p><button type="button" class="btn-wa-direct" onclick="openWhatsAppCustom('Hello Muhammed Azeem Mughal (CARPMUG)!')">💬 Chat Directly with Muhammed Azeem Mughal</button></div></div></div></div>
 
   <div class="modal" id="quizM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('quizM')">✕</button><h2 style="margin-bottom:10px;">🎯 10-Second Furniture Finder</h2><div class="field"><label>Room / Category</label><select id="qzCat"><option value="all">Any Category</option><option value="Beds & Bedroom">Bedroom / Bed</option><option value="Sofas & Living">Living Room / Sofa</option><option value="Dining & Tables">Dining Table</option><option value="Wooden Doors">Doors</option><option value="Wardrobes & Cabinets">Wardrobe / Almirah</option></select></div><div class="field"><label>Maximum Budget</label><select id="qzBud"><option value="1000000">Any Budget</option><option value="50000">Under Rs. 50,000</option><option value="85000">Under Rs. 85,000</option></select></div><button type="button" class="btn-primary" onclick="runQuiz()">✨ Show Best Matches</button><div id="qzRes" style="margin-top:12px;"></div></div></div>
   <div class="modal" id="woodGuideM"><div class="modal-card"><button type="button" class="close-btn" onclick="closeM('woodGuideM')">✕</button><h2 style="margin-bottom:10px;">🪵 Wood &amp; Sheet Comparison Guide</h2><table class="specs-table"><tr><td><b>Sheesham (Rosewood)</b></td><td>Solid Wood · Strongest · 15-25+ Years · Royal Polish (Premium Budget)</td></tr><tr><td><b>Burma Teak</b></td><td>Best for Main Doors &amp; Weather · Zero Warping (Luxury Budget)</td></tr><tr><td><b>Walnut / Kail / Partal</b></td><td>Light Solid Wood · Great for Frames &amp; Panels (Mid Budget)</td></tr><tr><td><b>UV High-Gloss / Acrylic</b></td><td>Best for Modern Kitchens &amp; Wardrobes · Glass Shine (Mid Budget)</td></tr><tr><td><b>Lasani / MDF / Chipboard</b></td><td>Best for Budget Wardrobes, Beds &amp; Office Desks (Economical Budget)</td></tr></table></div></div>
@@ -530,16 +509,15 @@
   <div class="modal" id="slipM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('slipM')">✕</button><div id="slipBody"></div><button type="button" class="btn-primary" style="margin-top:12px;" onclick="window.print()">🖨️ Print / Save PDF</button></div></div>
 
   <div class="drawer-ov" id="cOv" onclick="togCart(false)"></div>
-  <aside class="cart-drawer" id="cDrw"><div class="cd-head"><h3>🛒 Shopping Cart</h3><button type="button" onclick="togCart(false)" style="border:none;background:var(--soft);color:var(--text);width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button></div><div class="cd-body" id="cItems"></div><div class="cd-foot"><div style="display:flex;gap:8px;margin-bottom:10px;"><input id="promoIn" type="text" autocomplete="off" placeholder="Promo Code: MUGHAL10" style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:12.5px;" /><button type="button" onclick="applyPromo()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 12px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;">Apply</button></div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px;"><span>Discount:</span><span id="cDisc">Rs. 0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:10px;"><span>Total:</span><span id="cTot">Rs. 0</span></div><button type="button" class="btn-primary" onclick="openChk()">Proceed to Checkout</button></div></aside>
+  <aside class="cart-drawer" id="cDrw"><div class="cd-head"><h3>🛒 Shopping Cart</h3><button type="button" onclick="togCart(false)" style="border:none;background:var(--soft);color:var(--text);width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button></div><div class="cd-body" id="cItems"></div><div class="cd-foot"><div style="display:flex;gap:8px;margin-bottom:10px;"><input id="promoIn" type="text" autocomplete="off" placeholder="Promo Code: MUGHAL10" style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;"/><button type="button" onclick="applyPromo()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 12px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;">Apply</button></div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px;"><span>Discount:</span><span id="cDisc">Rs. 0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:10px;"><span>Total:</span><span id="cTot">Rs. 0</span></div><button type="button" class="btn-primary" onclick="openChk()">Proceed to Checkout</button></div></aside>
 
-  <div class="modal" id="chkM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('chkM')">✕</button><h2 style="margin-bottom:4px;">Secure Order Checkout</h2><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Order without online advance — our team visits physically to confirm and collect advance.</p><form onsubmit="submitOrder(event)"><div class="field"><label>Full Name *</label><input id="orN" name="customer_name" type="text" autocomplete="name" required placeholder="Enter full name" /></div><div class="grid-2"><div class="field"><label>Phone / WhatsApp *</label><input id="orP" name="phone_number" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="0322-2516470" /></div><div class="field"><label>City *</label><input id="orC" name="city" type="text" autocomplete="address-level2" required placeholder="Karachi / Lahore" /></div></div><div class="field"><label>Complete Delivery Address *</label><textarea id="orA" name="shipping_address" autocomplete="street-address" rows="2" required placeholder="House #, Street, Area, Landmark"></textarea></div><div class="field"><label>Payment Method</label><select id="orPay"><option value="Physical Visit Advance + COD">🤝 Physical Visit Advance + COD</option><option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option></select></div><button type="submit" id="btnOrdSub" class="btn-primary">Confirm Order</button></form></div></div>
+  <div class="modal" id="chkM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('chkM')">✕</button><h2 style="margin-bottom:4px;">Secure Order Checkout</h2><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Order without online advance — our team visits physically to confirm and collect advance.</p><form onsubmit="submitOrder(event)"><div class="field"><label>Full Name *</label><input id="orN" name="customer_name" type="text" autocomplete="name" required placeholder="Enter full name"/></div><div class="grid-2"><div class="field"><label>Phone / WhatsApp *</label><input id="orP" name="phone_number" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,16}" placeholder="0322-2516470"/></div><div class="field"><label>City *</label><input id="orC" name="city" type="text" autocomplete="address-level2" required placeholder="Karachi / Lahore"/></div></div><div class="field"><label>Complete Delivery Address *</label><textarea id="orA" name="shipping_address" autocomplete="street-address" rows="2" required placeholder="House #, Street, Area, Landmark"></textarea></div><div class="field"><label>Payment Method</label><select id="orPay"><option value="Physical Visit Advance + COD">🤝 Physical Visit Advance + COD</option><option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option></select></div><button type="submit" id="btnOrdSub" class="btn-primary">Confirm Order</button></form></div></div>
 
-  <div class="modal" id="pinM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('pinM')">✕</button><h2 style="margin-bottom:6px;">🔒 Owner Access</h2><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Enter your secret PIN to unlock CEO Admin &amp; Workshop Cutlist.</p><form onsubmit="verifyAdminPin(event)"><div class="field"><label>Secret PIN</label><input id="pinIn" type="password" required placeholder="Enter Secret PIN" autocomplete="off" /></div><button type="submit" class="btn-primary">Unlock Admin Center</button></form></div></div>
+  <div class="modal" id="pinM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('pinM')">✕</button><h2 style="margin-bottom:6px;">🔒 Owner Access</h2><p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Enter your secret PIN to unlock CEO Admin &amp; Workshop Cutlist.</p><form onsubmit="verifyAdminPin(event)"><div class="field"><label>Secret PIN</label><input id="pinIn" type="password" required placeholder="Enter Secret PIN" autocomplete="off"/></div><button type="submit" class="btn-primary">Unlock Admin Center</button></form></div></div>
   <div class="modal" id="projM"><div class="modal-card"><button type="button" class="close-btn" onclick="closeM('projM')">✕</button><div id="projModalBody"></div></div></div>
-  <div class="modal" id="trackM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('trackM')">✕</button><h2 style="margin-bottom:6px;">📦 Track Order</h2><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="trIn" type="text" autocomplete="off" placeholder="Enter Order ID (CM-XXXXX)" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;" /><button type="button" onclick="trackOrder()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 16px;border-radius:10px;font-weight:800;cursor:pointer;">Track</button></div><div id="trRes"></div></div></div>
+  <div class="modal" id="trackM"><div class="modal-card narrow"><button type="button" class="close-btn" onclick="closeM('trackM')">✕</button><h2 style="margin-bottom:6px;">📦 Track Order</h2><div style="display:flex;gap:8px;margin-bottom:12px;"><input id="trIn" type="text" autocomplete="off" placeholder="Enter Order ID (CM-XXXXX)" style="flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;"/><button type="button" onclick="trackOrder()" style="background:var(--wood-dark);color:#f6c478;border:none;padding:0 16px;border-radius:10px;font-weight:800;cursor:pointer;">Track</button></div><div id="trRes"></div></div></div>
   <div class="modal" id="wishM"><div class="modal-card"><button type="button" class="close-btn" onclick="closeM('wishM')">✕</button><h2 style="margin-bottom:12px;">❤️ Saved Wood Designs</h2><div id="wishList" class="grid"></div></div></div>
 
-  <!-- PASSWORD-PROTECTED PRIVATE CEO ADMIN CENTER + PRO CUTLIST -->
   <div class="modal" id="setM">
     <div class="modal-card">
       <button type="button" class="close-btn" onclick="closeM('setM')">✕</button>
@@ -560,87 +538,38 @@
       <div id="tabProd" class="tpnl">
         <div class="wiz-steps"><div class="wiz-ind active" id="wInd1">1. Item Name</div><div class="wiz-ind" id="wInd2">2. Price &amp; Size</div><div class="wiz-ind" id="wInd3">3. Description</div><div class="wiz-ind" id="wInd4">4. Photos &amp; Video</div></div>
         <form onsubmit="addProd(event)">
-          <input type="hidden" id="editProdId" value="" />
-          <div id="wStep1"><div class="field"><label>Step 1: Product Title *</label><input id="npName" type="text" autocomplete="off" required placeholder="e.g. Royal Sheesham / Lasani King Bed" /></div><div class="grid-2"><div class="field"><label>Category *</label><input id="npCat" type="text" autocomplete="off" required placeholder="Beds / Sofa Sets / Doors / Dining / Wardrobes" /></div><div class="field"><label>Stock Units</label><input id="npStock" type="number" value="10" min="1" /></div></div><div class="wiz-nav"><button type="button" class="btn-next-wiz" onclick="wizNext(1,2)">Next: Price &amp; Sizes &rarr;</button></div></div>
-          <div id="wStep2" style="display:none;"><div class="grid-2"><div class="field"><label>Sale Price (Rs.) *</label><input id="npPrice" type="number" required placeholder="65000" /></div><div class="field"><label>Old Price (Rs.) *</label><input id="npOld" type="number" required placeholder="85000" /></div></div><div class="field"><label>Sizes (comma separated)</label><input id="npSize" type="text" autocomplete="off" value="King Size (6x6.5 ft), Queen Size, Custom Size" /></div><div class="field"><label>Polish Finishes (comma separated)</label><input id="npCol" type="text" autocomplete="off" value="Dark Walnut, Honey Teak, Natural Sheesham, Deco White" /></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(1)">&larr; Back</button><button type="button" class="btn-next-wiz" onclick="wizNext(2,3)">Next: Description &rarr;</button></div></div>
-          <div id="wStep3" style="display:none;"><div class="grid-2"><div class="field"><label>Available Woods</label><input id="npMat" type="text" autocomplete="off" value="Sheesham, Teak, Walnut, Lasani, MDF & UV (Custom)" /></div><div class="field"><label>Warranty</label><input id="npWar" type="text" autocomplete="off" value="CARPMUG Verified Warranty" /></div></div><div class="field"><label>Highlights (one per line)</label><textarea id="npHigh" rows="2" placeholder="Any wood you choose&#10;Free site measurement"></textarea></div><div class="field"><label>Full Description *</label><textarea id="npDesc" rows="3" required placeholder="Enter complete product specifications and details..."></textarea></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(2)">&larr; Back</button><button type="button" class="btn-next-wiz" onclick="wizNext(3,4)">Next: Photos &amp; Video &rarr;</button></div></div>
-          <div id="wStep4" style="display:none;"><div class="field"><label>Video URL (Optional — YouTube / Shorts / MP4)</label><input id="npVideo" type="url" autocomplete="off" placeholder="https://youtube.com/shorts/..." /></div><div class="field"><label>Upload 1 to 6 Photos</label><input id="npImgs" type="file" accept="image/*" multiple onchange="previewFiles(this,'npPreview')" /><div id="npPreview" class="preview-strip"></div></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(3)">&larr; Back</button><button type="submit" id="btnPubProd" class="btn-next-wiz">🚀 Publish Live</button></div></div>
+          <input type="hidden" id="editProdId" value=""/>
+          <div id="wStep1"><div class="field"><label>Step 1: Product Title *</label><input id="npName" type="text" autocomplete="off" required placeholder="e.g. Royal Sheesham / Lasani King Bed"/></div><div class="grid-2"><div class="field"><label>Category *</label><input id="npCat" type="text" autocomplete="off" required placeholder="Beds / Sofa Sets / Doors / Dining / Wardrobes"/></div><div class="field"><label>Stock Units</label><input id="npStock" type="number" value="10" min="1"/></div></div><div class="wiz-nav"><button type="button" class="btn-next-wiz" onclick="wizNext(1,2)">Next: Price &amp; Sizes &rarr;</button></div></div>
+          <div id="wStep2" style="display:none;"><div class="grid-2"><div class="field"><label>Sale Price (Rs.) *</label><input id="npPrice" type="number" required placeholder="65000"/></div><div class="field"><label>Old Price (Rs.) *</label><input id="npOld" type="number" required placeholder="85000"/></div></div><div class="field"><label>Sizes (comma separated)</label><input id="npSize" type="text" autocomplete="off" value="King Size (6x6.5 ft), Queen Size, Custom Size"/></div><div class="field"><label>Polish Finishes (comma separated)</label><input id="npCol" type="text" autocomplete="off" value="Dark Walnut, Honey Teak, Natural Sheesham, Deco White"/></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(1)">&larr; Back</button><button type="button" class="btn-next-wiz" onclick="wizNext(2,3)">Next: Description &rarr;</button></div></div>
+          <div id="wStep3" style="display:none;"><div class="grid-2"><div class="field"><label>Available Woods</label><input id="npMat" type="text" autocomplete="off" value="Sheesham, Teak, Walnut, Lasani, MDF & UV (Custom)"/></div><div class="field"><label>Warranty</label><input id="npWar" type="text" autocomplete="off" value="CARPMUG Verified Warranty"/></div></div><div class="field"><label>Highlights (one per line)</label><textarea id="npHigh" rows="2" placeholder="Any wood you choose&#10;Free site measurement"></textarea></div><div class="field"><label>Full Description *</label><textarea id="npDesc" rows="3" required placeholder="Enter complete product specifications and details..."></textarea></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(2)">&larr; Back</button><button type="button" class="btn-next-wiz" onclick="wizNext(3,4)">Next: Photos &amp; Video &rarr;</button></div></div>
+          <div id="wStep4" style="display:none;"><div class="field"><label>Video URL (Optional — YouTube / Shorts / MP4)</label><input id="npVideo" type="url" autocomplete="off" placeholder="https://youtube.com/shorts/..."/></div><div class="field"><label>Upload 1 to 6 Photos</label><input id="npImgs" type="file" accept="image/*" multiple onchange="previewFiles(this,'npPreview')"/><div id="npPreview" class="preview-strip"></div></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="wizGo(3)">&larr; Back</button><button type="submit" id="btnPubProd" class="btn-next-wiz">🚀 Publish Live</button></div></div>
         </form>
       </div>
 
       <div id="tabProjAdd" class="tpnl" style="display:none;">
         <div class="wiz-steps" style="grid-template-columns:1fr 1fr;"><div class="wiz-ind active" id="pjInd1">1. Project Info</div><div class="wiz-ind" id="pjInd2">2. Photos &amp; Video</div></div>
         <form onsubmit="addProject(event)">
-          <div id="pjStep1"><div class="grid-2"><div class="field"><label>Project Name *</label><input id="pjTitle" type="text" autocomplete="off" required placeholder="DHA Villa Woodwork" /></div><div class="field"><label>City *</label><input id="pjCity" type="text" autocomplete="off" required placeholder="Karachi" /></div></div><div class="grid-2"><div class="field"><label>Material Used *</label><input id="pjWood" type="text" autocomplete="off" required placeholder="UV Sheet + Solid Wood" /></div><div class="field"><label>Badge</label><input id="pjTag" type="text" autocomplete="off" value="MEGA PROJECT" /></div></div><div class="field"><label>Details *</label><textarea id="pjDesc" rows="3" required placeholder="Project specifications..."></textarea></div><div class="wiz-nav"><button type="button" class="btn-next-wiz" onclick="pjNext()">Next: Photos &rarr;</button></div></div>
-          <div id="pjStep2" style="display:none;"><div class="field"><label>Video URL (Optional)</label><input id="pjVideo" type="url" autocomplete="off" placeholder="https://youtube.com/..." /></div><div class="field"><label>Upload 1 to 6 Photos *</label><input id="pjImgs" type="file" accept="image/*" multiple required onchange="previewFiles(this,'pjPreview')" /><div id="pjPreview" class="preview-strip"></div></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="pjGo(1)">&larr; Back</button><button type="submit" id="btnPubProj" class="btn-next-wiz">🏆 Add Project Live</button></div></div>
+          <div id="pjStep1"><div class="grid-2"><div class="field"><label>Project Name *</label><input id="pjTitle" type="text" autocomplete="off" required placeholder="DHA Villa Woodwork"/></div><div class="field"><label>City *</label><input id="pjCity" type="text" autocomplete="off" required placeholder="Karachi"/></div></div><div class="grid-2"><div class="field"><label>Material Used *</label><input id="pjWood" type="text" autocomplete="off" required placeholder="UV Sheet + Solid Wood"/></div><div class="field"><label>Badge</label><input id="pjTag" type="text" autocomplete="off" value="MEGA PROJECT"/></div></div><div class="field"><label>Details *</label><textarea id="pjDesc" rows="3" required placeholder="Project specifications..."></textarea></div><div class="wiz-nav"><button type="button" class="btn-next-wiz" onclick="pjNext()">Next: Photos &rarr;</button></div></div>
+          <div id="pjStep2" style="display:none;"><div class="field"><label>Video URL (Optional)</label><input id="pjVideo" type="url" autocomplete="off" placeholder="https://youtube.com/..."/></div><div class="field"><label>Upload 1 to 6 Photos *</label><input id="pjImgs" type="file" accept="image/*" multiple required onchange="previewFiles(this,'pjPreview')"/><div id="pjPreview" class="preview-strip"></div></div><div class="wiz-nav"><button type="button" class="btn-back-wiz" onclick="pjGo(1)">&larr; Back</button><button type="submit" id="btnPubProj" class="btn-next-wiz">🏆 Add Project Live</button></div></div>
         </form>
       </div>
 
-      <!-- PRO INDUSTRIAL CABINET & MULTI-SHEET CUTLIST OPTIMIZER (PASSWORD PROTECTED) -->
       <div id="tabCutlist" class="tpnl" style="display:none;">
         <div class="arec" style="border-color:var(--primary);"><b>📐 Pro Workshop Space-to-Sheet Cutlist Optimizer (Private)</b><br>Enter space dimensions to auto-generate every panel, slanted roof angle, multi-sheet cut maps, edge-banding tape &amp; exact cost.</div>
-        <div class="grid-4">
-          <div class="field"><label>Unit</label><select id="spUnit" onchange="runOpt()"><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option><option value="mm">mm</option></select></div>
-          <div class="field"><label>Space Width</label><input id="spW" type="number" value="72" step="0.1" /></div>
-          <div class="field"><label>Depth</label><input id="spD" type="number" value="22" step="0.1" /></div>
-          <div class="field"><label>Left Height</label><input id="spH1" type="number" value="84" step="0.1" /></div>
-        </div>
-        <div class="grid-4">
-          <div class="field"><label>Right Height (Slanted)</label><input id="spH2" type="number" value="84" step="0.1" /></div>
-          <div class="field"><label>Dividers</label><input id="spPart" type="number" value="2" min="0" /></div>
-          <div class="field"><label>Shelves</label><input id="spShelf" type="number" value="6" min="0" /></div>
-          <div class="field"><label>Doors</label><input id="spDoors" type="number" value="3" min="0" /></div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:8px;align-items:center;">
-          <label><input id="spBack" type="checkbox" checked /> 6mm Back Ply</label>
-          <label><input id="spToe" type="checkbox" checked /> 4" Toe-Kick</label>
-          <label><input id="spClear" type="checkbox" checked /> Replace List</label>
-          <button type="button" class="btn-proj-bk" style="padding:7px 14px;" onclick="genSpacePieces()">⚡ Auto-Generate Pieces &amp; Sheets</button>
-          <button type="button" class="btn-proj-wa" style="padding:7px 14px;" onclick="toggle3DCut()">🧊 3D / 2D View</button>
-        </div>
+        <div class="grid-4"><div class="field"><label>Unit</label><select id="spUnit" onchange="runOpt()"><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option><option value="mm">mm</option></select></div><div class="field"><label>Space Width</label><input id="spW" type="number" value="72" step="0.1"/></div><div class="field"><label>Depth</label><input id="spD" type="number" value="22" step="0.1"/></div><div class="field"><label>Left Height</label><input id="spH1" type="number" value="84" step="0.1"/></div></div>
+        <div class="grid-4"><div class="field"><label>Right Height (Slanted)</label><input id="spH2" type="number" value="84" step="0.1"/></div><div class="field"><label>Dividers</label><input id="spPart" type="number" value="2" min="0"/></div><div class="field"><label>Shelves</label><input id="spShelf" type="number" value="6" min="0"/></div><div class="field"><label>Doors</label><input id="spDoors" type="number" value="3" min="0"/></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:8px;align-items:center;"><label><input id="spBack" type="checkbox" checked/> 6mm Back Ply</label><label><input id="spToe" type="checkbox" checked/> 4" Toe-Kick</label><label><input id="spClear" type="checkbox" checked/> Replace List</label><button type="button" class="btn-proj-bk" style="padding:7px 14px;" onclick="genSpacePieces()">⚡ Auto-Generate Pieces &amp; Sheets</button><button type="button" class="btn-proj-wa" style="padding:7px 14px;" onclick="toggle3DCut()">🧊 3D / 2D View</button></div>
         <div id="angleAlert" class="arec" style="display:none;border-color:#f59e0b;"></div>
-
-        <div class="grid-4">
-          <div class="field"><label>Sheet W (in)</label><input id="stW" type="number" value="48" oninput="runOpt()" /></div>
-          <div class="field"><label>Sheet H (in)</label><input id="stH" type="number" value="96" oninput="runOpt()" /></div>
-          <div class="field"><label>18mm Price (Rs)</label><input id="stPrice" type="number" value="7200" oninput="runOpt()" /></div>
-          <div class="field"><label>6mm Price (Rs)</label><input id="stBackPrice" type="number" value="2800" oninput="runOpt()" /></div>
-        </div>
-        <div class="grid-4">
-          <div class="field"><label>Tape (Rs/ft)</label><input id="stTape" type="number" value="28" oninput="runOpt()" /></div>
-          <div class="field"><label>Hardware (Rs)</label><input id="stHard" type="number" value="4500" oninput="runOpt()" /></div>
-          <div class="field"><label>Labor (Rs)</label><input id="stLabor" type="number" value="12000" oninput="runOpt()" /></div>
-          <div class="field"><label>Kerf (in)</label><input id="stKerf" type="number" value="0.15" step="0.05" oninput="runOpt()" /></div>
-        </div>
-
-        <div class="panel-box" style="padding:12px;margin-bottom:10px;">
-          <b style="font-size:12px;">+ Add Custom / Angled Piece</b>
-          <div class="grid-4" style="margin-top:6px;">
-            <input id="cpName" type="text" placeholder="Part Name" />
-            <input id="cpW" type="number" step="0.1" placeholder="Width" />
-            <input id="cpH1" type="number" step="0.1" placeholder="Left H" />
-            <input id="cpH2" type="number" step="0.1" placeholder="Right H (Slant)" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center;font-size:11.5px;">
-            <select id="cpMat" style="width:120px;padding:6px;"><option value="18mm">18mm Main</option><option value="6mm">6mm Back</option></select>
-            <input id="cpQ" type="number" value="1" min="1" style="width:60px;padding:6px;" placeholder="Qty" />
-            <label><input id="cpGrain" type="checkbox" /> Lock Grain</label>
-            <label><input id="ebT" type="checkbox" checked /> T</label><label><input id="ebL" type="checkbox" checked /> L</label>
-            <button type="button" class="btn-proj-wa" style="padding:6px 12px;" onclick="addCustomCut()">+ Add</button>
-            <button type="button" class="btn-back-wiz" style="flex:none;padding:6px 10px;" onclick="addJointStrip()">🧩 + Joint Strip</button>
-          </div>
-          <div style="max-height:150px;overflow:auto;margin-top:6px;">
-            <table class="cut-tbl"><thead><tr><th>Part</th><th>Mat</th><th>Size (in)</th><th>Slant</th><th>Qty</th><th>Tape</th><th>Act</th></tr></thead><tbody id="cutTbody"></tbody></table>
-          </div>
-        </div>
-
+        <div class="grid-4"><div class="field"><label>Sheet W (in)</label><input id="stW" type="number" value="48" oninput="runOpt()"/></div><div class="field"><label>Sheet H (in)</label><input id="stH" type="number" value="96" oninput="runOpt()"/></div><div class="field"><label>18mm Price (Rs)</label><input id="stPrice" type="number" value="7200" oninput="runOpt()"/></div><div class="field"><label>6mm Price (Rs)</label><input id="stBackPrice" type="number" value="2800" oninput="runOpt()"/></div></div>
+        <div class="grid-4"><div class="field"><label>Tape (Rs/ft)</label><input id="stTape" type="number" value="28" oninput="runOpt()"/></div><div class="field"><label>Hardware (Rs)</label><input id="stHard" type="number" value="4500" oninput="runOpt()"/></div><div class="field"><label>Labor (Rs)</label><input id="stLabor" type="number" value="12000" oninput="runOpt()"/></div><div class="field"><label>Kerf (in)</label><input id="stKerf" type="number" value="0.15" step="0.05" oninput="runOpt()"/></div></div>
+        <div class="panel-box" style="padding:12px;margin-bottom:10px;"><b style="font-size:12px;">+ Add Custom / Angled Piece</b><div class="grid-4" style="margin-top:6px;"><input id="cpName" type="text" placeholder="Part Name"/><input id="cpW" type="number" step="0.1" placeholder="Width"/><input id="cpH1" type="number" step="0.1" placeholder="Left H"/><input id="cpH2" type="number" step="0.1" placeholder="Right H (Slant)"/></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center;font-size:11.5px;"><select id="cpMat" style="width:120px;padding:6px;"><option value="18mm">18mm Main</option><option value="6mm">6mm Back</option></select><input id="cpQ" type="number" value="1" min="1" style="width:60px;padding:6px;" placeholder="Qty"/><label><input id="cpGrain" type="checkbox"/> Lock Grain</label><label><input id="ebT" type="checkbox" checked/> T</label><label><input id="ebL" type="checkbox" checked/> L</label><button type="button" class="btn-proj-wa" style="padding:6px 12px;" onclick="addCustomCut()">+ Add</button><button type="button" class="btn-back-wiz" style="flex:none;padding:6px 10px;" onclick="addJointStrip()">🧩 + Joint Strip</button></div><div style="max-height:150px;overflow:auto;margin-top:6px;"><table class="cut-tbl"><thead><tr><th>Part</th><th>Mat</th><th>Size (in)</th><th>Slant</th><th>Qty</th><th>Tape</th><th>Act</th></tr></thead><tbody id="cutTbody"></tbody></table></div></div>
         <div id="cutBomSummary" class="calc-result"></div>
         <div id="cutSheetsOut"></div>
         <div id="cutOffcutsOut" style="margin-top:8px;"></div>
       </div>
 
       <div id="tabManage" class="tpnl" style="display:none;"><div id="prodAdminList"></div></div>
-      <div id="tabAd" class="tpnl" style="display:none;"><form onsubmit="addAd(event)"><div class="grid-2"><div class="field"><label>Badge</label><input id="naTag" type="text" required placeholder="WOODWORK SALE" /></div><div class="field"><label>Headline</label><input id="naTitle" type="text" required placeholder="Custom Furniture & Kitchens" /></div></div><div class="field"><label>Subtitle</label><input id="naDesc" type="text" required placeholder="Any wood you choose — Code MUGHAL10" /></div><div class="field"><label>Banner Image</label><input id="naImg" type="file" accept="image/*" /></div><button type="submit" id="btnPubAd" class="btn-primary">Publish Banner</button></form></div>
+      <div id="tabAd" class="tpnl" style="display:none;"><form onsubmit="addAd(event)"><div class="grid-2"><div class="field"><label>Badge</label><input id="naTag" type="text" required placeholder="WOODWORK SALE"/></div><div class="field"><label>Headline</label><input id="naTitle" type="text" required placeholder="Custom Furniture & Kitchens"/></div></div><div class="field"><label>Subtitle</label><input id="naDesc" type="text" required placeholder="Any wood you choose — Code MUGHAL10"/></div><div class="field"><label>Banner Image</label><input id="naImg" type="file" accept="image/*"/></div><button type="submit" id="btnPubAd" class="btn-primary">Publish Banner</button></form></div>
       <div id="tabOrd" class="tpnl" style="display:none;"><div id="ordList"></div></div>
       <div id="tabBk" class="tpnl" style="display:none;"><div id="bkList"></div></div>
       <div id="tabCmp" class="tpnl" style="display:none;"><div id="cmpList"></div></div>
@@ -651,6 +580,12 @@
   const waNum="923222516470", OWNER_EMAIL="carpmugwoodworkcontecter@gmail.com", EMAIL_ENDPOINT="https://formsubmit.co/ajax/"+OWNER_EMAIL;
   const IMGBB_API_KEY="e62ff9924400d2d6d6de3ec586f755ba", FIREBASE_DB_URL="https://carpmug-20604-default-rtdb.firebaseio.com";
   const dbBase=FIREBASE_DB_URL.replace(/\/+$/,""), FOUNDER_PHOTOS=["https://i.ibb.co/Rk4N4H1k/Azeem-Mughal-jpg.png"];
+
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  let deferredPrompt=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+  window.addEventListener("appinstalled",()=>{deferredPrompt=null;const b=document.getElementById("installBar");if(b)b.style.display="none";});
+  async function triggerInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else openM("installHelpM");}
 
   function verifyPinCheck(v){const t=[182,185,179,161];if(v.length!==t.length)return false;for(let i=0;i<t.length;i++)if(v.charCodeAt(i)*3+17!==t[i])return false;return true;}
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -682,7 +617,6 @@
   let prods=loadStore("cm_wood_p2",defaultProds),projects=loadStore("cm_wood_proj2",defaultProjects),ads=loadStore("cm_wood_a2",defaultAds),ords=loadStore("cm_wood_o2",[]),bks=loadStore("cm_wood_b2",[]),cmps=loadStore("cm_wood_c2",[]),cart=loadStore("cm_wood_cart2",[]),wish=loadStore("cm_wood_wish2",[]);
   let currentSlide=0,activeCat="all",selSz="",selCl="",selWoodChoice="Sheesham / Custom",detQty=1,promoPct=0,magActive=false,isUrdu=false;
 
-  function triggerInstall(){alert("To install CARPMUG as a Mobile App:\nOpen Chrome Menu (⋮) → Tap 'Add to Home screen' or 'Install app'.");}
   if(localStorage.getItem("cm_dark")==="1"){document.body.classList.add("dark");document.getElementById("themeBtn").innerText="☀️";}
   function toggleTheme(){document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem("cm_dark",d?"1":"0");document.getElementById("themeBtn").innerText=d?"☀️":"🌙";}
   function toggleLang(){
@@ -897,9 +831,9 @@
   async function setOrdProgPhoto(fk,id){const url=prompt("Paste ImgBB Progress Photo URL:");if(!url)return;if(dbBase&&fk&&fk!=="undefined")try{await fetch(`${dbBase}/orders/${fk}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({progressPhoto:url.trim()})});alert("Progress photo attached.");}catch{}}
   async function updCmpStatus(fk,id,val){const c=cmps.find(x=>x.id===id);if(c){c.status=val;saveStore("cm_wood_c2",cmps);}if(dbBase&&fk&&fk!=="undefined")try{await fetch(`${dbBase}/complaints/${fk}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:val})});}catch{}}
 
-  // PASSWORD-PROTECTED PRO CUTLIST OPTIMIZER ENGINE
+  // PRO CUTLIST OPTIMIZER ENGINE (WITH ANDROID TOUCH DRAG!)
   const CUT_COLS=["#d97706","#16a34a","#2563eb","#9333ea","#dc2626","#0d9488","#ca8a04"];
-  let cutPieces=[], cutIs3D=false;
+  let cutPieces=[],cutIs3D=false;
   function toIn(v,u){const n=Number(v)||0;return u==="ft"?n*12:(u==="mm"?n/25.4:n);}
   function cFmt(v){return Math.round(v*100)/100;}
 
@@ -926,12 +860,7 @@
     runOpt();
   }
 
-  function addCustomCut(){
-    const u=document.getElementById("spUnit").value,w=toIn(document.getElementById("cpW").value,u),h1=toIn(document.getElementById("cpH1").value,u),h2r=document.getElementById("cpH2").value,h2=h2r?toIn(h2r,u):h1;
-    if(w<=0||h1<=0)return alert("Enter Width & Height.");
-    cutPieces.push({id:Date.now(),name:document.getElementById("cpName").value.trim()||"Custom Part",mat:document.getElementById("cpMat").value,w:cFmt(w),h1:cFmt(h1),h2:cFmt(h2),qty:Math.max(1,parseInt(document.getElementById("cpQ").value)||1),grain:document.getElementById("cpGrain").checked,eb:{t:document.getElementById("ebT").checked,l:document.getElementById("ebL").checked}});
-    document.getElementById("cpName").value="";document.getElementById("cpW").value="";document.getElementById("cpH1").value="";document.getElementById("cpH2").value="";runOpt();
-  }
+  function addCustomCut(){const u=document.getElementById("spUnit").value,w=toIn(document.getElementById("cpW").value,u),h1=toIn(document.getElementById("cpH1").value,u),h2r=document.getElementById("cpH2").value,h2=h2r?toIn(h2r,u):h1;if(w<=0||h1<=0)return alert("Enter Width & Height.");cutPieces.push({id:Date.now(),name:document.getElementById("cpName").value.trim()||"Custom Part",mat:document.getElementById("cpMat").value,w:cFmt(w),h1:cFmt(h1),h2:cFmt(h2),qty:Math.max(1,parseInt(document.getElementById("cpQ").value)||1),grain:document.getElementById("cpGrain").checked,eb:{t:document.getElementById("ebT").checked,l:document.getElementById("ebL").checked}});document.getElementById("cpName").value="";document.getElementById("cpW").value="";document.getElementById("cpH1").value="";document.getElementById("cpH2").value="";runOpt();}
   function addJointStrip(){cutPieces.push({id:Date.now(),name:"Joint Strip",mat:"18mm",w:4,h1:48,h2:48,qty:1,grain:false,eb:{}});runOpt();}
   function splitCutPiece(id){const i=cutPieces.findIndex(p=>p.id===id);if(i<0)return;const p=cutPieces[i],isW=p.w>=Math.max(p.h1,p.h2);cutPieces.splice(i,1,{...p,id:Date.now()+1,name:p.name+" A",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)},{...p,id:Date.now()+2,name:p.name+" B",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)});runOpt();}
   function rmCut(id){cutPieces=cutPieces.filter(x=>x.id!==id);runOpt();}
@@ -977,9 +906,10 @@
     function rdr(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle="rgba(80,35,10,0.16)";for(let y=12;y<cv.height;y+=14){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}sheet.items.forEach(r=>{const x=r.rx*sx,y=r.ry*sy,w=r.rw*sx,h=r.rh*sy;ctx.fillStyle=r.over?"#991b1b":r.color;ctx.globalAlpha=.88;ctx.beginPath();if(r.h1!==r.h2){const w2=(Math.min(r.h1,r.h2)/Math.max(r.h1,r.h2))*w;ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w2,y+h);ctx.lineTo(x,y+h);}else ctx.rect(x,y,w,h);ctx.closePath();ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle="#1a100a";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";if(w>35&&h>16)ctx.fillText(`${r.name} ${cFmt(r.rw)}"x${cFmt(r.rh)}"`,x+4,y+14,w-6);});}
     rdr();
     let dr=null,ox=0,oy=0;function gp(cx,cy){const r=cv.getBoundingClientRect();return{x:(cx-r.left)*(cv.width/r.width),y:(cy-r.top)*(cv.height/r.height)};}
-    cv.onmousedown=e=>{const p=gp(e.clientX,e.clientY);for(let i=sheet.items.length-1;i>=0;i--){const it=sheet.items[i];if(p.x>=it.rx*sx&&p.x<=(it.rx+it.rw)*sx&&p.y>=it.ry*sy&&p.y<=(it.ry+it.rh)*sy){dr=it;ox=p.x-it.rx*sx;oy=p.y-it.ry*sy;break;}}};
-    window.addEventListener("mousemove",e=>{if(!dr)return;const p=gp(e.clientX,e.clientY);dr.rx=Math.max(0,Math.min(sh-dr.rw,(p.x-ox)/sx));dr.ry=Math.max(0,Math.min(sw-dr.rh,(p.y-oy)/sy));rdr();});
-    window.addEventListener("mouseup",()=>{dr=null;});
+    function st(cx,cy){const p=gp(cx,cy);for(let i=sheet.items.length-1;i>=0;i--){const it=sheet.items[i];if(p.x>=it.rx*sx&&p.x<=(it.rx+it.rw)*sx&&p.y>=it.ry*sy&&p.y<=(it.ry+it.rh)*sy){dr=it;ox=p.x-it.rx*sx;oy=p.y-it.ry*sy;break;}}}
+    function mv(cx,cy){if(!dr)return;const p=gp(cx,cy);dr.rx=Math.max(0,Math.min(sh-dr.rw,(p.x-ox)/sx));dr.ry=Math.max(0,Math.min(sw-dr.rh,(p.y-oy)/sy));rdr();}
+    cv.onmousedown=e=>st(e.clientX,e.clientY);window.addEventListener("mousemove",e=>mv(e.clientX,e.clientY));window.addEventListener("mouseup",()=>{dr=null;});
+    cv.ontouchstart=e=>{if(e.touches[0])st(e.touches[0].clientX,e.touches[0].clientY);};cv.ontouchmove=e=>{if(dr&&e.touches[0]){e.preventDefault();mv(e.touches[0].clientX,e.touches[0].clientY);}};cv.ontouchend=()=>{dr=null;};
   }
 
   async function openAdmin(){
@@ -1004,3 +934,4 @@
 </script>
 </body>
 </html>
+```
