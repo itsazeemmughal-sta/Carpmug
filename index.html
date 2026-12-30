@@ -1097,43 +1097,245 @@
     if(incB){const bW=W-0.5,bH=minH-tk-0.5;if(bW>48){const sc=Math.ceil(bW/48);cutPieces.push({id:Date.now()+80,name:"Back Panel",mat:"6mm",w:cFmt(bW/sc),h1:cFmt(bH),h2:cFmt(bH),qty:sc,grain:false,eb:{}});}else cutPieces.push({id:Date.now()+80,name:"Back Panel",mat:"6mm",w:cFmt(bW),h1:cFmt(bH),h2:cFmt(bH),qty:1,grain:false,eb:{}});}
     runOpt();
   }
+function addCustomCut(){
+  const u=document.getElementById("spUnit").value,
+        w=toIn(document.getElementById("cpW").value,u),
+        h1=toIn(document.getElementById("cpH1").value,u),
+        h2r=document.getElementById("cpH2").value,
+        h2=h2r?toIn(h2r,u):h1;
+  if(w<=0||h1<=0) return alert("Enter Width & Height.");
+  cutPieces.push({
+    id:Date.now(),
+    name:document.getElementById("cpName").value.trim()||"Custom Part",
+    mat:document.getElementById("cpMat").value,
+    w:cFmt(w), h1:cFmt(h1), h2:cFmt(h2),
+    qty:Math.max(1,parseInt(document.getElementById("cpQ").value)||1),
+    grain:document.getElementById("cpGrain").checked,
+    eb:{t:document.getElementById("ebT").checked, l:document.getElementById("ebL").checked}
+  });
+  document.getElementById("cpName").value="";
+  document.getElementById("cpW").value="";
+  document.getElementById("cpH1").value="";
+  document.getElementById("cpH2").value="";
+  runOpt();
+}
 
-  function addCustomCut(){const u=document.getElementById("spUnit").value,w=toIn(document.getElementById("cpW").value,u),h1=toIn(document.getElementById("cpH1").value,u),h2r=document.getElementById("cpH2").value,h2=h2r?toIn(h2r,u):h1;if(w<=0||h1<=0)return alert("Enter Width & Height.");cutPieces.push({id:Date.now(),name:document.getElementById("cpName").value.trim()||"Custom Part",mat:document.getElementById("cpMat").value,w:cFmt(w),h1:cFmt(h1),h2:cFmt(h2),qty:Math.max(1,parseInt(document.getElementById("cpQ").value)||1),grain:document.getElementById("cpGrain").checked,eb:{t:document.getElementById("ebT").checked,l:document.getElementById("ebL").checked}});document.getElementById("cpName").value="";document.getElementById("cpW").value="";document.getElementById("cpH1").value="";document.getElementById("cpH2").value="";runOpt();}
-  function addJointStrip(){cutPieces.push({id:Date.now(),name:"Joint Strip",mat:"18mm",w:4,h1:48,h2:48,qty:1,grain:false,eb:{}});runOpt();}
-function splitCutPiece(id){const i=cutPieces.findIndex(p=>p.id===id);if(i<0)return;const p=cutPieces[i],isW=p.w>=Math.max(p.h1,p.h2);cutPieces.splice(i,1,{...p,id:Date.now()+1,name:p.name+" A",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)},{...p,id:Date.now()+2,name:p.name+" B",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)});runOpt();}
-  function rmCut(id){cutPieces=cutPieces.filter(x=>x.id!==id);runOpt();}
-  function toggle3DCut(){cutIs3D=!cutIs3D;document.querySelectorAll(".cut-box").forEach(e=>e.classList.toggle("iso3d",cutIs3D));}
+function addJointStrip(){
+  cutPieces.push({id:Date.now(),name:"Joint Strip",mat:"18mm",w:4,h1:48,h2:48,qty:1,grain:false,eb:{}});
+  runOpt();
+}
 
-  function packMat(list,sw,sh,kerf){
-    let flat=[];list.forEach((p,idx)=>{const bh=Math.max(p.h1,p.h2);for(let q=0;q<p.qty;q++)flat.push({...p,boxH:bh,color:CUT_COLS[idx%CUT_COLS.length]});});
-    flat.sort((a,b)=>(b.w*b.boxH)-(a.w*a.boxH));
-    const sheets=[];
-    flat.forEach(it=>{
-      let cands=[{pw:it.boxH,ph:it.w}];if(!it.grain&&it.boxH!==it.w)cands.push({pw:it.w,ph:it.boxH});
-      let placed=false;
-      for(const s of sheets){
-        for(const c of cands){
-          if(c.pw<=sh&&c.ph<=sw){
-            if(s.cx+c.pw<=sh&&s.cy+c.ph<=sw){s.items.push({...it,rx:s.cx,ry:s.cy,rw:c.pw,rh:c.ph});s.cx+=c.pw+kerf;s.rh=Math.max(s.rh,c.ph+kerf);placed=true;break;}
-            else if(s.cy+s.rh+c.ph<=sw&&c.pw<=sh){if(sh-s.cx>=6&&s.rh>=12)s.offcuts.push({w:cFmt(sh-s.cx),h:cFmt(s.rh)});s.cy+=s.rh;s.cx=c.pw+kerf;s.rh=c.ph+kerf;s.items.push({...it,rx:0,ry:s.cy,rw:c.pw,rh:c.ph});placed=true;break;}
+function splitCutPiece(id){
+  const i=cutPieces.findIndex(p=>p.id===id);
+  if(i<0) return;
+  const p=cutPieces[i], isW=p.w>=Math.max(p.h1,p.h2);
+  cutPieces.splice(i,1,
+    {...p,id:Date.now()+1,name:p.name+" A",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)},
+    {...p,id:Date.now()+2,name:p.name+" B",w:isW?cFmt(p.w/2):p.w,h1:isW?p.h1:cFmt(p.h1/2),h2:isW?p.h2:cFmt(p.h2/2)}
+  );
+  runOpt();
+}
+
+function rmCut(id){
+  cutPieces=cutPieces.filter(x=>x.id!==id);
+  runOpt();
+}
+
+function toggle3DCut(){
+  cutIs3D=!cutIs3D;
+  document.querySelectorAll(".cut-box").forEach(e=>e.classList.toggle("iso3d",cutIs3D));
+}
+
+function packMat(list,sw,sh,kerf){
+  let flat=[];
+  list.forEach((p,idx)=>{
+    const bh=Math.max(p.h1,p.h2);
+    for(let q=0;q<p.qty;q++) flat.push({...p,boxH:bh,color:CUT_COLS[idx%CUT_COLS.length]});
+  });
+  flat.sort((a,b)=>(b.w*b.boxH)-(a.w*a.boxH));
+  const sheets=[];
+  flat.forEach(it=>{
+    let cands=[{pw:it.boxH,ph:it.w}];
+    if(!it.grain && it.boxH!==it.w) cands.push({pw:it.w,ph:it.boxH});
+    let placed=false;
+    for(const s of sheets){
+      for(const c of cands){
+        if(c.pw<=sh && c.ph<=sw){
+          if(s.cx+c.pw<=sh && s.cy+c.ph<=sw){
+            s.items.push({...it,rx:s.cx,ry:s.cy,rw:c.pw,rh:c.ph});
+            s.cx+=c.pw+kerf; s.rh=Math.max(s.rh,c.ph+kerf);
+            placed=true; break;
+          } else if(s.cy+s.rh+c.ph<=sw && c.pw<=sh){
+            if(sh-s.cx>=6 && s.rh>=12) s.offcuts.push({w:cFmt(sh-s.cx),h:cFmt(s.rh)});
+            s.cy+=s.rh; s.cx=c.pw+kerf; s.rh=c.ph+kerf;
+            s.items.push({...it,rx:0,ry:s.cy,rw:c.pw,rh:c.ph});
+            placed=true; break;
           }
         }
-        if(placed)break;
       }
-      if(!placed){const s={cx:0,cy:0,rh:0,items:[],offcuts:[]};const c=cands.find(x=>x.pw<=sh&&x.ph<=sw)||{pw:Math.min(sh,it.boxH),ph:Math.min(sw,it.w),over:true};s.items.push({...it,rx:0,ry:0,rw:c.pw,rh:c.ph,over:c.over});s.cx=c.pw+kerf;s.rh=c.ph+kerf;sheets.push(s);}
-    });
-    sheets.forEach(s=>{if(sh-s.cx>=6&&s.rh>=12)s.offcuts.push({w:cFmt(sh-s.cx),h:cFmt(s.rh)});if(sw-(s.cy+s.rh)>=6)s.offcuts.push({w:sh,h:cFmt(sw-(s.cy+s.rh))});});
-    return sheets;
-  }
+      if(placed) break;
+    }
+    if(!placed){
+      const s={cx:0,cy:0,rh:0,items:[],offcuts:[]};
+      const c=cands.find(x=>x.pw<=sh && x.ph<=sw) || {pw:Math.min(sh,it.boxH),ph:Math.min(sw,it.w),over:true};
+      s.items.push({...it,rx:0,ry:0,rw:c.pw,rh:c.ph,over:c.over});
+      s.cx=c.pw+kerf; s.rh=c.ph+kerf;
+      sheets.push(s);
+    }
+  });
+  sheets.forEach(s=>{
+    if(sh-s.cx>=6 && s.rh>=12) s.offcuts.push({w:cFmt(sh-s.cx),h:cFmt(s.rh)});
+    if(sw-(s.cy+s.rh)>=6) s.offcuts.push({w:sh,h:cFmt(sw-(s.cy+s.rh))});
+  });
+  return sheets;
+}
 
-  function runOpt(){
-    const sw=Math.max(12,Number(document.getElementById("stW").value)||48),sh=Math.max(12,Number(document.getElementById("stH").value)||96),kerf=Number(document.getElementById("stKerf").value)||0.15;
-    const pM=Number(document.getElementById("stPrice").value)||0,pB=Number(document.getElementById("stBackPrice").value)||0,pT=Number(document.getElementById("stTape").value)||0,pH=Number(document.getElementById("stHard").value)||0,pL=Number(document.getElementById("stLabor").value)||0;
-    document.getElementById("cutTbody").innerHTML=cutPieces.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.mat}</td><td>${p.w}"&times;${Math.max(p.h1,p.h2)}"</td><td>${p.h1!==p.h2?p.h1+'"&rarr;'+p.h2+'"':'90°'}</td><td>${p.qty}</td><td>${p.eb.t?'T':''}${p.eb.l?'L':''}</td><td><button type="button" onclick="splitCutPiece(${p.id})" style="padding:2px 5px;font-size:10px;">✂️</button> <button type="button" onclick="rmCut(${p.id})" style="color:red;border:none;background:none;cursor:pointer;">✕</button></td></tr>`).join("");
-    const mSheets=packMat(cutPieces.filter(p=>p.mat==="18mm"),sw,sh,kerf),bSheets=packMat(cutPieces.filter(p=>p.mat==="6mm"),sw,sh,kerf);
-    let tIn=0,uArea=0;cutPieces.forEach(p=>{const ha=(p.h1+p.h2)/2;if(p.mat==="18mm")uArea+=p.w*ha*p.qty;tIn+=((p.eb.t?p.w:0)+(p.eb.l?p.h1:0))*p.qty;});
-    const tFt=Math.ceil(tIn/12),eff=mSheets.length?Math.min(100,Math.round((uArea/(mSheets.length*sw*sh))*100)):0,tot=(mSheets.length*pM)+(bSheets.length*pB)+(tFt*pT)+pH+pL;
-    document.getElementById("cutBomSummary").innerHTML=`<span style="font-size:12px;">18mm Sheets: <b>${mSheets.length}</b> &bull; 6mm Back: <b>${bSheets.length}</b> &bull; Usage: <b>${eff}%</b> &bull; Edge Tape: <b>${tFt} ft</b></span><b>Total Cost: Rs. ${tot.toLocaleString()}</b>`;
-    const grp=[...mSheets.map((s,i)=>({...s,lbl:`18mm Sheet #${i+1}`})),...bSheets.map((s,i)=>({...s,lbl:`6mm Back #${i+1}`}))];
-    document.getElementById("cutSheetsOut").innerHTML=grp.map((s,idx)=>`<div class="cut-wrap"><div style="color:#f6c478;font-size:12px;font-weight:800;margin-bottom:6px;">${s.lbl} (${sh}"&times;${sw}") &mdash; ${s.items.length} Cuts</div><div class="cut-box ${cutIs3D?'iso3d':''}"><canvas id="acv_${idx}" class="cut-cv" width="600" height="300"></canvas></div></div>`).join("");
-    let offs=[];grp.forEach((s,idx)=>{drawCutCv(`acv_${idx}`,s,sw,sh);s.offcuts.forEach(o=>offs.push(`${s.lbl}: ${o.w}"&
+function runOpt(){
+  const sw=Math.max(12,Number(document.getElementById("stW").value)||48),
+        sh=Math.max(12,Number(document.getElementById("stH").value)||96),
+        kerf=Number(document.getElementById("stKerf").value)||0.15;
+  const pM=Number(document.getElementById("stPrice").value)||0,
+        pB=Number(document.getElementById("stBackPrice").value)||0,
+        pT=Number(document.getElementById("stTape").value)||0,
+        pH=Number(document.getElementById("stHard").value)||0,
+        pL=Number(document.getElementById("stLabor").value)||0;
+
+  document.getElementById("cutTbody").innerHTML = cutPieces.map(p=>
+    `<tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td>${p.mat}</td>
+      <td>${p.w}"&times;${Math.max(p.h1,p.h2)}"</td>
+      <td>${p.h1!==p.h2 ? p.h1+'"&rarr;'+p.h2+'"' : '90°'}</td>
+      <td>${p.qty}</td>
+      <td>${p.eb.t?'T':''}${p.eb.l?'L':''}</td>
+      <td>
+        <button type="button" onclick="splitCutPiece(${p.id})" style="padding:2px 5px;font-size:10px;">✂️</button>
+        <button type="button" onclick="rmCut(${p.id})" style="color:red;border:none;background:none;cursor:pointer;">✕</button>
+      </td>
+    </tr>`
+  ).join("");
+
+  const mSheets = packMat(cutPieces.filter(p=>p.mat==="18mm"), sw, sh, kerf);
+  const bSheets = packMat(cutPieces.filter(p=>p.mat==="6mm"), sw, sh, kerf);
+
+  let tIn=0, uArea=0;
+  cutPieces.forEach(p=>{
+    const ha=(p.h1+p.h2)/2;
+    if(p.mat==="18mm") uArea += p.w*ha*p.qty;
+    tIn += ((p.eb.t?p.w:0)+(p.eb.l?p.h1:0))*p.qty;
+  });
+
+  const tFt = Math.ceil(tIn/12);
+  const eff = mSheets.length ? Math.min(100, Math.round((uArea/(mSheets.length*sw*sh))*100)) : 0;
+  const tot = (mSheets.length*pM) + (bSheets.length*pB) + (tFt*pT) + pH + pL;
+
+  document.getElementById("cutBomSummary").innerHTML =
+    `<span style="font-size:12px;">18mm Sheets: <b>${mSheets.length}</b> &bull; 6mm Back: <b>${bSheets.length}</b> &bull; Usage: <b>${eff}%</b> &bull; Edge Tape: <b>${tFt} ft</b></span>
+     <b>Total Cost: Rs. ${tot.toLocaleString()}</b>`;
+
+  const grp = [
+    ...mSheets.map((s,i)=>({...s, lbl:`18mm Sheet #${i+1}`})),
+    ...bSheets.map((s,i)=>({...s, lbl:`6mm Back #${i+1}`}))
+  ];
+
+  document.getElementById("cutSheetsOut").innerHTML = grp.map((s,idx)=>
+    `<div class="cut-wrap">
+      <div style="color:#f6c478;font-size:12px;font-weight:800;margin-bottom:6px;">
+        ${s.lbl} (${sh}"&times;${sw}") &mdash; ${s.items.length} Cuts
+      </div>
+      <div class="cut-box ${cutIs3D?'iso3d':''}">
+        <canvas id="acv_${idx}" class="cut-cv" width="600" height="300"></canvas>
+      </div>
+    </div>`
+  ).join("");
+
+  let offs = [];
+  grp.forEach((s, idx) => {
+    drawCutCv(`acv_${idx}`, s, sw, sh);
+    s.offcuts.forEach(o => offs.push(`${s.lbl}: ${o.w}" x ${o.h}"`));
+  });
+
+  document.getElementById("cutOffcutsOut").innerHTML = offs.length
+    ? `<b style="font-size:12px;color:#86efac;">Remaining Offcuts:</b><br>` + offs.map(o=>`<span class="offcut-pill">${o}</span>`).join(" ")
+    : "";
+}
+
+function drawCutCv(id, sheet, sw, sh){
+  const cv = document.getElementById(id);
+  if(!cv) return;
+  const ctx = cv.getContext("2d");
+  const scale = Math.min(580 / sh, 280 / sw);
+  ctx.clearRect(0,0,600,300);
+  ctx.fillStyle = "#d49759";
+  ctx.fillRect(10,10, sh*scale, sw*scale);
+  ctx.strokeStyle = "#5c2b0d";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(10,10, sh*scale, sw*scale);
+  sheet.items.forEach((it,i)=>{
+    ctx.fillStyle = it.color || CUT_COLS[i % CUT_COLS.length];
+    ctx.fillRect(10 + it.rx*scale, 10 + it.ry*scale, it.rw*scale, it.rh*scale);
+    ctx.strokeStyle = "#1a100a";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(10 + it.rx*scale, 10 + it.ry*scale, it.rw*scale, it.rh*scale);
+    ctx.fillStyle = "#fff";
+    ctx.font = "10px sans-serif";
+    ctx.fillText((it.name||"").substring(0,8), 12 + it.rx*scale, 22 + it.ry*scale);
+  });
+}
+
+// ============ FINAL INIT ============
+function openM(id){ document.getElementById(id).classList.add("open"); }
+function closeM(id){ document.getElementById(id).classList.remove("open"); }
+
+function swTab(id, btn){
+  document.querySelectorAll(".tpnl").forEach(p=>p.style.display="none");
+  document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).style.display="block";
+  if(btn) btn.classList.add("active");
+}
+
+function openAdmin(){
+  openM("setM");
+  document.getElementById("ceoStats").innerHTML = `
+    <div class="s-stat"><b>${prods.length}</b><span>Products</span></div>
+    <div class="s-stat"><b>${ords.length}</b><span>Orders</span></div>
+    <div class="s-stat"><b>${bks.length}</b><span>Bookings</span></div>`;
+  document.getElementById("prodAdminList").innerHTML = prods.map(p=>`
+    <div class="arec"><b>${esc(p.name)}</b> — Rs.${p.price}
+      <button onclick="editProd(${p.id})" style="margin-left:8px;padding:3px 8px;">Edit</button>
+      <button onclick="delProd(${p.id})" style="padding:3px 8px;color:red;">Delete</button>
+    </div>`).join("");
+  document.getElementById("ordList").innerHTML = ords.map(o=>`
+    <div class="arec"><b>#${esc(o.id)}</b> ${esc(o.name)} — ${esc(o.status)}
+      <select onchange="updOrdStatus('${o.fbKey||''}','${o.id}',this.value)">
+        <option>In Workshop Processing</option>
+        <option>Polish Stage</option>
+        <option>Ready for Delivery</option>
+        <option>Fitted / Delivered</option>
+      </select>
+    </div>`).join("") || "<p>No orders yet</p>";
+  document.getElementById("bkList").innerHTML = bks.map(b=>`
+    <div class="arec"><b>${esc(b.srv)}</b> — ${esc(b.name)} (${esc(b.phone)})</div>`).join("") || "<p>No bookings</p>";
+  document.getElementById("cmpList").innerHTML = cmps.map(c=>`
+    <div class="arec"><b>#${esc(c.id)}</b> ${esc(c.status)} — ${esc(c.det)}</div>`).join("") || "<p>No tickets</p>";
+}
+
+// Start everything
+rndAds();
+flt();
+rndProjects();
+updC();
+updWishCount();
+loadAccount();
+populateStudioSelects();
+loadCatalogFromCloud();
+calcEstimate();
+drawDesigner();
+matchPolish();
+
+// Auto hide splash after 2.2 seconds
+setTimeout(enterApp, 2200);
+</script>
+</body>
+</html>
+ 
